@@ -26,6 +26,8 @@ const FIGMA_DIR = path.join(ROOT, "docs", "design", "figma");
 const TREE_FILE = path.join(FIGMA_DIR, "file.json");
 const URLS_FILE = path.join(FIGMA_DIR, "image-urls.json");
 const SHOT_DIR = path.join(ROOT, "docs", "design", "screenshots");
+const DEEP_FILE = path.join(FIGMA_DIR, "nodes-deep.json");
+const DEEP_DEPTH = 8;
 const API = "https://api.figma.com/v1";
 
 const flags = new Set(process.argv.slice(2).filter((arg) => !arg.startsWith("--only")));
@@ -142,6 +144,21 @@ if (flags.has("--list")) {
     const size = box.width && box.height ? `${Math.round(box.width)}×${Math.round(box.height)}` : "?";
     console.log(`  ${String(index + 1).padStart(2, "0")}  ${frame.name.padEnd(45)} ${size}`);
   }
+  process.exit(0);
+}
+
+// ------------------------------------------- deep subtrees (exact design data)
+if (flags.has("--deep")) {
+  console.log(`→ fetching full layer data for ${frames.length} frames @depth ${DEEP_DEPTH} (1 API call)`);
+  const started = Date.now();
+  const nodes = await figma(`/files/${env.FIGMA_FILE_KEY}/nodes`, {
+    ids: frames.map((frame) => frame.node.id).join(","),
+    depth: String(DEEP_DEPTH),
+  });
+  await mkdir(FIGMA_DIR, { recursive: true });
+  await writeFile(DEEP_FILE, JSON.stringify(nodes));
+  console.log(`  saved docs/design/figma/nodes-deep.json (${(JSON.stringify(nodes).length / 1024 / 1024).toFixed(1)} MB) in ${((Date.now() - started) / 1000).toFixed(1)}s`);
+  console.log("  now run: node scripts/figma-tokens.mjs");
   process.exit(0);
 }
 

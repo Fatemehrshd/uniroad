@@ -1,0 +1,155 @@
+#!/usr/bin/env node
+/**
+ * Offline analysis of the deep Figma data (no API calls). Writes:
+ *
+ *   docs/design/figma/tokens.json  colours, fonts, font sizes, radii, spacing with counts
+ *   docs/design/figma/copy.md      the exact text of every screen, Persian and English
+ *
+ * Run after:  node scripts/export-figma.mjs --deep
+ * Then:       node scripts/figma-tokens.mjs
+ */
+import { readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+
+const ROOT = process.cwd();
+const FIGMA_DIR = path.join(ROOT, "docs", "design", "figma");
+const source = path.join(FIGMA_DIR, "nodes-deep.json");
+
+const raw = JSON.parse(await readFile(source, "utf8"));
+const entries = Object.entries(raw.nodes ?? {});
+
+if (entries.length === 0) {
+  console.error("✖ nodes-deep.json has no nodes — run: node scripts/export-figma.mjs --deep");
+  process.exit(1);
+}
+
+const hex = (channel) => Math.round(channel * 255).toString(16).padStart(2, "0").toUpperCase();
+const colorKey = (color) => {
+  const base = `#${hex(color.r)}${hex(color.g)}${hex(color.b)}`;
+  const alpha = color.a === undefined ? 1 : color.a;
+  return alpha >= 0.999 ? base : `${base} ${Math.round(alpha * 100)}%`;
+};
+
+const colors = new Map(); // "value — where" → count
+const colorTotals = new Map(); // value → count
+const fonts = new Map(); // family — size/weight/lineHeight → count
+const families = new Map(); // family → { en, fa }
+const radii = new Map();
+const strokes = new Map();
+const texts = []; // per frame copy
+const framesReviewed = [];
+
+for (const [, wrapper] of entries) {
+  const root = wrapper.document;
+  if (!root) continue;
+  const locale = /persian|فارسی/i.test(root.name) ? "fa" : "en";
+  const screen = root.name.replace(/\s*·\s*(Persian|English)[^·]*·?\s*(Mobile|Desktop)?/i, "").trim();
+  const copy = [];
+  framesReviewed.push(root.name);
+
+  const bump = (map, key, label) => {
+    map.set(key, (map.get(key) ?? 0) + 1);
+    if (label) colors.set(`${key} — ${label}`, (colors.get(`${key} — ${label}`) ?? 0) + 1);
+  };
+
+  const walk = (node, parentName) => {
+    for (const fill of node.fills ?? []) {
+      if (fill.visible === false) continue;
+      if (fill.type === "SOLID" && fill.color) {
+        const key = colorKey(fill.color);
+        colorTotals.set(key, (colorTotals.get(key) ?? 0) + 1);
+        bump(colors, key, `${node.type === "TEXT" ? "text" : "fill"}:${node.name}`);
+      } else if (fill.type?.startsWith("GRADIENT")) {
+        const key = `gradient:${(fill.gradientStops ?? []).map((stop) => colorKey(stop.color)).join("→")}`;
+        colorTotals.set(key, (colorTotals.get(key) ?? 0) + 1);
+      }
+    }
+    for (const stroke of node.strokes ?? []) {
+      if (stroke.visible === false || !stroke.color) continue;
+      const key = `${colorKey(stroke.color)} (${node.strokeWeight ?? "?"}px)`;
+      strokes.set(key, (strokes.get(key) ?? 0) + 1);
+    }
+    if (node.style?.fontFamily) {
+      const size = node.style.fontSize ?? "?";
+      const weight = node.style.fontWeight ?? "";
+      const lineHeight = node.style.lineHeightPx ? `/${Math.round(node.style.lineHeightPx)}` : "";
+      const key = `${node.style.fontFamily} · ${size}px${lineHeight} · ${weight}`;
+      fonts.set(key, (fonts.get(key) ?? 0) + 1);
+      const family = families.get(node.style.fontFamily) ?? { en: 0, fa: 0 };
+      family[locale] += 1;
+      families.set(node.style.fontFamily, family);
+    }
+    if (typeof node.cornerRadius === "number" && node.cornerRadius > 0) {
+      radii.set(`${node.cornerRadius}px`, (radii.get(`${node.cornerRadius}px`) ?? 0) + 1);
+    }
+    if (node.type === "TEXT" && node.characters?.trim()) {
+      copy.push({
+        text: node.characters.replace(/\s+/g, " ").trim(),
+        size: node.style?.fontSize ?? null,
+        weight: node.style?.fontWeight ?? null,
+        family: node.style?.fontFamily ?? null,
+        color: node.fills?.[0]?.color ? colorKey(node.fills[0].color) : null,
+        y: Math.round(node.absoluteBoundingBox?.y ?? 0),
+      });
+    }
+    for (const child of node.children ?? []) walk(child, node.name ?? parentName);
+  };
+
+  walk(root, root.name);
+  copy.sort((a, b) => a.y - b.y);
+  texts.push({ frame: root.name, screen, locale, copy });
+}
+
+const sorted = (map) => [...map].sort((a, b) => b[1] - a[1]);
+const toObject = (map) => Object.fromEntries(sorted(map));
+
+const tokens = {
+  generatedFrom: "Figma REST API (docs/design/figma/nodes-deep.json)",
+  frames: framesReviewed.length,
+  colors: toObject(colorTotals),
+  colorsByUsage: toObject(colors),
+  strokes: toObject(strokes),
+  fonts: toObject(fonts),
+  fontFamilies: Object.fromEntries(families),
+  radii: toObject(radii),
+};
+
+await writeFile(path.join(FIGMA_DIR, "tokens.json"), JSON.stringify(tokens, null, 2));
+
+// ------------------------------------------------------------------- copy.md
+const lines = [
+  "# Figma design — exact copy per screen",
+  "",
+  "Generated by `node scripts/figma-tokens.mjs` from the Figma REST API (no manual typing).",
+  "Use this for the next-intl message catalogues so the wording matches the design exactly.",
+  "",
+];
+
+for (const frame of texts) {
+  lines.push(`## ${frame.frame}`, "");
+  lines.push("| text | size | weight | color |", "|---|---|---|---|");
+  for (const item of frame.copy) {
+    lines.push(`| ${item.text.replace(/\|/g, "\\|")} | ${item.size ?? ""} | ${item.weight ?? ""} | ${item.color ?? ""} |`);
+  }
+  lines.push("");
+}
+await writeFile(path.join(FIGMA_DIR, "copy.md"), lines.join("\n"));
+
+// -------------------------------------------------------------------- stdout
+console.log(`✔ frames: ${framesReviewed.length}`);
+console.log("\n── colours (all solid fills and text, by value) ──");
+for (const [value, count] of sorted(colorTotals).slice(0, 20)) console.log(`  ${value}  ×${count}`);
+
+console.log("\n── borders ──");
+for (const [value, count] of sorted(strokes).slice(0, 8)) console.log(`  ${value}  ×${count}`);
+
+console.log("\n── fonts by language ──");
+for (const [family, counts] of families) console.log(`  ${family}  en:${counts.en}  fa:${counts.fa}`);
+
+console.log("\n── font sizes/styles (top 25) ──");
+for (const [value, count] of sorted(fonts).slice(0, 25)) console.log(`  ${value}  ×${count}`);
+
+console.log("\n── corner radii ──");
+for (const [value, count] of sorted(radii).slice(0, 10)) console.log(`  ${value}  ×${count}`);
+
+console.log("\n✔ wrote docs/design/figma/tokens.json and docs/design/figma/copy.md");
