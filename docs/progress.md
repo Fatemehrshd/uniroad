@@ -26,14 +26,18 @@ Updated: 2026-10-10 · Current phase: **Phase 0 — foundations & design** · Br
       end of [`tech.md`](docs/design/tech.md).
 - [ ] Build phase 1 in both languages from the start (en LTR default + fa RTL), desktop and 390 px mobile.
 
+## Applied from the approved decisions (2026-10-10)
+- `application_fee` added to `cost_category` in [`common.ts`](src/lib/schemas/common.ts) + a unit test;
+  `docs/db-schema.md` §6 now records which questions are closed.
+- `--danger-ink` `#B42318` / `--danger-soft` `#FEF3F2` added to the design tokens with measured contrast
+  (6.57:1 on white, 6.05:1 on the soft red) — the Figma palette had no red at all.
+- `source_url` stays inline on every record (db-schema §6.4 closed) and `sources` + `doc_chunks` remain for
+  the chatbot text only.
+- Phase 1 sample photos come from Wikimedia Commons with author + licence, not the design's AI illustrations.
+
 ## Open questions
-- `docs/db-schema.md` §6: embedding size 768 vs 384 (§6.1) and `sources` table vs inline `source_url`
-  (§6.4 — my recommendation now is inline, because the design shows a source line per row; please confirm).
-- `cost_category` should probably gain an explicit `application_fee` value (the design shows that row).
-- The palette has **no red**, so error styling currently reuses the amber warning colours. Add a proper error
-  colour, or keep it as is?
-- The design's photos are AI-generated illustrations labelled "Not an official university photograph"; the
-  product rule says Commons photos with author + licence. Phase 1 sample data will use Commons photos — confirm.
+- Only one left from `docs/db-schema.md` §6: the embedding model / vector size (768 vs 384), needed in phase 3
+  before `doc_chunks` is created.
 
 ## Decisions approved
 - 2026-10-10 — git init + one branch per phase; commits use your own git name/email.
@@ -44,3 +48,7 @@ Updated: 2026-10-10 · Current phase: **Phase 0 — foundations & design** · Br
 - 2026-10-10 — **Compare and Saved stay in phase 4**.
 - 2026-10-10 — **Both languages are first-class from the start**: every screen in English LTR *and* Persian
   RTL, and every task report says how to check both, plus mobile.
+- 2026-10-10 — Keep `source_url` inline per record (no shared `sources` table for UI data).
+- 2026-10-10 — Add `application_fee` to the cost categories.
+- 2026-10-10 — Add a dedicated error colour to the palette (the design has none).
+- 2026-10-10 — Phase 1 sample photos: Wikimedia Commons with author + licence.

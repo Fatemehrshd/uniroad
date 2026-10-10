@@ -32,8 +32,23 @@ Borders: **1 px `#E7E7ED`** is the default; **1 px `#D9D6F3`** marks a selected 
 is the focus/active outline. The design is **flat** — it separates surfaces with 1 px borders, not shadows.
 Reserve shadows for floating layers only (sticky compare bar, menus, toasts).
 
-There is no red in the palette yet. Errors therefore reuse `--warning-*` for "not verified / sample" notes and
-`--ink`/`--muted` for genuine errors, until you add an error colour deliberately.
+### Error colours (added 2026-10-10, approved)
+
+The Figma palette contains **no red**, so these two tokens were added for genuine errors (a failed request, a
+failed save, a form problem). They are ours rather than the designer's — replace them if the design later
+provides its own:
+
+| Token | Value | Used for |
+|---|---|---|
+| `--danger-ink` | `#B42318` | error text, icons, `ErrorState` |
+| `--danger-soft` | `#FEF3F2` | error banner and invalid-field background |
+
+Measured WCAG contrast: `#B42318` on `#FFFFFF` **6.57:1**, on `#FEF3F2` **6.05:1**, on the page background
+`#FAFAF8` **6.29:1** — comfortably AA for normal text. For reference, the design's `--muted` measures **4.59:1**
+on `--page` and **4.80:1** on white: it clears the 4.5:1 minimum but with little headroom, so never use
+`--muted` for anything smaller than the design's 10–11 px captions.
+
+The amber `--warning-*` pair stays what it is: “unverified / sample / deadline” information, never an error.
 
 ## 2. Typography
 

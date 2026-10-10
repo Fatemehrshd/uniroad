@@ -103,6 +103,10 @@ The design has controls that the current `docs/api-contract.md` does not cover y
    a Compare button — phase 4, but the results page must leave room for it.
 4. University page tabs: **Overview · Programs · Admission · Costs · Insurance · Ask AI**; topic cards
    ("Program spotlight", "Life in Delft"), a "Your next steps" checklist card, and a "QS rank" stat.
-5. Costs include an **application fee** row, which the current `cost_category` enum should cover explicitly.
+5. ~~Costs include an application fee row~~ — **done**: `application_fee` was added to `cost_category`
+   (approved 2026-10-10) in [`common.ts`](src/lib/schemas/common.ts), with a unit test.
+6. Error styling has real colours now: `--danger-ink` / `--danger-soft` in
+   [`ui-design-system.md`](docs/design/ui-design-system.md), with measured contrast.
 
-These need the schemas/contract updated (a small, reviewed change) before the phase-1 pages are built.
+Items 1–4 still need the Zod schemas and `docs/api-contract.md` updated (a small, reviewed change) before the
+phase-1 pages are built.
