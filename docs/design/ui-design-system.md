@@ -2,7 +2,7 @@
 
 Every value below was extracted from the Figma file by
 [`figma-tokens.mjs`](scripts/figma-tokens.mjs) (`docs/design/figma/tokens.json`), not typed from memory.
-The exact wording of every screen is in [+copy.md](docs/design/figma/copy.md), and the frames themselves are in
+The exact wording of every screen is in [copy.md](docs/design/figma/copy.md), and the frames themselves are in
 `docs/design/screenshots/` (regenerate with `node scripts/export-figma.mjs`).
 
 **Design source:** Figma file `lXrYbrrWiH1YKeE3JrxKBA`, 28 frames — Home, Results, University overview,
