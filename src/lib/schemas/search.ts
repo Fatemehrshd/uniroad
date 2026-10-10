@@ -1,0 +1,63 @@
+import { z } from "zod";
+import { degreeLevelSchema, slugSchema } from "./common";
+import { universityCardSchema } from "./university";
+
+/* ------------------------------------------------------------------ *
+ * GET /api/universities — the search / filter endpoint.
+ * ------------------------------------------------------------------ */
+
+export const SEARCH_DEFAULT_PAGE_SIZE = 12;
+export const SEARCH_MAX_PAGE_SIZE = 24;
+
+/** `?country=nl,de` and `?country=nl&country=de` both become ["NL","DE"]. */
+function csvToList(value: unknown): string[] | undefined {
+  if (value === undefined || value === null) return undefined;
+  const parts = Array.isArray(value) ? value : [value];
+  const items = parts
+    .flatMap((part) => String(part).split(","))
+    .map((item) => item.trim())
+    .filter((item) => item.length > 0);
+  return items.length > 0 ? items : undefined;
+}
+
+/** Treat an empty query value (`?page=`) as "not provided". */
+function emptyToUndefined(value: unknown): unknown {
+  return value === "" ? undefined : value;
+}
+
+export const universitySearchQuerySchema = z.object({
+  /** Free text, matched against the university name and city. */
+  q: z.preprocess(emptyToUndefined, z.string().trim().min(2).max(80).optional()),
+  countries: z.preprocess(csvToList, z.array(z.string().trim().toUpperCase().length(2)).max(10).optional()),
+  fields: z.preprocess(csvToList, z.array(slugSchema).max(10).optional()),
+  degrees: z.preprocess(csvToList, z.array(degreeLevelSchema).max(3).optional()),
+  page: z.preprocess(emptyToUndefined, z.coerce.number().int().min(1).max(1000).default(1)),
+  pageSize: z.preprocess(
+    emptyToUndefined,
+    z.coerce.number().int().min(1).max(SEARCH_MAX_PAGE_SIZE).default(SEARCH_DEFAULT_PAGE_SIZE),
+  ),
+  locale: z.preprocess(emptyToUndefined, z.enum(["en", "fa"]).default("en")),
+});
+export type UniversitySearchQuery = z.infer<typeof universitySearchQuerySchema>;
+
+export const universitySearchResponseSchema = z.object({
+  items: z.array(universityCardSchema),
+  page: z.int().min(1),
+  pageSize: z.int().min(1).max(SEARCH_MAX_PAGE_SIZE),
+  total: z.int().nonnegative(),
+  hasMore: z.boolean(),
+});
+export type UniversitySearchResponse = z.infer<typeof universitySearchResponseSchema>;
+
+/** Turns a query string into the filter object the database query needs. */
+export function parseUniversitySearchQuery(searchParams: URLSearchParams): UniversitySearchQuery {
+  return universitySearchQuerySchema.parse({
+    q: searchParams.get("q") ?? undefined,
+    countries: searchParams.getAll("country").length > 0 ? searchParams.getAll("country") : undefined,
+    fields: searchParams.getAll("field").length > 0 ? searchParams.getAll("field") : undefined,
+    degrees: searchParams.getAll("degree").length > 0 ? searchParams.getAll("degree") : undefined,
+    page: searchParams.get("page") ?? undefined,
+    pageSize: searchParams.get("pageSize") ?? undefined,
+    locale: searchParams.get("locale") ?? undefined,
+  });
+}

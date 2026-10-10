@@ -1,0 +1,188 @@
+import { describe, expect, it } from "vitest";
+import {
+  CHAT_MAX_MESSAGES,
+  HTTP_STATUS_BY_ERROR_CODE,
+  admissionRequirementSchema,
+  apiErrorSchema,
+  buildApiError,
+  chatFeedbackRequestSchema,
+  chatRequestSchema,
+  errorCodeSchema,
+  parseUniversitySearchQuery,
+  trustSchema,
+  universityCardSchema,
+  universitySearchQuerySchema,
+  universitySearchResponseSchema,
+} from "../index";
+
+const UNIVERSITY_ID = "3f2504e0-4f89-41d3-9a0c-0305e82c3301";
+
+const trust = {
+  sourceUrl: "https://www.wikidata.org/wiki/Q000000",
+  lastVerified: "2026-10-10",
+  verified: false,
+  isSample: true,
+};
+
+const card = {
+  id: UNIVERSITY_ID,
+  slug: "sample-university-amsterdam",
+  name: "Sample University Amsterdam",
+  country: { code: "NL", name: "Netherlands" },
+  city: "Amsterdam",
+  summary: "Sample text used to check the card layout.",
+  image: null,
+  degrees: ["bachelor", "master"],
+  fields: [{ slug: "computer-science", name: "Computer Science" }],
+  bestRanking: null,
+  trust,
+};
+
+describe("API error format", () => {
+  it("accepts exactly the { code, message } shape", () => {
+    const parsed = apiErrorSchema.parse({ code: "NOT_FOUND", message: "University not found" });
+    expect(parsed).toEqual({ code: "NOT_FOUND", message: "University not found" });
+  });
+
+  it("rejects an unknown code so no route invents its own", () => {
+    expect(apiErrorSchema.safeParse({ code: "SOMETHING_ELSE", message: "x" }).success).toBe(false);
+    expect(apiErrorSchema.safeParse({ code: "NOT_FOUND", message: "" }).success).toBe(false);
+  });
+
+  it("builds errors through the shared helper only", () => {
+    expect(Object.keys(buildApiError("INTERNAL_ERROR", "Unexpected error"))).toEqual(["code", "message"]);
+  });
+
+  it("gives every error code an HTTP status", () => {
+    for (const code of errorCodeSchema.options) {
+      expect(HTTP_STATUS_BY_ERROR_CODE[code]).toBeGreaterThanOrEqual(400);
+    }
+  });
+});
+
+describe("data-trust block", () => {
+  it("requires source, date and flags", () => {
+    expect(trustSchema.safeParse(trust).success).toBe(true);
+    expect(trustSchema.safeParse({ ...trust, sourceUrl: "not-a-url" }).success).toBe(false);
+    expect(trustSchema.safeParse({ ...trust, lastVerified: "10/10/2026" }).success).toBe(false);
+    const { verified: _omitted, ...withoutVerified } = trust;
+    expect(trustSchema.safeParse(withoutVerified).success).toBe(false);
+  });
+});
+
+describe("university card", () => {
+  it("accepts a complete card", () => {
+    expect(universityCardSchema.safeParse(card).success).toBe(true);
+  });
+
+  it("rejects an unknown degree level", () => {
+    expect(universityCardSchema.safeParse({ ...card, degrees: ["diploma"] }).success).toBe(false);
+  });
+
+  it("rejects a photo without the Commons credit", () => {
+    const result = universityCardSchema.safeParse({
+      ...card,
+      image: { id: UNIVERSITY_ID, url: "https://example.org/a.jpg", alt: "Campus", width: 1200, height: 800, isPrimary: true },
+    });
+    expect(result.success).toBe(false);
+  });
+});
+
+describe("search / filter query", () => {
+  it("parses comma-separated and repeated filters", () => {
+    const params = new URLSearchParams("country=nl,de&field=computer-science&degree=master&page=2");
+    expect(parseUniversitySearchQuery(params)).toEqual({
+      countries: ["NL", "DE"],
+      fields: ["computer-science"],
+      degrees: ["master"],
+      page: 2,
+      pageSize: 12,
+      locale: "en",
+    });
+  });
+
+  it("caps the page size and rejects nonsense values", () => {
+    expect(universitySearchQuerySchema.safeParse({ pageSize: "100" }).success).toBe(false);
+    expect(universitySearchQuerySchema.safeParse({ page: "-1" }).success).toBe(false);
+    expect(universitySearchQuerySchema.safeParse({ pageSize: "24" }).success).toBe(true);
+  });
+
+  it("treats empty query values as not provided", () => {
+    expect(universitySearchQuerySchema.parse({ page: "", pageSize: "", q: "" })).toEqual({
+      page: 1,
+      pageSize: 12,
+      locale: "en",
+    });
+  });
+
+  it("validates the response envelope", () => {
+    const response = { items: [card], page: 1, pageSize: 12, total: 1, hasMore: false };
+    expect(universitySearchResponseSchema.safeParse(response).success).toBe(true);
+    expect(universitySearchResponseSchema.safeParse({ ...response, hasMore: "no" }).success).toBe(false);
+  });
+});
+
+describe("chat", () => {
+  it("accepts a normal question about one university", () => {
+    const request = {
+      universitySlug: "sample-university-amsterdam",
+      locale: "fa",
+      messages: [{ role: "user", content: "شهریه چقدر است؟" }],
+    };
+    expect(chatRequestSchema.safeParse(request).success).toBe(true);
+  });
+
+  it("refuses a conversation that does not end with a user message", () => {
+    const request = {
+      universitySlug: "sample-university-amsterdam",
+      locale: "en",
+      messages: [{ role: "assistant", content: "Hello" }],
+    };
+    expect(chatRequestSchema.safeParse(request).success).toBe(false);
+  });
+
+  it("refuses too long or empty conversations", () => {
+    const tooMany = {
+      universitySlug: "sample-university-amsterdam",
+      locale: "en",
+      messages: Array.from({ length: CHAT_MAX_MESSAGES + 1 }, () => ({ role: "user" as const, content: "hi" })),
+    };
+    expect(chatRequestSchema.safeParse(tooMany).success).toBe(false);
+    expect(
+      chatRequestSchema.safeParse({ universitySlug: "A", locale: "en", messages: [{ role: "user", content: "hi" }] })
+        .success,
+    ).toBe(false);
+  });
+});
+
+describe("chat feedback", () => {
+  it("accepts a rating and rejects anything else", () => {
+    const feedback = {
+      universitySlug: "sample-university-amsterdam",
+      locale: "en",
+      rating: "helpful",
+      question: "How much is the tuition fee?",
+    };
+    expect(chatFeedbackRequestSchema.safeParse(feedback).success).toBe(true);
+    expect(chatFeedbackRequestSchema.safeParse({ ...feedback, rating: "great" }).success).toBe(false);
+  });
+});
+
+describe("admission requirements", () => {
+  it("keeps the domestic / international split", () => {
+    const requirement = {
+      id: UNIVERSITY_ID,
+      audience: "international",
+      degreeLevel: "master",
+      title: "English language requirement",
+      description: "IELTS 6.5 overall, no band below 6.0",
+      isRequired: true,
+      minGpa: null,
+      languageTest: "IELTS",
+      minLanguageScore: 6.5,
+      trust,
+    };
+    expect(admissionRequirementSchema.parse(requirement).audience).toBe("international");
+    expect(admissionRequirementSchema.safeParse({ ...requirement, audience: "everyone" }).success).toBe(false);
+  });
+});
