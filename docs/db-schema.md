@@ -30,7 +30,7 @@ There are three kinds of tables:
 |---|---|
 | `degree_level` | `bachelor`, `master`, `phd` |
 | `audience` | `domestic`, `international` |
-| `cost_category` | `tuition`, `living`, `insurance`, `other` |
+| `cost_category` | `tuition`, `living`, `insurance`, `application_fee`, `other` |
 | `cost_period` | `year`, `semester`, `month`, `one_time` |
 | `doc_type` | `official_page`, `wikipedia`, `wikidata`, `commons`, `other` |
 | `feedback_rating` | `helpful`, `not_helpful` |
@@ -148,7 +148,7 @@ Index: `(university_id)`, `(field_id, degree_level)` for the filter query.
 | id | uuid, PK | |
 | university_id | uuid → universities | |
 | audience | `audience`, null | null = same for everyone |
-| category | `cost_category` | tuition / living / insurance / other |
+| category | `cost_category` | tuition / living / insurance / application_fee / other (the design shows an explicit "Application fee" row) |
 | label_en, label_fa | text | e.g. "Health insurance (per year)" |
 | amount | numeric(12,2), null | |
 | currency | char(3), null | |
@@ -261,20 +261,21 @@ And one matching child row in `programs`:
 
 ---
 
-## 6. Open questions (please decide when you can)
+## 6. Questions — resolved and still open
 
-1. **Embedding model / vector size.** We must pick one free model before creating
-   `doc_chunks`. `768` fits a free Gemini embedding model; `384` fits a small
-   open-source one. This only matters in phase 3, but the column width is fixed now.
-2. **`program_deadlines` table** — keep it, or fold deadlines into
-   `admission_requirements` as plain text? It depends on what your design shows; I'll
-   adjust once I can see the screens.
-3. **Structured admission fields** (`min_gpa`, `language_test`, `min_language_score`) —
-   keep, or move everything into the description text? Keeping them makes the UI
-   sortable, but only if the official pages actually provide them.
-4. **`sources` vs. inline `source_url`.** Right now data tables keep `source_url`
-   inline (simple, matches your rule "every record stores source_url") **and** `sources`
-   exists for chatbot text. If you prefer one shared `sources` table referenced by id,
-   say so — cleaner, but every UI block then needs an extra join.
-5. None of this is written to code yet. Next step after approval is `docs/api-contract.md`
-   + shared Zod schemas.
+**Resolved** (after reading the exported Figma design and with your decisions on 2026-10-10):
+
+1. ~~Embedding model / vector size~~ — **still open**, to be decided in phase 3 before `doc_chunks` is
+   created. `768` fits a free Gemini embedding model, `384` fits a small open-source one.
+2. **`program_deadlines` stays.** The design shows a deadline chip (`Deadline: 15 Jan 2027`) on the
+   university card and a deadline row in the compare table, so deadlines are real data, not prose.
+3. **Structured admission fields stay** (`min_gpa`, `language_test`, `min_language_score`). The compare
+   table has an explicit `IELTS overall · 6.5` row, which is exactly `language_test` + `min_language_score`.
+4. **`source_url` stays inline on every record.** The design shows `Source ↗ · Last verified: …` under
+   every data block *and* on every row of the compare table, so a shared `sources` table would only add
+   joins. `sources` + `doc_chunks` remain for the chatbot's stored text only.
+5. **`application_fee` added to `cost_category`** (approved 2026-10-10) because the design shows an
+   application-fee row. Implemented in [`common.ts`](src/lib/schemas/common.ts).
+
+**Still open:** the embedding model/vector size (§6.1) and the photo credit for AI-generated illustrations
+(phase 1 sample data uses Wikimedia Commons photos with author + licence, approved 2026-10-10).

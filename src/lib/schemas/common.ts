@@ -81,7 +81,13 @@ export type DegreeLevel = z.infer<typeof degreeLevelSchema>;
 export const audienceSchema = z.enum(["domestic", "international"]);
 export type Audience = z.infer<typeof audienceSchema>;
 
-export const costCategorySchema = z.enum(["tuition", "living", "insurance", "other"]);
+export const costCategorySchema = z.enum([
+  "tuition",
+  "living",
+  "insurance",
+  "application_fee", // the design shows an explicit "Application fee" row
+  "other",
+]);
 export type CostCategory = z.infer<typeof costCategorySchema>;
 
 export const costPeriodSchema = z.enum(["year", "semester", "month", "one_time"]);

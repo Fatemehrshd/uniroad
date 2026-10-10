@@ -7,6 +7,7 @@ import {
   buildApiError,
   chatFeedbackRequestSchema,
   chatRequestSchema,
+  costCategorySchema,
   errorCodeSchema,
   parseUniversitySearchQuery,
   trustSchema,
@@ -57,6 +58,15 @@ describe("API error format", () => {
     for (const code of errorCodeSchema.options) {
       expect(HTTP_STATUS_BY_ERROR_CODE[code]).toBeGreaterThanOrEqual(400);
     }
+  });
+});
+
+describe("cost categories", () => {
+  it("covers the rows the design shows, including the application fee", () => {
+    for (const category of ["tuition", "living", "insurance", "application_fee", "other"]) {
+      expect(costCategorySchema.safeParse(category).success).toBe(true);
+    }
+    expect(costCategorySchema.safeParse("books").success).toBe(false);
   });
 });
 
