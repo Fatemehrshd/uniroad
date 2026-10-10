@@ -75,7 +75,11 @@ describe("data-trust block", () => {
     expect(trustSchema.safeParse(trust).success).toBe(true);
     expect(trustSchema.safeParse({ ...trust, sourceUrl: "not-a-url" }).success).toBe(false);
     expect(trustSchema.safeParse({ ...trust, lastVerified: "10/10/2026" }).success).toBe(false);
-    const { verified: _omitted, ...withoutVerified } = trust;
+    const withoutVerified = {
+      sourceUrl: trust.sourceUrl,
+      lastVerified: trust.lastVerified,
+      isSample: trust.isSample,
+    };
     expect(trustSchema.safeParse(withoutVerified).success).toBe(false);
   });
 });
