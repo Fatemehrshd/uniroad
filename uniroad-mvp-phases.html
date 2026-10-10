@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uniroad – تعریف پروژه و فازهای MVP</title>
+<style>
+  :root{
+    --bg:#FAFAF8; --card:#fff; --ink:#1F2937; --muted:#6B7280;
+    --primary:#3730A3; --primary-soft:#EEF2FF; --amber:#B45309; --amber-soft:#FEF3C7;
+    --line:#E5E7EB;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;line-height:1.9;font-size:16px}
+  .wrap{max-width:900px;margin:0 auto;padding:32px 16px 64px}
+  header{margin-bottom:28px}
+  h1{font-size:28px;margin:0 0 6px;color:var(--primary)}
+  .sub{color:var(--muted);margin:0}
+  h2{font-size:20px;margin:36px 0 12px;color:var(--primary)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+  ul{margin:8px 0 0;padding-inline-start:22px}
+  li{margin:2px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .tag{display:inline-block;background:var(--primary-soft);color:var(--primary);
+    border-radius:999px;padding:2px 12px;font-size:13px;margin:2px 0 2px 6px;direction:ltr}
+  .phase{border-inline-start:5px solid var(--primary)}
+  .phase h3{margin:0 0 4px;font-size:18px}
+  .goal{color:var(--muted);margin:0 0 8px}
+  .label{font-weight:700;margin-top:10px;display:block}
+  .done{background:var(--primary-soft);border-radius:10px;padding:8px 12px;margin-top:10px}
+  .say{background:#F3F4F6;border-radius:10px;padding:8px 12px;margin-top:10px;direction:ltr;text-align:left;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.7}
+  .warn{background:var(--amber-soft);color:var(--amber);border-radius:10px;padding:10px 14px}
+  .num{display:inline-block;background:var(--primary);color:#fff;border-radius:8px;
+    padding:0 10px;margin-inline-end:8px;font-size:15px}
+  .out li{color:var(--muted)}
+  footer{margin-top:36px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Uniroad</h1>
+  <p class="sub">پلتفرم اپلای تحصیلی: فیلتر دانشگاه، اطلاعات پذیرش و چت‌بات هوشمند · تعریف پروژه و فازهای MVP</p>
+</header>
+
+<h2>تعریف پروژه</h2>
+<div class="card">
+  <p style="margin-top:0">کاربر بر اساس <b>رشته، کشور و مقطع</b> فیلتر می‌کند و دانشگاه‌های مرتبط را با عکس می‌بیند. در صفحه‌ی هر دانشگاه: اطلاعات کامل، لینک رسمی برنامه، رتبه، هزینه‌ها و شرایط پذیرش (دانشجوی محلی و بین‌المللی). یک چت‌بات هم درباره‌ی همان دانشگاه (ریفاند، بیمه، هزینه و...) جواب می‌دهد، فقط از روی متن‌های رسمی و همراه لینک منبع.</p>
+  <ul>
+    <li>رابط دوزبانه: فارسی (راست‌به‌چپ) و انگلیسی</li>
+    <li>ساخت با ایجنت (Kiro) از روی طرح Figma</li>
+    <li>هزینه‌ی صفر: فقط طرح‌های رایگان</li>
+  </ul>
+</div>
+
+<h2>استک</h2>
+<div class="card">
+  <span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span><span class="tag">shadcn/ui</span>
+  <span class="tag">next-intl</span><span class="tag">Zod</span><span class="tag">Drizzle</span>
+  <span class="tag">PostgreSQL (Supabase)</span><span class="tag">pgvector</span><span class="tag">Supabase Storage</span>
+  <span class="tag">Vercel AI SDK</span><span class="tag">Vercel</span><span class="tag">Python (فقط خط لوله‌ی داده)</span>
+  <span class="tag">Vitest + Playwright (کم)</span>
+  <p style="margin-bottom:0;color:var(--muted)">یک پروژه‌ی واحد با پوشه‌های منظم (modular monolith). بدون microservice، Redis و MinIO.</p>
+</div>
+
+<h2>قوانین ثابت</h2>
+<div class="grid">
+  <div class="card"><b>داده</b><ul>
+    <li>پایه و عکس: Wikidata / Wikipedia / Commons</li>
+    <li>پذیرش، ددلاین، هزینه: فقط سایت رسمی دانشگاه</li>
+    <li>هر رکورد: منبع + تاریخ بررسی + وضعیت تأیید</li>
+    <li>داده‌ی ناموجود جعل نشود</li></ul></div>
+  <div class="card"><b>چت‌بات</b><ul>
+    <li>RAG فقط روی متن همان دانشگاه</li>
+    <li>همیشه لینک منبع</li>
+    <li>اگر نمی‌داند: «اطلاعات دقیق ندارم»</li>
+    <li>محدودیت تعداد درخواست</li></ul></div>
+  <div class="card"><b>رنکینگ</b><ul>
+    <li>اسکرپ QS ممنوع</li>
+    <li>ورود دستی: رتبه، سال، منبع، لینک</li></ul></div>
+  <div class="card"><b>کیفیت</b><ul>
+    <li>کامپوننت‌های قابل‌استفاده‌ی مجدد</li>
+    <li>Skeleton برای لودینگ</li>
+    <li>مدیریت یکپارچه‌ی خطا (یک ErrorState + قالب {code, message})</li>
+    <li>تست کم و هدفمند</li></ul></div>
+</div>
+
+<h2>فازها</h2>
+
+<div class="card phase">
+  <h3><span class="num">۰</span>پایه و طراحی</h3>
+  <p class="goal">قبل از هر کدی، تصمیم‌ها ثبت شوند.</p>
+  <span class="label">کارهای کلیدی</span>
+  <ul>
+    <li>طرح Figma مرتب (اسم‌گذاری frameها، نسخه‌ی فارسی/انگلیسی/موبایل)</li>
+    <li>اتصال Figma MCP و تست آن</li>
+    <li>فایل‌های steering: product.md، tech.md، ui-design-system.md</li>
+    <li>طراحی ساختار دیتابیس</li>
+  </ul>
+  <div class="done"><b>پایان فاز:</b> فایل‌های steering و schema تأیید شده‌اند.</div>
+  <div class="say">Start with phase 0 only. Create the steering files and propose the DB schema, then stop for my approval.</div>
+</div>
+
+<div class="card phase">
+  <h3><span class="num">۱</span>اسکلت، دیتابیس و صفحات اصلی</h3>
+  <p class="goal">برنامه با داده‌ی نمونه کار کند و مثل Figma باشد.</p>
+  <span class="label">کارهای کلیدی</span>
+  <ul>
+    <li>راه‌اندازی پروژه، Supabase، Drizzle، next-intl و RTL</li>
+    <li>کامپوننت‌های پایه، Skeleton و خطای یکپارچه</li>
+    <li>داده‌ی نمونه (حدود ۵ دانشگاه، دستی)</li>
+    <li>صفحه‌ی اصلی + نتایج با فیلتر + صفحه‌ی جزئیات دانشگاه (تب پذیرش محلی/بین‌المللی)</li>
+  </ul>
+  <div class="done"><b>پایان فاز:</b> فیلتر رشته/کشور/مقطع و صفحه‌ی جزئیات با داده‌ی نمونه، در فارسی و موبایل درست کار می‌کند.</div>
+  <div class="say">Implement phase 1 (skeleton, DB, sample data, pages from Figma) task by task. After each task tell me how to check it, including Persian RTL and mobile.</div>
+</div>
+
+<div class="card phase">
+  <h3><span class="num">۲</span>خط لوله‌ی داده</h3>
+  <p class="goal">داده‌ی واقعی جایگزین نمونه شود.</p>
+  <span class="label">کارهای کلیدی</span>
+  <ul>
+    <li>اسکریپت Python: لیست دانشگاه‌ها و عکس از Wikidata/Commons (با نام عکاس و مجوز)</li>
+    <li>خواندن صفحات رسمی دانشگاه و استخراج به JSON (برنامه‌ها، شرایط پذیرش، هزینه‌ها، ددلاین)</li>
+    <li>اعتبارسنجی با Zod، ثبت منبع و تاریخ</li>
+    <li>ورود دستی رتبه</li>
+    <li>صف بازبینی (verified / not verified)</li>
+  </ul>
+  <div class="done"><b>پایان فاز:</b> حدود ۳۰ دانشگاه در ۱ تا ۲ کشور، و چند نمونه با سایت رسمی تطبیق داده شده.</div>
+  <div class="say">Implement phase 2 (data pipeline). Never invent data. Run it on 3 universities first and show me the results before scaling up.</div>
+</div>
+
+<div class="card phase">
+  <h3><span class="num">۳</span>چت‌بات و RAG</h3>
+  <p class="goal">پرسش و پاسخ قابل‌اعتماد درباره‌ی هر دانشگاه.</p>
+  <span class="label">کارهای کلیدی</span>
+  <ul>
+    <li>تکه‌تکه کردن متن‌های رسمی و ساخت embedding با مدل رایگان</li>
+    <li>جست‌وجوی pgvector با فیلتر دانشگاه</li>
+    <li>چت با streaming، لینک منبع، حالت «نمی‌دانم»</li>
+    <li>rate limit و دکمه‌ی «این جواب مفید بود؟»</li>
+    <li>چند سؤال آزمایشی (ریفاند، بیمه، هزینه) برای سنجش دقت</li>
+  </ul>
+  <div class="done"><b>پایان فاز:</b> جواب‌ها فقط از متن منبع می‌آیند و برای سؤال بی‌جواب، چت‌بات می‌گوید نمی‌داند.</div>
+  <div class="say">Implement phase 3 (chatbot and RAG). Answers must come only from retrieved text with source links. Test with 10 sample questions, including ones with no answer.</div>
+</div>
+
+<div class="card phase">
+  <h3><span class="num">۴</span>امکانات تکمیلی</h3>
+  <p class="goal">استفاده‌ی راحت‌تر و نگهداری آسان‌تر.</p>
+  <span class="label">کارهای کلیدی</span>
+  <ul>
+    <li>مقایسه‌ی ۲ تا ۳ دانشگاه</li>
+    <li>لیست ذخیره‌شده‌ها (بدون لاگین، با ذخیره در مرورگر)</li>
+    <li>پنل ادمین ساده برای ویرایش داده و تأیید رکوردها</li>
+  </ul>
+  <div class="done"><b>پایان فاز:</b> بدون دست زدن به کد، می‌شود داده را ویرایش و تأیید کرد.</div>
+  <div class="say">Implement phase 4 (compare, saved list, simple admin panel). Keep it minimal.</div>
+</div>
+
+<div class="card phase">
+  <h3><span class="num">۵</span>آماده‌سازی انتشار</h3>
+  <p class="goal">امن، چک‌شده و آنلاین.</p>
+  <span class="label">کارهای کلیدی</span>
+  <ul>
+    <li>تست End-to-End مسیر اصلی (۳ تا ۵ تست)</li>
+    <li>SEO پایه، متن هشدار «در سایت رسمی تأیید کنید»</li>
+    <li>بررسی کلیدهای API و فایل .env</li>
+    <li>انتشار روی Vercel، چک نهایی فارسی و موبایل</li>
+    <li>چند کاربر واقعی امتحان کنند و بازخورد بدهند</li>
+  </ul>
+  <div class="done"><b>پایان فاز:</b> سایت آنلاین است و بازخورد اولیه جمع شده.</div>
+  <div class="say">Prepare for release (phase 5): E2E tests for the main flow, SEO, env check, deploy to Vercel. List anything risky before deploying.</div>
+</div>
+
+<h2>بعد از MVP</h2>
+<div class="card out"><ul>
+  <li>ثبت‌نام و لاگین، پیگیری وضعیت اپلای</li>
+  <li>کشورها و رشته‌های بیشتر، به‌روزرسانی خودکار داده</li>
+  <li>مجوز رسمی داده‌ی رنکینگ</li>
+  <li>اپ موبایل، پرداخت، Sentry و آنالیتیکس</li>
+</ul></div>
+
+<div class="warn"><b>یادآوری:</b> بعد از هر فاز بایست، خودت چک کن (فارسی، موبایل، درستی داده)، commit بزن و بعد برو فاز بعد. هر فاز در یک شاخه‌ی git جدا.</div>
+
+<footer>نکته: جمله‌های انگلیسی زیر هر فاز نمونه‌ی شروع گفتگو با ایجنت هستند.</footer>
+</div>
+</body>
+</html>
