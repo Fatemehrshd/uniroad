@@ -1,0 +1,35 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# next.js
+.next/
+out/
+build/
+.turbo/
+next-env.d.ts
+
+# env and secrets — never commit these
+.env
+.env.*
+!.env.example
+
+# python data pipeline (phase 2)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+data/raw/
+
+# tests / coverage
+coverage/
+playwright-report/
+test-results/
+
+# editor / tool folders
+.freebuff/
+
+# misc
+.DS_Store
+*.log

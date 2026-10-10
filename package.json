@@ -1,0 +1,19 @@
+{
+  "name": "uniroad",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Uniroad — study-abroad platform (Next.js app is added in phase 1)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "zod": "^4.1.11"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
