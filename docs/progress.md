@@ -19,12 +19,11 @@ Updated: 2026-10-10 · Current phase: **Phase 0 — foundations & design** · Br
 - **Phase 0 is complete** once you approve these three documents.
 
 ## Next
-- [ ] Your review of the three steering docs, then **Phase 1**. Per your protocol I write
-      `docs/specs/phase-1.md` (Requirements / Design / Tasks) and stop for review before any code.
-- [ ] Small reviewed change first: the contract/schemas need the extra controls the design revealed
-      (annual tuition + language filters, sort, application-fee cost category, compare bar). Listed at the
-      end of [`tech.md`](docs/design/tech.md).
-- [ ] Build phase 1 in both languages from the start (en LTR default + fa RTL), desktop and 390 px mobile.
+- [ ] **Waiting for your review of [`docs/specs/phase-1.md`](docs/specs/phase-1.md)** — Requirements / Design /
+      Tasks, plus 3 small decisions (seed-script runner, Save/Compare buttons, tuition-filter currency).
+- [ ] After approval: branch `phase-1-skeleton`, then implement T1…T15 one task at a time, each with a
+      how-to-check note for Persian RTL, English LTR and 390 px mobile.
+- [ ] T14 carries the contract/schema additions the design revealed (annual tuition + language filters, sort).
 
 ## Applied from the approved decisions (2026-10-10)
 - `application_fee` added to `cost_category` in [`common.ts`](src/lib/schemas/common.ts) + a unit test;
