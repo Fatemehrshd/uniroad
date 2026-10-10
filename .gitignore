@@ -32,6 +32,7 @@ test-results/
 
 # generated Figma export — regenerate with `node scripts/export-figma.mjs`
 docs/design/figma/file.json
+docs/design/figma/nodes-deep.json
 docs/design/figma/image-urls.json
 docs/design/screenshots/
 
