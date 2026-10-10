@@ -117,8 +117,11 @@ have no page of their own.
 
 ## 3. Tasks (checklist — one logical change and one commit each)
 
-- [ ] **T1 — Scaffold.** Next.js + TypeScript + Tailwind + shadcn/ui in `src/`, eslint/prettier from the
-      framework defaults, `.env.example` updated. *Check:* `npm run dev` shows a hello page in both locales.
+- [x] **T1 — Scaffold.** ✅ Done 2026-10-11: Next.js 16.4 + React 19.3 + TypeScript + Tailwind v4 + ESLint in
+      `src/`, `tsx` added for database scripts, `.env.example` unchanged so far. *Verified:* dev server answers
+      `200` on `/`, the HTML has `<html lang="en">` and the placeholder copy, the served CSS is 9.7 KB with
+      Tailwind's preflight and our utilities/rules compiled, `npm run typecheck` (`next typegen && tsc --noEmit`)
+      exit 0, `npm test` 18 passed, an unknown URL answers `404`. shadcn/ui itself is initialised in T5.
 - [ ] **T2 — i18n and RTL.** next-intl routing, `en`/`fa` catalogues, locale switcher in the header, fonts,
       `lang`/`dir` on `<html>`. *Check:* switching language mirrors the layout; Persian uses Vazirmatn.
 - [ ] **T3 — Design tokens.** Theme from [`tokens.json`](docs/design/figma/tokens.json) → Tailwind/CSS
@@ -148,17 +151,12 @@ Each task ends with: how to run it, how to check it in Persian and English, and 
 
 ---
 
-## 4. Decisions I need from you before T1
+## 4. Decisions — all three confirmed on 2026-10-10
 
-1. **Database scripts runner.** This Node build cannot execute TypeScript files (tested:
-   `ERR_NO_TYPESCRIPT`), so the seed script needs either (a) **`tsx`** as a single dev dependency, or (b) a
-   dev-only seed route inside the app. I recommend **`tsx`** — one small, standard tool, and it also serves the
-   phase-2 verification scripts.
-2. **Save / Compare buttons on the cards.** They are in the design, but the lists are phase 4. I recommend
-   **rendering them exactly as designed and leaving them inactive** (so the layout matches), instead of hiding
-   them and having to redo the card later.
-3. **Currency honesty for the tuition filter.** I recommend band filters that only compare EUR-priced
-   programmes, with a visible note, rather than converting SEK/DKK into euros at a rate we cannot verify.
-
-Everything else in this document follows your already-approved rules; say the word on these three and I will
-start with T1.
+1. **Database scripts runner:** use **`tsx`** (one dev dependency) because this Node build cannot execute
+   TypeScript files directly (tested: `ERR_NO_TYPESCRIPT`). Added to `package.json` in T1; the seed script is
+   `scripts/seed.ts`, run with `tsx` in T8.
+2. **Save / Compare buttons:** render them exactly as designed but **inactive** in phase 1, so the card layout
+   matches the design and phase 4 only has to wire them up.
+3. **Tuition filter:** euro-only **bands** with a visible note, so we never convert foreign currencies at a rate
+   we cannot verify. Real amounts and their own currency always stay as published.

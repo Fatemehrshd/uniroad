@@ -36,6 +36,11 @@ docs/design/figma/nodes-deep.json
 docs/design/figma/image-urls.json
 docs/design/screenshots/
 
+# vercel / build artifacts
+.vercel
+*.tsbuildinfo
+
 # misc
 .DS_Store
 *.log
+*.pem

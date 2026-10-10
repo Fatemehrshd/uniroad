@@ -18,12 +18,20 @@ Updated: 2026-10-10 · Current phase: **Phase 0 — foundations & design** · Br
   [`ui-design-system.md`](docs/design/ui-design-system.md) (knowledge.md points here).
 - **Phase 0 is complete** once you approve these three documents.
 
-## Next
-- [ ] **Waiting for your review of [`docs/specs/phase-1.md`](docs/specs/phase-1.md)** — Requirements / Design /
-      Tasks, plus 3 small decisions (seed-script runner, Save/Compare buttons, tuition-filter currency).
-- [ ] After approval: branch `phase-1-skeleton`, then implement T1…T15 one task at a time, each with a
-      how-to-check note for Persian RTL, English LTR and 390 px mobile.
-- [ ] T14 carries the contract/schema additions the design revealed (annual tuition + language filters, sort).
+## Phase 1 — task status (branch `phase-1-skeleton`)
+Spec: [`docs/specs/phase-1.md`](docs/specs/phase-1.md) — approved by you on 2026-10-10, all 3 decisions confirmed.
+
+- [x] **T1 — scaffold.** Next.js 16.4 + React 19.3 + TypeScript + Tailwind v4 + ESLint, `tsx` added for the
+      database scripts. Verified: `/` answers 200 with the placeholder page, `<html lang="en">` present, the
+      served CSS (9.7 KB) contains Tailwind's preflight plus our compiled utilities and colours,
+      `npm run typecheck` exit 0, `npm test` 18 passed, unknown URL → 404.
+- [ ] **T2 — i18n + RTL** (next-intl, en/fa catalogues, locale switcher, fonts, `lang`/`dir`). ← next
+- [ ] T3 tokens · T4 shell · T5 shadcn primitives · T6 errors/loading · T7 database · T8 seed ·
+      T9 trust components · T10 home · T11 results · T12–T13 university page · T14 contract additions ·
+      T15 wrap-up.
+
+The dev server runs at **http://127.0.0.1:3000** (`npm run dev`), shown in the Preview tab. Stop it when you
+are done: `kill 18040` (or Ctrl+C in the terminal that started it).
 
 ## Applied from the approved decisions (2026-10-10)
 - `application_fee` added to `cost_category` in [`common.ts`](src/lib/schemas/common.ts) + a unit test;
