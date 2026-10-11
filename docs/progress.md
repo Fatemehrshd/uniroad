@@ -1,6 +1,6 @@
 # Uniroad — progress log
 
-Updated: 2026-10-10 · Current phase: **Phase 0 — foundations & design** · Branch: `phase-0-foundations`
+Updated: 2026-10-11 · Current phase: **Phase 1 — skeleton, database and the main pages** · Branch: `phase-1-skeleton`
 
 ## Done
 - **Step 1** — `knowledge.md` + this file; git initialized (`phase-0-foundations`), `.env` verified ignored.
@@ -25,13 +25,23 @@ Spec: [`docs/specs/phase-1.md`](docs/specs/phase-1.md) — approved by you on 20
       database scripts. Verified: `/` answers 200 with the placeholder page, `<html lang="en">` present, the
       served CSS (9.7 KB) contains Tailwind's preflight plus our compiled utilities and colours,
       `npm run typecheck` exit 0, `npm test` 18 passed, unknown URL → 404.
-- [ ] **T2 — i18n + RTL** (next-intl, en/fa catalogues, locale switcher, fonts, `lang`/`dir`). ← next
-- [ ] T3 tokens · T4 shell · T5 shadcn primitives · T6 errors/loading · T7 database · T8 seed ·
+- [x] **T2 — i18n + RTL.** next-intl 4.14 (`src/i18n/{routing,request,navigation}.ts`), `src/proxy.ts`,
+      `src/messages/{en,fa}.json`, `LocaleSwitcher` header stub, Inter + Vazirmatn. Verified: `/` → `307 /en`;
+      `/en` 200 `lang=en dir=ltr` + Inter, `/fa` 200 `lang=fa dir=rtl` + Vazirmatn (fonts self-hosted, served
+      as `font/woff2`); the `EN / فارسی` link switches locale client-side; 390 px: no overflow, no clipped
+      text; `typecheck` 0, `lint` 0, 18 tests pass, `next build` exit 0 with `/en` and `/fa` prerendered;
+      `npm audit --omit=dev` → 0 vulnerabilities.
+- [ ] **T3 tokens** ← next · T4 shell · T5 shadcn primitives · T6 errors/loading · T7 database · T8 seed ·
       T9 trust components · T10 home · T11 results · T12–T13 university page · T14 contract additions ·
       T15 wrap-up.
 
+Known gap carried into **T6**: a 404 for a URL that matches no route (e.g. `/en/nope`) is rendered by Next's
+built-in default page, so it has no `lang`/`dir` — `not-found.tsx` and `global-not-found.tsx` are T6's job.
+Also, the T2 language switcher drops query parameters; the real header (T4) and the results page (T11) must
+keep them.
+
 The dev server runs at **http://127.0.0.1:3000** (`npm run dev`), shown in the Preview tab. Stop it when you
-are done: `kill 18040` (or Ctrl+C in the terminal that started it).
+are done: `kill 9649` (or Ctrl+C in the terminal that started it).
 
 ## Applied from the approved decisions (2026-10-10)
 - `application_fee` added to `cost_category` in [`common.ts`](src/lib/schemas/common.ts) + a unit test;
@@ -59,3 +69,6 @@ are done: `kill 18040` (or Ctrl+C in the terminal that started it).
 - 2026-10-10 — Add `application_fee` to the cost categories.
 - 2026-10-10 — Add a dedicated error colour to the palette (the design has none).
 - 2026-10-10 — Phase 1 sample photos: Wikimedia Commons with author + licence.
+- 2026-10-11 — Locale always in the URL (`localePrefix: "always"`, `localeDetection: false`) so every link and
+  check is deterministic; `/` redirects to `/en`. Recorded in `docs/design/tech.md`.
+- 2026-10-11 — next-intl files live in `src/i18n/` (the library's own convention), not `src/lib/i18n/`.

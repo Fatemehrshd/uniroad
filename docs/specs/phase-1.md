@@ -1,7 +1,7 @@
 # Phase 1 — skeleton, database and the main pages
 
-**Status: draft for your review.** No phase-1 code has been written. Branch will be `phase-1-skeleton`,
-created from `phase-0-foundations` after you approve this document.
+**Status: approved 2026-10-10, being built.** Branch `phase-1-skeleton` (from `phase-0-foundations`).
+Progress lives in the checklist in §3; T1 and T2 are done.
 
 Goal in one line: **the app runs with sample data and looks like the Figma design, in Persian RTL and
 English LTR, on desktop and mobile.**
@@ -83,7 +83,7 @@ links shareable and the back button working.
 
 ### Folders (from [`tech.md`](docs/design/tech.md))
 `src/app/[locale]/…`, `src/app/api/…`, `src/components/{ui,universities,filters,trust,chat,layout}/`,
-`src/lib/{schemas,db,i18n,format}/`, `src/messages/{en,fa}.json`, `scripts/seed.ts`.
+`src/lib/{schemas,db,format}/`, `src/i18n/…` + `src/proxy.ts`, `src/messages/{en,fa}.json`, `scripts/seed.ts`.
 
 ### i18n
 - next-intl with `locales: ["en","fa"]`, `defaultLocale: "en"`; `<html lang dir>` set from the locale.
@@ -122,8 +122,14 @@ have no page of their own.
       `200` on `/`, the HTML has `<html lang="en">` and the placeholder copy, the served CSS is 9.7 KB with
       Tailwind's preflight and our utilities/rules compiled, `npm run typecheck` (`next typegen && tsc --noEmit`)
       exit 0, `npm test` 18 passed, an unknown URL answers `404`. shadcn/ui itself is initialised in T5.
-- [ ] **T2 — i18n and RTL.** next-intl routing, `en`/`fa` catalogues, locale switcher in the header, fonts,
-      `lang`/`dir` on `<html>`. *Check:* switching language mirrors the layout; Persian uses Vazirmatn.
+- [x] **T2 — i18n and RTL.** ✅ Done 2026-10-11: next-intl 4.14 (`src/i18n/routing.ts`, `request.ts`,
+      `navigation.ts`), `src/proxy.ts` for locale negotiation, `src/messages/{en,fa}.json` (copy taken from
+      [`copy.md`](docs/design/figma/copy.md)), a `LocaleSwitcher` header stub, Inter + Vazirmatn via
+      `next/font`, `lang`/`dir` set from the locale. *Verified:* `/` → `307 /en`; `/en` **200** `lang=en
+      dir=ltr` with Inter, `/fa` **200** `lang=fa dir=rtl` with Vazirmatn (both self-hosted, 3 woff2 files
+      served as `font/woff2`); `EN / فارسی` link switches locale client-side; `/en/nope` → 404; 390 px has no
+      horizontal overflow and no clipped text; `npm run typecheck` exit 0, `npm run lint` exit 0, `npm test`
+      18 passed, `npm run build` exit 0 (`/en` and `/fa` prerendered).
 - [ ] **T3 — Design tokens.** Theme from [`tokens.json`](docs/design/figma/tokens.json) → Tailwind/CSS
       variables incl. `--danger-*`, plus a small type scale. *Check:* a token page renders every colour, font
       size and radius.
@@ -152,6 +158,15 @@ Each task ends with: how to run it, how to check it in Persian and English, and 
 ---
 
 ## 4. Decisions — all three confirmed on 2026-10-10
+
+Two further decisions were taken while building T2 (both recorded in
+[`tech.md`](docs/design/tech.md#internationalisation-rules)):
+
+4. **Locale in the URL, always.** `localePrefix: "always"` + `localeDetection: false`: every page lives under
+   `/en/…` or `/fa/…`, and `/` redirects to `/en`. Predictable links and checks, and clean per-locale URLs for
+   phase 5 SEO — instead of a language guessed from the browser's headers.
+5. **`src/i18n/` instead of `src/lib/i18n/`.** next-intl's own convention and the path its plugin resolves by
+   default; `src/lib/` keeps the database, schemas and formatting helpers.
 
 1. **Database scripts runner:** use **`tsx`** (one dev dependency) because this Node build cannot execute
    TypeScript files directly (tested: `ERR_NO_TYPESCRIPT`). Added to `package.json` in T1; the seed script is

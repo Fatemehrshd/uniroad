@@ -1,1 +1,29 @@
 @import "tailwindcss";
+
+/*
+ * Typography: Inter for Latin, Vazirmatn for Persian.
+ * Both font variables are injected by next/font in `src/app/[locale]/layout.tsx`.
+ * The `html[lang="fa"]` rule is unlayered, so it wins over Tailwind's layered
+ * preflight without needing `!important`.
+ */
+:root {
+  --font-latin-stack:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-persian-stack:
+    var(--font-vazirmatn), var(--font-inter), ui-sans-serif, system-ui,
+    sans-serif;
+}
+
+@theme inline {
+  --font-sans: var(--font-latin-stack);
+  --font-persian: var(--font-persian-stack);
+}
+
+html {
+  font-family: var(--font-latin-stack);
+}
+
+html[lang="fa"] {
+  font-family: var(--font-persian-stack);
+}

@@ -1,0 +1,37 @@
+{
+  "Metadata": {
+    "title": "Uniroad — your possibilities, in one place",
+    "description": "Explore universities, compare programmes and build a shortlist you can trust."
+  },
+  "Brand": {
+    "name": "uniroad"
+  },
+  "Nav": {
+    "label": "Main navigation",
+    "discover": "Discover",
+    "compare": "Compare",
+    "saved": "Saved"
+  },
+  "LocaleSwitcher": {
+    "label": "Language",
+    "en": "EN",
+    "fa": "فارسی"
+  },
+  "Trust": {
+    "sampleData": "SAMPLE DATA · Illustrative, not live facts",
+    "source": "Source ↗",
+    "notVerified": "Last verified: Not yet verified",
+    "confirmOnWebsite": "Confirm on the official university website."
+  },
+  "Placeholder": {
+    "badge": "Phase 1 · T2 — bilingual routing",
+    "title": "English, and mirrored in Persian.",
+    "body": "Both locales render from the same components: the URL picks the language, the document switches between LTR and RTL, and the typeface changes with it. English uses Inter; Persian uses Vazirmatn.",
+    "mixedLabel": "Latin values stay left-to-right inside Persian text:",
+    "mixedValue": "€22,000 / year",
+    "next": "Next: the real home page — hero, filter card and featured university (T10)."
+  },
+  "Footer": {
+    "copyright": "© 2026 Uniroad · Privacy · Help"
+  }
+}

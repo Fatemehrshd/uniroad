@@ -26,8 +26,9 @@ src/components/ui/…       shadcn/ui primitives
 src/components/…          our own components (cards, trust line, chat panel, …)
 src/lib/schemas/…         shared Zod schemas  ← exists today
 src/lib/db/…              Drizzle client, tables, query functions
-src/lib/i18n/…            next-intl routing, request config, locale helpers
-src/messages/{en,fa}.json translation catalogues (from docs/design/figma/copy.md)
+src/i18n/…                next-intl routing, request config, navigation helpers  ← exists today
+src/proxy.ts              locale negotiation (Next 16's renamed middleware)
+src/messages/{en,fa}.json translation catalogues (from docs/design/figma/copy.md)  ← exists today
 src/styles/…              globals.css with the design tokens
 scripts/                  dev tooling (Figma export, later the token generator)
 data/                     phase 2 pipeline output (gitignored)
@@ -36,7 +37,9 @@ docs/                     specs, progress, design notes
 
 ## Internationalisation rules
 
-- `next-intl` with `locales: ["en", "fa"]`, `defaultLocale: "en"`.
+- `next-intl` with `locales: ["en", "fa"]`, `defaultLocale: "en"`, `localePrefix: "always"` and
+  `localeDetection: false` (both decided in T2): every URL carries its locale and `/` always sends you to
+  `/en`, so links and checks are predictable instead of depending on the `Accept-Language` header.
 - The `<html>` element gets `lang` and `dir` from the locale (`ltr` / `rtl`). Never hard-code `dir`.
 - **Only logical CSS properties**: `ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`. No
   `left`/`right`, no `ml-*`/`mr-*` for layout.
