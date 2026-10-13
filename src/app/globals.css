@@ -1,12 +1,37 @@
 @import "tailwindcss";
 
 /*
- * Typography: Inter for Latin, Vazirmatn for Persian.
- * Both font variables are injected by next/font in `src/app/[locale]/layout.tsx`.
- * The `html[lang="fa"]` rule is unlayered, so it wins over Tailwind's layered
- * preflight without needing `!important`.
+ * Direction-aware variants. The Persian frames are true mirrors, so anything
+ * directional (arrows, breadcrumb chevrons, the select chevron) uses `rtl:` to flip.
+ */
+@custom-variant ltr (&:where([dir="ltr"], [dir="ltr"] *));
+@custom-variant rtl (&:where([dir="rtl"], [dir="rtl"] *));
+
+/*
+ * Uniroad design tokens — extracted from the Figma file by scripts/figma-tokens.mjs
+ * (docs/design/figma/tokens.json) and documented in docs/design/ui-design-system.md.
+ *
+ * Documented role of each token lives in the UI doc; this file only holds the values.
+ * The nine colours below are the ones the design actually uses, plus the two error
+ * colours we added ourselves because the Figma palette contains no red.
  */
 :root {
+  /* Colour */
+  --page: #fafaf8; /* warm off-white page background */
+  --surface: #ffffff; /* cards, panels, header */
+  --surface-muted: #f4f4f7; /* segmented-control track, quiet fills */
+  --ink: #202137; /* headings and main text */
+  --muted: #707183; /* secondary text, captions, source lines */
+  --primary: #3730a3; /* indigo: buttons, active nav/tab, links, wordmark */
+  --primary-soft: #eeedf9; /* selected chips, active tab pill, banners */
+  --border: #e7e7ed; /* every 1px card, input and divider */
+  --border-primary: #d9d6f3; /* selected chip / indigo-tinted outline */
+  --warning-ink: #85550b; /* deadline chip text */
+  --warning-soft: #fff7e7; /* deadline chip background */
+  --danger-ink: #b42318; /* errors — ours, not the designer's */
+  --danger-soft: #fef3f2; /* error banner background */
+
+  /* Typography: two families, one per language (switched on <html lang>). */
   --font-latin-stack:
     var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     sans-serif;
@@ -15,15 +40,124 @@
     sans-serif;
 }
 
+/*
+ * Latin line-heights: the design's Inter values (40/60, 34/51, 26/39, …).
+ * Persian line-heights are taller in the file (40/68, 34/58, 26/44, …), so they are
+ * overridden below for `html[lang="fa"]` instead of forcing Latin metrics on Vazirmatn.
+ */
 @theme inline {
   --font-sans: var(--font-latin-stack);
   --font-persian: var(--font-persian-stack);
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-border: var(--border);
+  --color-border-primary: var(--border-primary);
+  --color-warning-ink: var(--warning-ink);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-soft: var(--danger-soft);
+
+  /* Radii: 8 small controls, 10 inputs/buttons, 12 inner boxes, 16 cards, pill. */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 100px;
+
+  /* Type scale. The `-lg:` pair is the 1440px value from the design file;
+     the unsuffixed one is the 390px value. Use `text-display lg:text-display-lg`. */
+  --text-display: 30px; /* Hero display, mobile */
+  --text-display--line-height: 1.5;
+  --text-display--font-weight: 400;
+  --text-display-lg: 40px; /* Hero display, desktop — weight stays 400 */
+  --text-display-lg--line-height: 1.5;
+  --text-display-lg--font-weight: 400;
+
+  --text-title: 26px; /* University name, mobile */
+  --text-title--line-height: 1.5;
+  --text-title--font-weight: 400;
+  --text-title-lg: 34px;
+  --text-title-lg--line-height: 1.5;
+  --text-title-lg--font-weight: 400;
+
+  --text-h2: 23px; /* Section heading */
+  --text-h2--line-height: 1.5;
+  --text-h2--font-weight: 600;
+  --text-h2-lg: 26px;
+  --text-h2-lg--line-height: 1.5;
+  --text-h2-lg--font-weight: 600;
+
+  --text-h3: 22px; /* Card heading */
+  --text-h3--line-height: 1.5;
+  --text-h3--font-weight: 600;
+
+  --text-panel: 19px; /* Panel title ("Your next steps") */
+  --text-panel--line-height: 1.5;
+  --text-panel--font-weight: 600;
+  --text-panel-lg: 20px;
+  --text-panel-lg--line-height: 1.5;
+  --text-panel-lg--font-weight: 600;
+
+  --text-lead: 14px; /* Lead paragraph, mobile */
+  --text-lead--line-height: 1.5;
+  --text-lead--font-weight: 400;
+  --text-lead-lg: 16px;
+  --text-lead-lg--line-height: 1.5;
+  --text-lead-lg--font-weight: 400;
+
+  --text-body: 14px;
+  --text-body--line-height: 1.5;
+  --text-body--font-weight: 400;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 1.54;
+  --text-body-sm--font-weight: 400;
+
+  --text-label: 12px; /* Chips, links, small labels — weight 600 */
+  --text-label--line-height: 1.5;
+  --text-label--font-weight: 600;
+
+  --text-caption: 10px; /* SAMPLE DATA line, photo credit */
+  --text-caption--line-height: 1.5;
+  --text-caption--font-weight: 400;
+}
+
+/*
+ * Persian runs taller: the same steps with Vazirmatn's line-heights from the file.
+ * These are plain overrides of the theme custom properties, so every `text-*`
+ * utility picks them up inside `html[lang="fa"]` automatically.
+ */
+html[lang="fa"] {
+  --text-display--line-height: 1.7; /* 30/51 */
+  --text-display-lg--line-height: 1.7; /* 40/68 */
+  --text-title--line-height: 1.7; /* 26/44 */
+  --text-title-lg--line-height: 1.7; /* 34/58 */
+  --text-h2--line-height: 1.7;
+  --text-h2-lg--line-height: 1.7;
+  --text-h3--line-height: 1.68; /* 22/37 */
+  --text-panel--line-height: 1.7; /* 19/32 */
+  --text-panel-lg--line-height: 1.7; /* 20/34 */
+  --text-lead--line-height: 1.75; /* 14/24 */
+  --text-lead-lg--line-height: 1.69; /* 16/27 */
+  --text-body--line-height: 1.75;
+  --text-body-sm--line-height: 1.69; /* 13/22 */
+  --text-label--line-height: 1.67; /* 12/20 */
+  --text-caption--line-height: 1.7; /* 10/17 */
+
+  font-family: var(--font-persian-stack);
 }
 
 html {
   font-family: var(--font-latin-stack);
 }
 
-html[lang="fa"] {
-  font-family: var(--font-persian-stack);
+body {
+  background-color: var(--page);
+  color: var(--ink);
 }
