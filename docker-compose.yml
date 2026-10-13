@@ -1,0 +1,42 @@
+# Local development database.
+#
+# The image is `pgvector/pgvector` (Postgres 18 + the `vector` extension), because the
+# `doc_chunks` table and its HNSW index need pgvector and the migration runs
+# `CREATE EXTENSION IF NOT EXISTS vector;` (see drizzle/0000_windy_eddie_brock.sql).
+#
+# Port 5433 on the host, not the default 5432: a system PostgreSQL already listens on 5432
+# on this machine, and this container must not collide with it.
+#
+#   docker compose up -d      # start
+#   docker compose logs -f db # watch startup
+#   docker compose down       # stop (data survives in the named volume)
+#   docker compose down -v    # stop and wipe the data
+#
+# Credentials here are for local development only; they match the DATABASE_URL / DIRECT_URL
+# in .env. Never reuse them for anything reachable from outside this machine.
+
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    container_name: uniroad-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: uniroad
+      POSTGRES_PASSWORD: uniroad
+      POSTGRES_DB: uniroad
+      # Keep the server's own locale stable so `date`/collation behaviour matches CI.
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      # Postgres 18 images want the mount at /var/lib/postgresql (they put the cluster in a
+      # version-named subdirectory below it), not at /var/lib/postgresql/data.
+      - uniroad-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U uniroad -d uniroad"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  uniroad-pgdata:

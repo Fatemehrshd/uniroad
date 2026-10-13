@@ -69,7 +69,7 @@ The schemas described here are implemented in [`index.ts`](src/lib/schemas/index
       "summary": "Sample text used to check the card layout.",
       "image": {
         "id": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
-        "url": "https://example.supabase.co/storage/v1/object/public/university-images/sample.jpg",
+        "url": "/images/universities/sample-university-amsterdam-1.jpg",
         "alt": "Main building",
         "width": 1200,
         "height": 800,

@@ -44,3 +44,6 @@ docs/design/screenshots/
 .DS_Store
 *.log
 *.pem
+
+# throwaway verification scripts written during a task
+.tmp-*

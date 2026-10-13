@@ -11,8 +11,9 @@ and Persian (RTL).
 
 ## Stack (do not add more without asking)
 Next.js + TypeScript + Tailwind + shadcn/ui · next-intl (fa/en + RTL) · Zod · Drizzle ORM ·
-PostgreSQL on Supabase + pgvector · Supabase Storage · Vercel AI SDK (chatbot) · Python only for the data
-pipeline. One modular monolith with clean folders. No microservices, no Redis, no MinIO. Free tiers only.
+PostgreSQL + pgvector (local Docker in development, see `docker-compose.yml`) · Vercel AI SDK (chatbot) ·
+Python only for the data pipeline. One modular monolith with clean folders. No microservices, no Redis, no
+MinIO. Free tiers only.
 
 ## Data trust (core product rule)
 - University/program basics + photos: Wikidata / Wikipedia / Wikimedia Commons (store author + license,

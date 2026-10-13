@@ -1,7 +1,8 @@
 # Uniroad — database schema (proposal)
 
 **Status:** proposed — waiting for your approval. Nothing is implemented yet.
-**Target:** PostgreSQL on Supabase (free tier) + the `pgvector` extension for the chatbot.
+**Target:** PostgreSQL 18 + the `pgvector` extension for the chatbot. Locally that is the Docker service
+in `docker-compose.yml` (`pgvector/pgvector:pg18`, host port 5433).
 
 ---
 
@@ -71,7 +72,7 @@ There are three kinds of tables:
 | student_count | integer, null | |
 | summary_en, summary_fa | text, null | 1–2 lines for the photo card |
 | description_en, description_fa | text, null | the "overview" block |
-| logo_url | text, null | Supabase Storage public URL |
+| logo_url | text, null | public URL once a file store exists (phase 2) |
 | + trust columns | | `source_url`, `last_verified` (date), `verified` (bool), `is_sample` (bool) |
 | created_at, updated_at | timestamptz | |
 
@@ -83,7 +84,7 @@ this university's `programs`. The ranking badge comes from `rankings`.
 |---|---|---|
 | id | uuid, PK | |
 | university_id | uuid → universities (delete cascade) | |
-| storage_path | text | file path inside the Supabase Storage bucket |
+| storage_path | text | file path inside whichever store phase 2 chooses |
 | alt_en, alt_fa | text | accessibility text |
 | credit_author | text | photographer name — **required by the license** |
 | credit_license | text | e.g. `CC BY-SA 4.0` |

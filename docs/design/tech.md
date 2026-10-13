@@ -8,8 +8,8 @@
 | Styling | Tailwind CSS + shadcn/ui | tokens and component rules in [`ui-design-system.md`](docs/design/ui-design-system.md) |
 | i18n | next-intl | locales `en` (default, LTR) and `fa` (RTL) |
 | Validation | Zod | one schema per request/response, shared by routes and pages |
-| Database | PostgreSQL on Supabase (free tier) + pgvector | Drizzle for access |
-| Files | Supabase Storage | university photos, optimised once |
+| Database | PostgreSQL 18 + pgvector | local Docker (`docker-compose.yml`, host port 5433); Drizzle for access |
+| Files | not decided yet | phase 1 serves photos from `public/images/universities/`; pick a store in phase 2 |
 | Chatbot | Vercel AI SDK + a free-tier model | RAG over stored official text |
 | Data pipeline | Python | only for collecting/cleaning data (phase 2) |
 | Tests | Vitest (unit) + Playwright (3–5 E2E) | minimal and fast, see below |
@@ -62,7 +62,8 @@ docs/                     specs, progress, design notes
   inline `source_url`.
 - `pgvector` holds the RAG chunks; the embedding model is picked in phase 3 (free tier). Vector size is still
   an open question (§6.1) — decide before creating that table.
-- Photos are optimised once, on upload, and served from Supabase Storage.
+- Photos are optimised once, on upload. Phase 1 serves them from `public/images/universities/`; the file
+  store for phase 2 is not chosen yet, so no component may assume one.
 
 ## Errors, loading and empty states (one system, no exceptions)
 

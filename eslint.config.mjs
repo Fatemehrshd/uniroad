@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Throwaway scripts written while verifying a task — gitignored too.
+    ".tmp-*",
+    "**/.tmp-*",
   ]),
 ]);
 
