@@ -15,6 +15,19 @@ import {
  * ------------------------------------------------------------------ */
 
 /** Photographer + license credit, required by Wikimedia Commons. */
+/**
+ * Where a photo lives. Phase 1 stores the files under `public/` and passes a site-relative
+ * path; phase 2 switches the same field to an absolute URL on whichever file store it adopts.
+ * Both are accepted so the pages do not change when the storage moves.
+ */
+export const imageSrcSchema = z
+  .string()
+  .min(1)
+  .max(500)
+  .refine((value) => value.startsWith("/") || /^https?:\/\//i.test(value), {
+    message: "must be a site-relative path or an http(s) URL",
+  });
+
 export const imageCreditSchema = z.object({
   author: z.string().min(1).max(200),
   license: z.string().min(1).max(80), // e.g. "CC BY-SA 4.0"
@@ -24,7 +37,7 @@ export type ImageCredit = z.infer<typeof imageCreditSchema>;
 
 export const universityImageSchema = z.object({
   id: z.uuid(),
-  url: httpUrlSchema, // public Supabase Storage URL
+  url: imageSrcSchema, // `/images/…` in phase 1, an absolute Storage URL from phase 2
   alt: z.string().min(1).max(200),
   width: z.int().positive(),
   height: z.int().positive(),
@@ -106,6 +119,34 @@ export type CostItem = z.infer<typeof costItemSchema>;
  * The two response shapes the pages actually use.
  * ------------------------------------------------------------------ */
 
+/**
+ * The one programme a card leads with (the design shows "MSc Computer Science",
+ * "Master", "2 years · English", "Tuition: €22,000 / year"). When the user filtered by
+ * field or degree we pick the programme that matches; otherwise the first one.
+ *
+ * Added in T14: the design's card needs these fields, the original contract did not have them.
+ */
+export const cardProgramSchema = z.object({
+  id: z.uuid(),
+  name: z.string().min(1).max(200),
+  degreeLevel: degreeLevelSchema,
+  fieldSlug: slugSchema,
+  fieldName: z.string().min(1).max(80),
+  durationMonths: z.int().positive().nullable(),
+  languages: z.array(z.string().length(2)).min(1),
+  tuition: tuitionSchema.nullable(),
+});
+export type CardProgram = z.infer<typeof cardProgramSchema>;
+
+/** The next application deadline shown on a card (amber chip in the design). */
+export const universityDeadlineSchema = z.object({
+  audience: audienceSchema,
+  termLabel: z.string().min(1).max(80),
+  closesOn: z.iso.date().nullable(),
+  isSample: z.boolean(),
+});
+export type UniversityDeadline = z.infer<typeof universityDeadlineSchema>;
+
 /** What a university looks like on a results-page photo card. */
 export const universityCardSchema = z.object({
   id: z.uuid(),
@@ -118,6 +159,8 @@ export const universityCardSchema = z.object({
   degrees: z.array(degreeLevelSchema), // derived from programs
   fields: z.array(z.object({ slug: slugSchema, name: z.string().min(1).max(80) })),
   bestRanking: rankingSchema.nullable(),
+  featuredProgram: cardProgramSchema.nullable(), // T14 addition — the card's program line
+  nextDeadline: universityDeadlineSchema.nullable(), // T14 addition — the card's deadline chip
   trust: trustSchema,
 });
 export type UniversityCard = z.infer<typeof universityCardSchema>;
@@ -137,6 +180,7 @@ export const universityDetailSchema = universityCardSchema.extend({
     international: z.array(admissionRequirementSchema).max(100),
   }),
   rankings: z.array(rankingSchema).max(20),
+  deadlines: z.array(universityDeadlineSchema).max(50),
   updatedAt: z.iso.datetime(),
 });
 export type UniversityDetail = z.infer<typeof universityDetailSchema>;

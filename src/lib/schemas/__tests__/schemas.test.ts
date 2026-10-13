@@ -36,6 +36,8 @@ const card = {
   degrees: ["bachelor", "master"],
   fields: [{ slug: "computer-science", name: "Computer Science" }],
   bestRanking: null,
+  featuredProgram: null,
+  nextDeadline: null,
   trust,
 };
 
@@ -75,6 +77,8 @@ describe("data-trust block", () => {
     expect(trustSchema.safeParse(trust).success).toBe(true);
     expect(trustSchema.safeParse({ ...trust, sourceUrl: "not-a-url" }).success).toBe(false);
     expect(trustSchema.safeParse({ ...trust, lastVerified: "10/10/2026" }).success).toBe(false);
+    // Not-yet-verified rows carry no date at all, and the UI prints "Not yet verified".
+    expect(trustSchema.safeParse({ ...trust, lastVerified: null }).success).toBe(true);
     const withoutVerified = {
       sourceUrl: trust.sourceUrl,
       lastVerified: trust.lastVerified,
@@ -93,6 +97,64 @@ describe("university card", () => {
     expect(universityCardSchema.safeParse({ ...card, degrees: ["diploma"] }).success).toBe(false);
   });
 
+  it("carries the programme and the deadline chip the design draws", () => {
+    const withProgram = {
+      ...card,
+      featuredProgram: {
+        id: UNIVERSITY_ID,
+        name: "MSc Computer Science",
+        degreeLevel: "master",
+        fieldSlug: "computer-science",
+        fieldName: "Computer Science",
+        durationMonths: 24,
+        languages: ["en"],
+        tuition: { amount: 22000, currency: "EUR", period: "year" },
+      },
+      nextDeadline: {
+        audience: "international",
+        termLabel: "Fall 2027",
+        closesOn: "2027-01-15",
+        isSample: true,
+      },
+    };
+
+    expect(universityCardSchema.safeParse(withProgram).success).toBe(true);
+    expect(
+      universityCardSchema.safeParse({
+        ...withProgram,
+        nextDeadline: { ...withProgram.nextDeadline, closesOn: "15/01/2027" },
+      }).success,
+    ).toBe(false);
+  });
+
+  it("accepts both a stored path and an absolute storage URL for a photo", () => {
+    const base = {
+      id: UNIVERSITY_ID,
+      alt: "Campus",
+      width: 1280,
+      height: 960,
+      isPrimary: true,
+      credit: {
+        author: "Jane Doe",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://commons.wikimedia.org/wiki/File:Sample.jpg",
+      },
+    };
+
+    expect(
+      universityCardSchema.safeParse({ ...card, image: { ...base, url: "/images/universities/x.jpg" } }).success,
+    ).toBe(true);
+    expect(
+      universityCardSchema.safeParse({
+        ...card,
+        image: { ...base, url: "https://example.org/images/x.jpg" },
+      }).success,
+    ).toBe(true);
+    expect(
+      universityCardSchema.safeParse({ ...card, image: { ...base, url: "x.jpg" } }).success,
+    ).toBe(false);
+  });
+
   it("rejects a photo without the Commons credit", () => {
     const result = universityCardSchema.safeParse({
       ...card,
@@ -109,10 +171,27 @@ describe("search / filter query", () => {
       countries: ["NL", "DE"],
       fields: ["computer-science"],
       degrees: ["master"],
+      tuition: "any",
+      sort: "best_match",
       page: 2,
       pageSize: 12,
       locale: "en",
     });
+  });
+
+  it("reads the tuition band, the language of instruction and the sort order", () => {
+    const params = new URLSearchParams("tuition=lt25000&language=EN&sort=tuition_asc");
+    const parsed = parseUniversitySearchQuery(params);
+
+    expect(parsed.tuition).toBe("lt25000");
+    expect(parsed.language).toBe("en");
+    expect(parsed.sort).toBe("tuition_asc");
+  });
+
+  it("refuses a band or a sort order it does not know", () => {
+    expect(universitySearchQuerySchema.safeParse({ tuition: "free" }).success).toBe(false);
+    expect(universitySearchQuerySchema.safeParse({ sort: "cheapest" }).success).toBe(false);
+    expect(universitySearchQuerySchema.safeParse({ language: "english" }).success).toBe(false);
   });
 
   it("caps the page size and rejects nonsense values", () => {
@@ -123,6 +202,8 @@ describe("search / filter query", () => {
 
   it("treats empty query values as not provided", () => {
     expect(universitySearchQuerySchema.parse({ page: "", pageSize: "", q: "" })).toEqual({
+      tuition: "any",
+      sort: "best_match",
       page: 1,
       pageSize: 12,
       locale: "en",

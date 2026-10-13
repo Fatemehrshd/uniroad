@@ -68,7 +68,7 @@ export const slugSchema = z
  */
 export const trustSchema = z.object({
   sourceUrl: httpUrlSchema,
-  lastVerified: z.iso.date(), // YYYY-MM-DD
+  lastVerified: z.iso.date().nullable(), // YYYY-MM-DD; null until a source has been verified
   verified: z.boolean(),
   isSample: z.boolean(),
 });
