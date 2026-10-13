@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Uniroad — your possibilities, in one place",
-    "description": "Explore universities, compare programmes and build a shortlist you can trust."
+    "description": "Explore universities, compare programs, and build a shortlist you can trust."
   },
   "Brand": {
     "name": "uniroad"
@@ -10,28 +10,238 @@
     "label": "Main navigation",
     "discover": "Discover",
     "compare": "Compare",
-    "saved": "Saved"
+    "saved": "Saved",
+    "comingLater": "Compare and Saved arrive in phase 4."
   },
   "LocaleSwitcher": {
     "label": "Language",
     "en": "EN",
     "fa": "فارسی"
   },
+  "Footer": {
+    "confirm": "Confirm on the official university website.",
+    "copyright": "© 2026 Uniroad · Privacy · Help"
+  },
+  "Common": {
+    "loading": "Loading…",
+    "comingSoon": "Coming soon",
+    "sample": "Sample"
+  },
+  "Errors": {
+    "retry": "Try again",
+    "goHome": "Back to the home page",
+    "code": {
+      "VALIDATION_ERROR": "That search was not valid. Check the filters and try again.",
+      "NOT_FOUND": "We could not find that university.",
+      "RATE_LIMITED": "Too many messages. Please wait a moment and try again.",
+      "UPSTREAM_ERROR": "A service we rely on is not answering. Please try again shortly.",
+      "INTERNAL_ERROR": "Something went wrong on our side. Please try again."
+    },
+    "notFound": {
+      "title": "We could not find that page.",
+      "body": "The link may be wrong, or the page may have moved. Start from the home page and pick your filters again."
+    },
+    "unexpected": {
+      "title": "Something went wrong.",
+      "body": "The page could not be loaded. Try again — if it keeps failing, the university data service is probably unavailable for a moment."
+    },
+    "empty": {
+      "title": "No universities match these filters.",
+      "body": "Try removing a country or a degree level, or start from a broader search."
+    }
+  },
   "Trust": {
     "sampleData": "SAMPLE DATA · Illustrative, not live facts",
     "source": "Source ↗",
     "notVerified": "Last verified: Not yet verified",
-    "confirmOnWebsite": "Confirm on the official university website."
+    "verifiedOn": "Last verified: {date}",
+    "bannerTitle": "A clearer shortlist, not a final answer.",
+    "bannerBody": "These sample profiles show how Uniroad works. Always check fees, eligibility, and dates with the university before applying."
   },
-  "Placeholder": {
-    "badge": "Phase 1 · T2 — bilingual routing",
-    "title": "English, and mirrored in Persian.",
-    "body": "Both locales render from the same components: the URL picks the language, the document switches between LTR and RTL, and the typeface changes with it. English uses Inter; Persian uses Vazirmatn.",
-    "mixedLabel": "Latin values stay left-to-right inside Persian text:",
-    "mixedValue": "€22,000 / year",
-    "next": "Next: the real home page — hero, filter card and featured university (T10)."
+  "Home": {
+    "eyebrow": "YOUR NEXT CHAPTER",
+    "title": "Find a place to grow.",
+    "lead": "Explore universities, compare programs, and build your shortlist.",
+    "featured": {
+      "title": "A new perspective starts here.",
+      "caption": "{name} · {country} · Illustrative campus photo"
+    },
+    "places": {
+      "title": "A few places to begin",
+      "region": "Europe",
+      "seeAll": "See all results"
+    }
   },
-  "Footer": {
-    "copyright": "© 2026 Uniroad · Privacy · Help"
+  "Filters": {
+    "title": "Filters",
+    "field": "Field of study",
+    "fieldPrompt": "What would you like to study?",
+    "fieldAny": "Any field of study",
+    "countries": "Countries · Select multiple",
+    "degree": "Degree",
+    "degreeLevels": {
+      "bachelor": "Bachelor",
+      "master": "Master",
+      "phd": "PhD"
+    },
+    "tuition": "Annual tuition",
+    "tuitionAny": "Any budget",
+    "tuitionLt15000": "Under €15,000",
+    "tuitionLt25000": "€15,000 – €25,000",
+    "tuitionGt25000": "Over €25,000",
+    "tuitionNote": "Bands compare euro-priced programs only; other currencies are shown as published.",
+    "language": "Language of instruction",
+    "languageAny": "Any language",
+    "languages": {
+      "en": "English",
+      "de": "German",
+      "nl": "Dutch"
+    },
+    "submit": "Find universities",
+    "helper": "Start broad. You can refine your choices next.",
+    "reset": "Reset",
+    "sort": "Sort by",
+    "sortBestMatch": "Best match",
+    "sortNameAsc": "Name (A–Z)",
+    "sortTuitionAsc": "Lowest tuition first",
+    "sampleNote": "Sample results · Fees and deadlines have not been verified.",
+    "noLive": "Sample results · No live availability",
+    "removeFilter": "Remove filter {label}",
+    "activeCount": "Filters · {count, number} active",
+    "showCount": "Show {count, plural, one {# university} other {# universities}}",
+    "countryCount": "{count, plural, one {# country} other {# countries}}"
+  },
+  "Results": {
+    "title": "Your next chapter, narrowed down.",
+    "count": "{count, plural, one {# university} other {# universities}}",
+    "showingAll": "Showing all {count, number} sample universities",
+    "backToTop": "Back to top"
+  },
+  "Card": {
+    "save": "Save",
+    "compare": "Compare",
+    "added": "Added",
+    "tuition": "Tuition:",
+    "deadline": "Deadline:",
+    "duration": "{years, number} years",
+    "perYear": "/ year",
+    "photoCredit": "Photo: {credit}"
+  },
+  "University": {
+    "breadcrumbHome": "Discover",
+    "saved": "Saved",
+    "addToCompare": "Add to compare",
+    "photoCredit": "Photo credit: {credit}",
+    "institutionType": {
+      "public": "Public research university",
+      "private": "Private university"
+    },
+    "facts": {
+      "founded": "Founded {year, number}",
+      "students": "Students {count, number}",
+      "qsRank": "QS rank #{rank, number}",
+      "website": "Website {host}"
+    },
+    "tabs": {
+      "label": "University sections",
+      "overview": "Overview",
+      "programs": "Programs",
+      "admission": "Admission",
+      "costs": "Costs",
+      "insurance": "Insurance",
+      "askAi": "Ask AI"
+    },
+    "overviewTitle": "Ideas with real-world impact.",
+    "nextSteps": {
+      "title": "Your next steps",
+      "eligibility": "Check your eligibility",
+      "tuition": "Review tuition and funding",
+      "documents": "Prepare your documents",
+      "viewAdmission": "View admission",
+      "askAi": "Ask AI about {name}"
+    },
+    "programSpotlight": "Program spotlight",
+    "explorePrograms": "Explore programs",
+    "lifeIn": "Life in {city}",
+    "lifeInBody": "Housing, transport and day-to-day costs differ a lot between cities. Plan housing early and check local costs before you choose a destination.",
+    "noPhotos": "No photos yet for this university.",
+    "programs": {
+      "title": "Programs",
+      "empty": "No program details for this university yet.",
+      "duration": "{months, plural, one {# month} other {# months}}",
+      "taughtIn": "Taught in {languages}",
+      "officialPage": "Official program page"
+    },
+    "costs": {
+      "title": "Costs",
+      "empty": "No cost figures for this university yet.",
+      "applicationFee": "Application fee",
+      "tuition": "Tuition",
+      "living": "Living costs",
+      "insurance": "Insurance",
+      "other": "Other",
+      "perYear": "per year",
+      "perMonth": "per month",
+      "perSemester": "per semester",
+      "oneTime": "one time",
+      "notPublished": "Not published"
+    },
+    "insurance": {
+      "title": "Insurance",
+      "empty": "No insurance details for this university yet.",
+      "intro": "International students usually need health cover for the whole stay. Figures below are sample values.",
+      "document": "Proof of insurance is part of the enrolment checklist."
+    },
+    "admission": {
+      "title": "Plan your application",
+      "lead": "A sample checklist to help you get organized.",
+      "domestic": "Domestic",
+      "international": "International",
+      "academic": "Academic & language requirements",
+      "fees": "Fees & deadlines",
+      "documents": "Documents to prepare",
+      "required": "Required",
+      "recommended": "Recommended",
+      "gpa": "GPA · Sample threshold {value, number}",
+      "deadline": "Deadline",
+      "deadlineWarning": "Do not rely on this sample date.",
+      "programStart": "Program start: {date}",
+      "eligibilityNote": "Eligibility depends on your qualification and program. The university makes the final decision.",
+      "officialRequirements": "Go to the official requirements",
+      "documentsNote": "Translations or certified copies may be needed. Confirm the exact list for your program.",
+      "documentsList": {
+        "degree": "Degree certificate & transcripts",
+        "language": "English test results",
+        "cv": "CV & motivation letter",
+        "references": "Two reference letters",
+        "passport": "Passport copy"
+      },
+      "empty": "No admission details for this audience yet.",
+      "deadlineLabel": "{audience} application deadline",
+      "programStart": "Program start: {term}"
+    },
+    "askAi": {
+      "title": "Ask Uniroad AI",
+      "about": "About {name} · Sample conversation",
+      "body": "The assistant opens in phase 3. It will answer only from official pages we have stored, and every answer will link to the source it used.",
+      "disclaimer": "AI can be wrong. Answers are not verified university advice. Follow the source links.",
+      "tryAsking": "Try asking",
+      "questionDocuments": "What documents do I need?",
+      "questionDeadline": "What is the application deadline?",
+      "noInformation": "We have not stored the official page that answers this yet — open the university website below."
+    }
+  },
+  "Toasts": {
+    "phaseFour": "Saving and comparing arrive in phase 4."
+  },
+  "DesignTokens": {
+    "title": "Design tokens",
+    "lead": "Every colour, type step and radius the app uses, read from the same CSS variables the pages consume.",
+    "colours": "Colour",
+    "typography": "Typography",
+    "radii": "Radii",
+    "fontLatin": "Inter · English",
+    "fontPersian": "Vazirmatn · Persian",
+    "sample": "Find a place to grow."
   }
 }
