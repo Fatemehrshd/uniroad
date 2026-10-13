@@ -1,6 +1,27 @@
 # Uniroad — progress log
 
-Updated: 2026-10-11 · Current phase: **Phase 1 — skeleton, database and the main pages** · Branch: `phase-1-skeleton`
+Updated: 2026-10-13 · Current phase: **Phase 1 — skeleton, database and the main pages** · Branch: `phase-1-skeleton`
+
+## Local database (changed 2026-10-13)
+
+The database is **no longer Supabase**. It is now Postgres 18 + pgvector in Docker on this machine:
+
+- [`docker-compose.yml`](docker-compose.yml) — one service, `pgvector/pgvector:pg18`, publishes Postgres on
+  **127.0.0.1:5433** (5432 belongs to the system PostgreSQL already installed here, so the container avoids it).
+  Data lives in the named volume `uniroad-pgdata`; the mount point is `/var/lib/postgresql`, which is what
+  Postgres 18 images require (mounting `/var/lib/postgresql/data` makes the container crash-loop).
+- `DATABASE_URL` and `DIRECT_URL` in `.env` both point at it. `.env.example` now ships the same URLs, so a
+  fresh clone only needs `docker compose up -d`.
+- Verified: `docker compose up -d` → container healthy; `npm run db:migrate` applied
+  `drizzle/0000_windy_eddie_brock.sql` (12 tables, the `vector` extension 0.8.7 and the `doc_chunks` HNSW
+  index all present in `pg_tables`/`pg_indexes`); `npm run db:seed` wrote 5 universities / 11 programs /
+  20 costs / 16 admission rows / 10 images / 10 deadlines / 5 rankings, and a second run printed the identical
+  content digest `2d7eb510…` with unchanged row counts. `/en/universities`, `/fa/universities`,
+  `/en/universities/technical-university-of-munich` and `/api/universities` all answer 200 from this database;
+  `npm run typecheck` exit 0; `npm test` 77 passed.
+
+Commands: `docker compose up -d` (start) · `docker compose logs -f db` (logs) · `docker compose down` (stop,
+keeps data) · `docker compose down -v` (stop and wipe).
 
 ## Done
 - **Step 1** — `knowledge.md` + this file; git initialized (`phase-0-foundations`), `.env` verified ignored.
@@ -31,17 +52,96 @@ Spec: [`docs/specs/phase-1.md`](docs/specs/phase-1.md) — approved by you on 20
       as `font/woff2`); the `EN / فارسی` link switches locale client-side; 390 px: no overflow, no clipped
       text; `typecheck` 0, `lint` 0, 18 tests pass, `next build` exit 0 with `/en` and `/fa` prerendered;
       `npm audit --omit=dev` → 0 vulnerabilities.
-- [ ] **T3 tokens** ← next · T4 shell · T5 shadcn primitives · T6 errors/loading · T7 database · T8 seed ·
-      T9 trust components · T10 home · T11 results · T12–T13 university page · T14 contract additions ·
-      T15 wrap-up.
+- [x] **T3 — design tokens.** Palette, type scale and radii from `tokens.json` into the Tailwind v4 theme in
+      [`globals.css`](src/app/globals.css), plus `--danger-*`. The check page is
+      [`/[locale]/design`](src/app/[locale]/design/page.tsx) with [`TokenSwatch`](src/components/design/TokenSwatch.tsx);
+      `/en/design` and `/fa/design` both answer 200.
+- [x] **T4 — shell.** [`AppHeader`](src/components/layout/AppHeader.tsx) (logo + nav + language pill),
+      two-row mobile header, [`Footer`](src/components/layout/Footer.tsx), [`NavLinks`](src/components/layout/NavLinks.tsx),
+      [`LocaleSwitcher`](src/components/layout/LocaleSwitcher.tsx) — the T2 stub is gone, and the switcher now
+      keeps the query string (the T2 gap is closed).
+- [x] **T5 — primitives.** `src/components/ui/`: button, input, select, card, badge, tabs, skeleton,
+      breadcrumb, toaster (Sonner).
+- [x] **T6 — errors and loading.** [`ErrorState`](src/components/states/ErrorState.tsx) + `EmptyState`,
+      `NotFoundState`, `RetryButton`, [`error.tsx`](src/app/[locale]/error.tsx),
+      [`not-found.tsx`](src/app/[locale]/not-found.tsx),
+      [`global-error.tsx`](src/app/global-error.tsx), the `[...rest]` catch-all, and skeletons in
+      [`skeletons.tsx`](src/components/states/skeletons.tsx) behind two `loading.tsx` files. All three
+      boundaries were triggered by hand: a temporary throwing route for `error.tsx` (both locales), a temporary
+      throw in the root layout for `global-error.tsx` (bilingual copy + digest + retry), `?country=XX` for the
+      empty state, and `/en/nope` + `/fa/nope` for the hard 404. The temporary edits were reverted.
+- [x] **T7 — database.** Drizzle tables mirroring db-schema, one migration, applied to the Docker Postgres.
+      `npx drizzle-kit generate` prints **“No schema changes, nothing to migrate”**.
+- [x] **T8 — seed.** [`scripts/seed.ts`](scripts/seed.ts) + [`seed-data.ts`](src/lib/db/seed-data.ts); two runs
+      print the same content digest and leave the row counts unchanged.
+- [x] **T9 — trust components.** [`TrustLine`](src/components/trust/TrustLine.tsx) (the spec's `SourceLine`),
+      [`SampleBadge`](src/components/trust/SampleBadge.tsx), [`TrustBanner`](src/components/trust/TrustBanner.tsx),
+      [`DeadlineChip`](src/components/trust/DeadlineChip.tsx). Seen on the university page as
+      “SAMPLE DATA · Illustrative, not live facts · Source ↗ · Last verified: Not yet verified” on every block.
+- [x] **T10 — home.** [`HomeContent`](src/components/home/HomeContent.tsx): hero, filter card, featured photo
+      card, “A few places to begin”, trust banner. `/en` and `/fa` answer 200.
+- [x] **T11 — results.** [`ResultsContent`](src/components/results/ResultsContent.tsx), `FilterPanel`,
+      `ActiveFilterChips`, `SortSelect`, count, cards, empty state. Filters live in the URL, so a filtered URL
+      reloads to the same list, and `?country=XX` renders “No universities match these filters”.
+- [x] **T12 — university shell.** [`UniversityPage`](src/components/universities/UniversityPage.tsx):
+      breadcrumb, hero with the photo credit line, stat strip, tabs, “Your next steps” card.
+- [x] **T13 — university tabs.** [`tabs.tsx`](src/components/universities/tabs.tsx): Overview, Programs,
+      Admission (Domestic / International switch), Costs (with the application-fee row), Insurance, and the
+      Ask AI placeholder. All six answer 200 with `?tab=…`.
+- [x] **T14 — contract additions + unit tests.** Tuition bands, language and sort in
+      [`search.ts`](src/lib/schemas/search.ts) + [`filters.ts`](src/lib/filters.ts) + [`format.ts`](src/lib/format.ts),
+      with 77 unit tests across 5 files.
+- [x] **T15 — wrap-up.** This checklist, the verification commands below, and the hand-check list.
 
-Known gap carried into **T6**: a 404 for a URL that matches no route (e.g. `/en/nope`) is rendered by Next's
-built-in default page, so it has no `lang`/`dir` — `not-found.tsx` and `global-not-found.tsx` are T6's job.
-Also, the T2 language switcher drops query parameters; the real header (T4) and the results page (T11) must
-keep them.
+### Reproduce the whole verification
 
-The dev server runs at **http://127.0.0.1:3000** (`npm run dev`), shown in the Preview tab. Stop it when you
-are done: `kill 9649` (or Ctrl+C in the terminal that started it).
+```bash
+docker compose up -d                 # start Postgres + pgvector
+npm run db:migrate && npm run db:seed
+npm run typecheck && npm run lint && npm test
+docker compose down                  # when you are done
+```
+
+Last full run, 2026-10-13: `db:migrate` applied cleanly, `db:seed` idempotent,
+`typecheck` exit 0, `lint` exit 0 (no warnings), `test` **77 passed**, `build` exit 0.
+
+### Hand-check list (2 minutes, both languages)
+
+| # | Do this | Expect |
+|---|---|---|
+| 1 | open `/` | redirects to `/en`; hero, filter card, featured card, trust banner |
+| 2 | click `فارسی` | the whole page turns RTL in Vazirmatn, numbers stay Latin |
+| 3 | pick a field + country + degree on the home card, submit | `/en/universities?…` with the filters in the URL, chips and count matching |
+| 4 | reload that URL | same list (filters survive a reload) |
+| 5 | open `/en/universities?country=XX` | “No universities match these filters”, not a blank page |
+| 6 | open any university | source line + “Last verified” under every block, photo credit in the hero |
+| 7 | Admission tab → Domestic / International | the requirement list changes |
+| 8 | Costs tab | the application-fee row is there |
+| 9 | Ask AI tab | a bilingual “not available until phase 3” panel, not an error |
+| 10 | type a bad URL, e.g. `/en/nope` | the 404 screen with `lang`/`dir` — **not** a blank page |
+| 11 | narrow the window to 390 px on steps 1–6 | no horizontal scroll, no clipped text |
+
+Steps 1–11 above were run on 2026-10-13 against `next dev` on 3000 and against a `next start` build on 3100;
+steps 11's overflow check was measured at 300 px, i.e. narrower than the 390 px target, with zero overflowing
+elements.
+
+The dev server runs at **http://127.0.0.1:3000** (`npx next dev -p 3000`), shown in the Preview tab. Stop it
+when you are done (Ctrl+C in the terminal that started it). A production check is
+`npm run build && npx next start -p 3100`.
+
+### Known limitations at the end of phase 1 (measured, not assumed)
+
+1. **An unknown university slug answers `200`, not `404`** (screen and `noindex` are correct). A partially
+   prerendered route flushes its shell before the profile is read, so the status can no longer change; turning
+   it into a hard 404 belongs to phase 5 (SEO). Unmatched URLs (`/en/nope`) *do* answer a hard 404.
+2. **The 404 screen needs JavaScript.** The server sends the shell and the client fetches the RSC payload
+   (`__NEXT_CLIENT_RESUME`). With JS disabled you get an empty document.
+3. **Dev-only:** the dev overlay reports one `Could not validate \`instant\`` issue on the catch-all route,
+   because `notFound()` is thrown while `cacheComponents` validates the shell. The page renders correctly; the
+   message is a diagnostic, not a failure.
+4. `cacheComponents` + `partialPrefetching` **require `allowedDevOrigins`** when the dev server is reached as
+   `127.0.0.1`; without it Next blocks `/_next/hmr` and the RSC resume, which showed up as a blank 404 page in
+   dev while production was fine. Both spellings are allowed in [`next.config.ts`](next.config.ts).
 
 ## Applied from the approved decisions (2026-10-10)
 - `application_fee` added to `cost_category` in [`common.ts`](src/lib/schemas/common.ts) + a unit test;
@@ -53,8 +153,11 @@ are done: `kill 9649` (or Ctrl+C in the terminal that started it).
 - Phase 1 sample photos come from Wikimedia Commons with author + licence, not the design's AI illustrations.
 
 ## Open questions
-- Only one left from `docs/db-schema.md` §6: the embedding model / vector size (768 vs 384), needed in phase 3
-  before `doc_chunks` is created.
+- The `doc_chunks.embedding` column is **768** wide (as built, and the migration created the HNSW index on it),
+  so the size half of `docs/db-schema.md` §6.1 is settled; what is still open is *which* free embedding model
+  produces 768-wide vectors. Needed in phase 3.
+- The phase-2 file store is deliberately undecided (Supabase Storage is out). Phase 1 serves photos from
+  `public/images/universities/`, so nothing is blocked.
 
 ## Decisions approved
 - 2026-10-10 — git init + one branch per phase; commits use your own git name/email.
@@ -72,3 +175,12 @@ are done: `kill 9649` (or Ctrl+C in the terminal that started it).
 - 2026-10-11 — Locale always in the URL (`localePrefix: "always"`, `localeDetection: false`) so every link and
   check is deterministic; `/` redirects to `/en`. Recorded in `docs/design/tech.md`.
 - 2026-10-11 — next-intl files live in `src/i18n/` (the library's own convention), not `src/lib/i18n/`.
+- 2026-10-13 — **Supabase is dropped.** The database is Postgres 18 + pgvector in Docker
+  ([`docker-compose.yml`](docker-compose.yml), host port 5433) and `.env` points at it. Anything that named
+  Supabase (spec, db-schema, tech steering, api-contract example, `.env.example`) was updated to match; the
+  phase-2 file store is deliberately left undecided.
+- 2026-10-13 — **`allowedDevOrigins: ["127.0.0.1", "localhost"]`** in [`next.config.ts`](next.config.ts), so the
+  dev server behaves the same however it is addressed. Without it the RSC resume fetch is blocked as
+  cross-origin and the 404 page renders blank in dev.
+- 2026-10-13 — App icon added ([`src/app/icon.svg`](src/app/icon.svg), the header's indigo square + white
+  graduation cap), so browsers stop requesting a missing `/favicon.ico`.

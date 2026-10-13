@@ -1,7 +1,8 @@
 # Phase 1 — skeleton, database and the main pages
 
-**Status: approved 2026-10-10, being built.** Branch `phase-1-skeleton` (from `phase-0-foundations`).
-Progress lives in the checklist in §3; T1 and T2 are done.
+**Status: approved 2026-10-10 · built 2026-10-13.** Branch `phase-1-skeleton` (from `phase-0-foundations`).
+The checklist in §3 is complete (T1–T15); every task carries what was run to verify it, and
+[`progress.md`](docs/progress.md) holds the reproduce commands, the hand-check list and the known limitations.
 
 Goal in one line: **the app runs with sample data and looks like the Figma design, in Persian RTL and
 English LTR, on desktop and mobile.**
@@ -15,8 +16,9 @@ English LTR, on desktop and mobile.**
    [`ui-design-system.md`](docs/design/ui-design-system.md).
 2. Bilingual routing with next-intl: `en` (default, LTR) and `fa` (RTL), every string in both catalogues,
    Inter for English and Vazirmatn for Persian.
-3. A Supabase Postgres database (free tier) with the approved schema from
-   [`db-schema.md`](docs/db-schema.md) as real Drizzle tables, plus a migration and a seed script.
+3. A PostgreSQL database with the `pgvector` extension — locally the Docker service in `docker-compose.yml` —
+   with the approved schema from [`db-schema.md`](docs/db-schema.md) as real Drizzle tables, plus a migration
+   and a seed script.
 4. **5 hand-made sample universities** in **Netherlands + Germany**, 3–5 fields of study, every row marked
    `is_sample` so the UI shows the sample-data note.
 5. Three pages, matching the Figma frames:
@@ -34,7 +36,7 @@ English LTR, on desktop and mobile.**
 - **Sample, hand-written, clearly labelled.** Names and official website URLs are real; fees, deadlines,
   rankings and requirements are illustrative and marked `is_sample`.
 - Photos: **Wikimedia Commons with author + licence** (your decision), downloaded once into
-  `public/images/universities/` for phase 1. Supabase Storage and the real pipeline come in phase 2.
+  `public/images/universities/` for phase 1. The file store and the real pipeline come in phase 2.
 - Nothing is presented as verified: `verified = false` everywhere, so the UI shows
   `Last verified: Not yet verified`.
 
@@ -92,8 +94,8 @@ links shareable and the back button working.
 
 ### Database
 - Drizzle tables mirroring [`db-schema.md`](docs/db-schema.md) exactly, one migration file, then `db:seed`.
-- Connection through `DATABASE_URL` (Supabase connection string) kept in `.env`; the same client is used by
-  the pages and the API routes.
+- Connection through `DATABASE_URL` kept in `.env` (`docker compose up -d` starts the local Postgres with
+  pgvector; migrations use `DIRECT_URL`); the same client is used by the pages and the API routes.
 - Seed script: 5 universities + their programs, costs (including `application_fee`), admission requirements
   for both audiences, one ranking each, images with author + licence, and `doc_chunks` left empty until
   phase 3.
@@ -130,28 +132,53 @@ have no page of their own.
       served as `font/woff2`); `EN / فارسی` link switches locale client-side; `/en/nope` → 404; 390 px has no
       horizontal overflow and no clipped text; `npm run typecheck` exit 0, `npm run lint` exit 0, `npm test`
       18 passed, `npm run build` exit 0 (`/en` and `/fa` prerendered).
-- [ ] **T3 — Design tokens.** Theme from [`tokens.json`](docs/design/figma/tokens.json) → Tailwind/CSS
-      variables incl. `--danger-*`, plus a small type scale. *Check:* a token page renders every colour, font
-      size and radius.
-- [ ] **T4 — Shell.** `AppHeader` (logo, nav, language pill), mobile two-row header, `Footer`.
-- [ ] **T5 — Primitives.** shadcn/ui Button, Input, Select, Card, Badge, Tabs, Skeleton, Breadcrumb, Sonner.
-- [ ] **T6 — Error and loading system.** `ErrorState`, `error.tsx`, `not-found.tsx`, `global-error.tsx`,
-      `loading.tsx` skeletons. *Check:* throw a test error and open a bad URL in both languages.
-- [ ] **T7 — Database.** Supabase project, `DATABASE_URL` in `.env`, Drizzle schema + migration.
-      *Check:* `drizzle-kit` reports no pending changes.
-- [ ] **T8 — Seed.** `scripts/seed.ts` with the 5 sample universities and ~10 Commons photos with credits.
-      *Check:* `npm run db:seed` twice, second run changes nothing.
-- [ ] **T9 — Trust components.** `SourceLine`, `SampleBadge`, `TrustBanner`, `DeadlineChip`. *Check:* used on
-      every data block.
-- [ ] **T10 — Home page.** Hero, filter card, featured card, "A few places to begin", trust banner.
-      *Check:* design parity in EN/FA, desktop + 390 px.
-- [ ] **T11 — Results page.** Filter panel, chips, sort, count, cards, "Back to top", empty state, URL state.
-      *Check:* filters combine correctly and survive a page reload.
-- [ ] **T12 — University page shell.** Breadcrumb, hero with credit line, stat strip, tabs, next-steps card.
-- [ ] **T13 — University tabs.** Overview, Programs, Admission (Domestic/International), Costs + Insurance,
-      Ask AI placeholder.
-- [ ] **T14 — Contract additions + unit tests** for filters, sorting and seed validation.
-- [ ] **T15 — Phase wrap-up.** Full suite, `docs/progress.md`, and a hand-check list for you (EN/FA + mobile).
+- [x] **T3 — Design tokens.** ✅ Done 2026-10-13: theme in [`globals.css`](src/app/globals.css) incl.
+      `--danger-*`, token page at `/[locale]/design` ([`page.tsx`](src/app/[locale]/design/page.tsx) + `TokenSwatch`).
+      *Verified:* `/en/design` and `/fa/design` both 200.
+- [x] **T4 — Shell.** ✅ Done: [`AppHeader`](src/components/layout/AppHeader.tsx), [`Footer`](src/components/layout/Footer.tsx),
+      [`Logo`](src/components/layout/Logo.tsx), [`NavLinks`](src/components/layout/NavLinks.tsx), two-row mobile
+      header. The language switcher now keeps the query string (the T2 gap is closed).
+- [x] **T5 — Primitives.** ✅ Done: button, input, select, card, badge, tabs, skeleton, breadcrumb, Sonner
+      toaster in `src/components/ui/`.
+- [x] **T6 — Error and loading system.** ✅ Done: [`ErrorState`](src/components/states/ErrorState.tsx) +
+      `EmptyState`, `NotFoundState`, `RetryButton`, `error.tsx`, `not-found.tsx`, `global-error.tsx`, the
+      `[...rest]` catch-all and two `loading.tsx` skeletons. *Verified:* `/en/nope` and `/fa/nope` answer a hard
+      `404` with the right `lang`/`dir` in **both** `next dev` and `next start`, `?country=XX` shows the empty
+      state, and the 390 px results page has no horizontal overflow. **All three boundaries were triggered by
+      hand and seen to render:** a temporary throwing route showed `error.tsx` (“Something went wrong.” /
+      “تلاش دوباره” by locale), and a temporary throw inside the root layout showed `global-error.tsx` (bilingual
+      copy, digest and a retry button). Both temporary edits were then reverted. One limitation is recorded in
+      [`progress.md`](docs/progress.md#known-limitations-at-the-end-of-phase-1-measured-not-assumed): the 404
+      screen needs JavaScript because a partially prerendered route resumes on the client.
+- [x] **T7 — Database.** ✅ Done 2026-10-13: local Postgres 18 + pgvector in Docker
+      ([`docker-compose.yml`](docker-compose.yml)), `DATABASE_URL`/`DIRECT_URL` in `.env`, Drizzle schema +
+      migration. *Verified:* `npx drizzle-kit generate` → “No schema changes, nothing to migrate”.
+- [x] **T8 — Seed.** ✅ Done: [`scripts/seed.ts`](scripts/seed.ts) with 5 universities and 10 Commons photos with
+      credits. *Verified:* two consecutive runs print the same digest `2d7eb510…` and the row counts do not move.
+- [x] **T9 — Trust components.** ✅ Done: [`TrustLine`](src/components/trust/TrustLine.tsx) (the spec's
+      `SourceLine`), [`SampleBadge`](src/components/trust/SampleBadge.tsx),
+      [`TrustBanner`](src/components/trust/TrustBanner.tsx), [`DeadlineChip`](src/components/trust/DeadlineChip.tsx).
+      *Verified:* on the university page the text “Source ↗ · Last verified: Not yet verified” and the sample
+      note appear under the hero block.
+- [x] **T10 — Home page.** ✅ Done: [`HomeContent`](src/components/home/HomeContent.tsx). *Verified:* `/en` and
+      `/fa` 200.
+- [x] **T11 — Results page.** ✅ Done: [`ResultsContent`](src/components/results/ResultsContent.tsx) + filter
+      panel, chips, sort, count, cards, “Back to top”, empty state. *Verified:* a filtered URL
+      (`?field=computer-science&country=NL&degree=master`) reloads to the same list, and the Persian mobile view
+      shows the chips, the sort control and the count without overflow.
+- [x] **T12 — University page shell.** ✅ Done: [`UniversityPage`](src/components/universities/UniversityPage.tsx) —
+      breadcrumb, hero + photo credit, stat strip, tabs, “Your next steps”.
+- [x] **T13 — University tabs.** ✅ Done: [`tabs.tsx`](src/components/universities/tabs.tsx) — Overview, Programs,
+      Admission, Costs, Insurance, Ask AI. *Verified:* all six answer 200 via `?tab=…`; switching
+      `?audience=domestic` changes the requirement list; the Costs tab shows the application-fee row; the
+      Persian Admission tab prints the term from the `audience`/`termLabel` columns instead of the raw English
+      label.
+- [x] **T14 — Contract additions + unit tests.** ✅ Done: tuition bands, language and sort in
+      [`search.ts`](src/lib/schemas/search.ts)/[`filters.ts`](src/lib/filters.ts), with **77 tests in 5 files**
+      (`npm test` exit 0).
+- [x] **T15 — Phase wrap-up.** ✅ Done 2026-10-13: [`progress.md`](docs/progress.md) carries the full checklist, the
+      reproduce commands, the 11-step hand-check list and the measured limitations. *Verified:* `typecheck`
+      exit 0, `lint` exit 0 (no warnings), `test` 77 passed, `build` exit 0.
 
 Each task ends with: how to run it, how to check it in Persian and English, and how to check it on mobile.
 
