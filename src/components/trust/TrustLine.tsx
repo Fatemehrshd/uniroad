@@ -1,0 +1,55 @@
+import { getTranslations } from "next-intl/server";
+import { formatDate } from "@/lib/format";
+import type { Locale, Trust } from "@/lib/schemas";
+import { cn } from "@/lib/utils";
+import { SampleBadge } from "./SampleBadge";
+
+/**
+ * The one line that carries the data-trust promise, under **every** data block:
+ * `SAMPLE DATA · …  ·  Source ↗  ·  Last verified: …`
+ *
+ * A row with `verified: false` reads "Not yet verified" — we never print a date we
+ * cannot stand behind.
+ */
+export async function TrustLine({
+  trust,
+  locale,
+  className,
+}: {
+  trust: Trust;
+  locale: Locale;
+  className?: string;
+}) {
+  const t = await getTranslations("Trust");
+
+  const verifiedLabel =
+    trust.verified && trust.lastVerified
+      ? t("verifiedOn", { date: formatDate(trust.lastVerified, locale) })
+      : t("notVerified");
+
+  return (
+    <p
+      className={cn(
+        "flex flex-wrap items-center gap-x-2 gap-y-1 text-caption text-muted",
+        className,
+      )}
+    >
+      {trust.isSample && (
+        <>
+          <SampleBadge label={t("sampleData")} />
+          <span aria-hidden="true">·</span>
+        </>
+      )}
+      <a
+        href={trust.sourceUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="rounded-xs underline-offset-2 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        {t("source")}
+      </a>
+      <span aria-hidden="true">·</span>
+      <span>{verifiedLabel}</span>
+    </p>
+  );
+}

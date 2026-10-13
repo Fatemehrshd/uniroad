@@ -1,43 +1,61 @@
 "use client";
 
-import { Fragment } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { cn } from "@/lib/utils";
 
 /**
- * Phase 1 · T2: minimal language switch, matching the design's `EN / فارسی` text.
- * Query parameters are intentionally not carried over yet — T4 builds the real
- * header and T11 the results page, where the filtered URL must survive a switch.
+ * The `EN / فارسی` language pill from the design.
+ *
+ * Query parameters are carried over, so switching language on a filtered results page
+ * keeps the filters (the T2 stub dropped them — fixed here).
  */
-export default function LocaleSwitcher() {
+export function LocaleSwitcher() {
   const t = useTranslations("LocaleSwitcher");
   const locale = useLocale();
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const query = Object.fromEntries(searchParams.entries());
+  const hasQuery = searchParams.size > 0;
 
   return (
     <nav
       aria-label={t("label")}
-      className="flex items-center gap-2 text-xs text-[#707183]"
+      className="inline-flex items-center gap-0.5 rounded-pill bg-surface-muted p-1"
     >
-      {routing.locales.map((candidate, index) => (
-        <Fragment key={candidate}>
-          {index > 0 && <span aria-hidden="true">/</span>}
-          {candidate === locale ? (
-            <span aria-current="true" className="font-semibold text-[#202137]">
+      {routing.locales.map((candidate) => {
+        const isActive = candidate === locale;
+        const className = cn(
+          "rounded-pill px-3 py-1.5 text-label transition-colors",
+          isActive
+            ? "bg-surface text-ink"
+            : "text-muted hover:text-primary",
+        );
+
+        if (isActive) {
+          return (
+            <span key={candidate} aria-current="true" className={className}>
               {t(candidate)}
             </span>
-          ) : (
-            <Link
-              href={pathname}
-              locale={candidate}
-              className="rounded transition-colors hover:text-[#3730A3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3730A3]"
-            >
-              {t(candidate)}
-            </Link>
-          )}
-        </Fragment>
-      ))}
+          );
+        }
+
+        return (
+          <Link
+            key={candidate}
+            href={{ pathname, query: hasQuery ? query : undefined }}
+            locale={candidate}
+            className={cn(
+              className,
+              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+            )}
+          >
+            {t(candidate)}
+          </Link>
+        );
+      })}
     </nav>
   );
 }

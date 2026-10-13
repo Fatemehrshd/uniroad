@@ -3,7 +3,10 @@ import { Inter, Vazirmatn } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import LocaleSwitcher from "@/components/layout/LocaleSwitcher";
+import { Suspense } from "react";
+import { AppHeader } from "@/components/layout/AppHeader";
+import { Footer } from "@/components/layout/Footer";
+import { Toaster } from "@/components/ui/toaster";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -46,7 +49,6 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
 
-  const t = await getTranslations({ locale, namespace: "Brand" });
   const isRtl = locale === "fa";
 
   return (
@@ -55,22 +57,16 @@ export default async function LocaleLayout({
       dir={isRtl ? "rtl" : "ltr"}
       className={`${inter.variable} ${vazirmatn.variable}`}
     >
-      <body className="min-h-screen bg-[#FAFAF8] text-[#202137] antialiased">
+      <body className="min-h-screen antialiased">
         <NextIntlClientProvider>
-          {/* T4 replaces this bar with the real AppHeader (logo, nav, language pill). */}
-          <header className="border-b border-[#E7E7ED]">
-            <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-              <span
-                className="text-[23px] font-bold text-[#3730A3]"
-                dir="ltr"
-                translate="no"
-              >
-                {t("name")}
-              </span>
-              <LocaleSwitcher />
-            </div>
-          </header>
+          {/* The header reads the current query string (to carry filters across a
+              language switch), so it needs a Suspense boundary of its own. */}
+          <Suspense fallback={<div className="h-[65px] border-b border-border bg-surface" />}>
+            <AppHeader />
+          </Suspense>
           {children}
+          <Footer />
+          <Toaster />
         </NextIntlClientProvider>
       </body>
     </html>
