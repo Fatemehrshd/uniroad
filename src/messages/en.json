@@ -53,6 +53,7 @@
   "Trust": {
     "sampleData": "SAMPLE DATA · Illustrative, not live facts",
     "source": "Source ↗",
+    "machineTranslated": "Machine-translated",
     "notVerified": "Last verified: Not yet verified",
     "verifiedOn": "Last verified: {date}",
     "bannerTitle": "A clearer shortlist, not a final answer.",

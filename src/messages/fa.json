@@ -53,6 +53,7 @@
   "Trust": {
     "sampleData": "دادهٔ نمونه · نمایشی، نه اطلاعات زنده",
     "source": "منبع ↗",
+    "machineTranslated": "ترجمهٔ ماشینی",
     "notVerified": "آخرین بررسی: هنوز تأیید نشده",
     "verifiedOn": "آخرین بررسی: {date}",
     "bannerTitle": "فهرستی روشن‌تر، نه پاسخی قطعی.",

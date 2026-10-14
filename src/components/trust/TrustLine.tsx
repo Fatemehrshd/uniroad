@@ -6,10 +6,11 @@ import { SampleBadge } from "./SampleBadge";
 
 /**
  * The one line that carries the data-trust promise, under **every** data block:
- * `SAMPLE DATA · …  ·  Source ↗  ·  Last verified: …`
+ * `SAMPLE DATA · …  ·  Source ↗  ·  machine-translated  ·  Last verified: …`
  *
- * A row with `verified: false` reads "Not yet verified" — we never print a date we
- * cannot stand behind.
+ * A row with `verified: false` reads "Not yet verified" — we never print a date we cannot stand
+ * behind. And a row whose Persian came from the translator says so, because the reader's question
+ * is whether the university wrote those words, and the answer is no (§4 Q5).
  */
 export async function TrustLine({
   trust,
@@ -48,6 +49,12 @@ export async function TrustLine({
       >
         {t("source")}
       </a>
+      {trust.textTranslated && (
+        <>
+          <span aria-hidden="true">·</span>
+          <span>{t("machineTranslated")}</span>
+        </>
+      )}
       <span aria-hidden="true">·</span>
       <span>{verifiedLabel}</span>
     </p>

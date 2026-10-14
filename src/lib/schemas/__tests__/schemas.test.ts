@@ -23,6 +23,7 @@ const trust = {
   lastVerified: "2026-10-10",
   verified: false,
   isSample: true,
+  textTranslated: false,
 };
 
 const card = {
@@ -83,6 +84,7 @@ describe("data-trust block", () => {
       sourceUrl: trust.sourceUrl,
       lastVerified: trust.lastVerified,
       isSample: trust.isSample,
+      textTranslated: trust.textTranslated,
     };
     expect(trustSchema.safeParse(withoutVerified).success).toBe(false);
   });
@@ -115,6 +117,7 @@ describe("university card", () => {
         termLabel: "Fall 2027",
         closesOn: "2027-01-15",
         isSample: true,
+        textTranslated: false,
       },
     };
 

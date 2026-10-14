@@ -254,6 +254,7 @@ async function loadCards(
         sourceUrl: universities.sourceUrl,
         verified: universities.verified,
         isSample: universities.isSample,
+        textTranslated: universities.textTranslated,
         lastVerified: dateOnly(universities.lastVerified).as("last_verified"),
         countryCode: countries.code,
         countryNameEn: countries.nameEn,
@@ -372,6 +373,7 @@ async function loadCards(
         lastVerified: row.lastVerified,
         verified: row.verified,
         isSample: row.isSample,
+        textTranslated: row.textTranslated,
       },
     };
 
@@ -488,6 +490,7 @@ export async function getUniversityDetail(
       sourceUrl: universities.sourceUrl,
       verified: universities.verified,
       isSample: universities.isSample,
+      textTranslated: universities.textTranslated,
       lastVerified: dateOnly(universities.lastVerified).as("last_verified"),
       updatedAt: universities.updatedAt,
       countryCode: countries.code,
@@ -520,6 +523,7 @@ export async function getUniversityDetail(
           sourceUrl: programs.sourceUrl,
           verified: programs.verified,
           isSample: programs.isSample,
+          textTranslated: programs.textTranslated,
           lastVerified: dateOnly(programs.lastVerified).as("last_verified"),
           fieldSlug: studyFields.slug,
           fieldNameEn: studyFields.nameEn,
@@ -616,6 +620,7 @@ export async function getUniversityDetail(
       lastVerified: row.lastVerified,
       verified: row.verified,
       isSample: row.isSample,
+      textTranslated: row.textTranslated,
     },
     websiteUrl: row.websiteUrl,
     institutionType: row.institutionType,
@@ -646,6 +651,7 @@ export async function getUniversityDetail(
         lastVerified: program.lastVerified,
         verified: program.verified,
         isSample: program.isSample,
+        textTranslated: program.textTranslated,
       },
     })),
     costs: costRows.map((cost) => ({
@@ -662,6 +668,7 @@ export async function getUniversityDetail(
         lastVerified: cost.lastVerified,
         verified: cost.verified,
         isSample: cost.isSample,
+        textTranslated: cost.textTranslated,
       },
     })),
     admission: {
@@ -706,6 +713,7 @@ function mapAdmission(
       lastVerified: item.lastVerified as string | null,
       verified: item.verified,
       isSample: item.isSample,
+      textTranslated: item.textTranslated,
     },
   };
 }

@@ -71,6 +71,15 @@ export const trustSchema = z.object({
   lastVerified: z.iso.date().nullable(), // YYYY-MM-DD; null until a source has been verified
   verified: z.boolean(),
   isSample: z.boolean(),
+  /**
+   * Whether this row's Persian is a machine translation of the English above it.
+   *
+   * It belongs on this line because that is the reader's question: the source link says *where* the
+   * fact came from, and this says *whose words* the Persian is. A row whose Persian came from the
+   * translator is labelled machine-translated in both languages (phase-2 spec §4 Q5) — "the reader
+   * can always tell official text from our rendering of it".
+   */
+  textTranslated: z.boolean(),
 });
 export type Trust = z.infer<typeof trustSchema>;
 
