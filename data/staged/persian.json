@@ -1,0 +1,48 @@
+{
+  "note": "The Persian side of the imported data. Names and cities are written by hand, not translated (§4 Q18). Every key under `translations` is the SHA-256 of the English text it renders, so a source page that changes simply has a key nobody has translated yet — the importer reports it as missing rather than leaving stale Persian behind (§4 Q5). Numbers, dates, currencies and enum labels never appear here: they are copied between languages, not translated. Written once, during development, with no translation service and no API key (§4 Q11).",
+  "countries": {
+    "NL": "هلند",
+    "DE": "آلمان"
+  },
+  "fields": {
+    "computer-science": {
+      "name_en": "Computer Science",
+      "name_fa": "علوم کامپیوتر"
+    },
+    "data-science": {
+      "name_en": "Data Science",
+      "name_fa": "علم داده"
+    },
+    "mechanical-engineering": {
+      "name_en": "Mechanical Engineering",
+      "name_fa": "مهندسی مکانیک"
+    },
+    "business-administration": {
+      "name_en": "Business Administration",
+      "name_fa": "مدیریت کسب‌وکار"
+    },
+    "other": {
+      "name_en": "Other fields of study",
+      "name_fa": "سایر رشته‌ها"
+    }
+  },
+  "universities": {
+    "delft-university-of-technology": {
+      "name_fa": "دانشگاه صنعتی دلفت",
+      "city_fa": "دلفت"
+    },
+    "university-of-amsterdam": {
+      "name_fa": "دانشگاه آمستردام",
+      "city_fa": "آمستردام"
+    },
+    "eindhoven-university-of-technology": {
+      "name_fa": "دانشگاه صنعتی آیندهوفن",
+      "city_fa": "آیندهوفن"
+    }
+  },
+  "translations": {
+    "363452b9b0011e96de95534937f7a8b48d08cdfd8515f1c6fb9e50a766727c74": "دانشگاهی در هلند",
+    "4935fe98f537a1b1964f4bb1bfa4585ba3f11d9983381412be486b503cdabd2c": "دانشگاه دولتی در آمستردام، هلند",
+    "eb14f08cb226bcec94615252eec411160ef0d2aa11775cc9dbe31080a0edbe6a": "دانشگاه فنی دولتی در آیندهوفن، هلند"
+  }
+}
