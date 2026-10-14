@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-14T18:55:49+00:00",
+  "generated_at": "2026-10-14T19:15:08+00:00",
   "count": 3,
   "study_fields": [
     {
@@ -639,7 +639,7 @@
           "amount": 13200.0,
           "currency": "EUR",
           "period": "year",
-          "notes_en": "or niet EER studenten Bachelor € 16.670 Bachelor Computational Social Science € 21.240 Master € 23.455 Master lerarenopleidingen (ILO) * € 13.200 * Let op: het instellingstarief geldt niet als je al een master hebt behaald en nu een master gaat doen in onderwijs of zorg, dan betaal je het wettelijk tarief (€2.771)",
+          "notes_en": null,
           "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
         },
         {
@@ -649,7 +649,7 @@
           "amount": 2771.0,
           "currency": "EUR",
           "period": "year",
-          "notes_en": "Wettelijk collegegeld 2027-2028 Voltijdstudenten € 2.771 Deeltijdstudenten € 2.361 Duale studenten € 2.771 AUC-studenten € 5.780 PPLE-studenten € 5.819 Het tarief geldt voor één studiejaar",
+          "notes_en": null,
           "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
         }
       ],
@@ -794,7 +794,7 @@
           "amount": 100.0,
           "currency": "EUR",
           "period": "one_time",
-          "notes_en": "Amounts of different fees Application fee Students with a foreign education pay an application fee of € 100 for each application",
+          "notes_en": null,
           "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs"
         }
       ],

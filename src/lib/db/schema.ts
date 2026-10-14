@@ -84,6 +84,23 @@ const timestamps = {
     .defaultNow(),
 };
 
+/**
+ * The machine-translation flag, on the four tables that carry free-text `_fa` columns
+ * (phase-2 spec §2 "Database").
+ *
+ * `textTranslated` is what lets the UI say "machine-translated" beside `Source ↗`: the reader's real
+ * question is whether the university wrote that Persian, and the answer is no. `translatedFromHash`
+ * is the hash of the English text the Persian was produced from, so a source page that changes
+ * **invalidates** the translation instead of leaving stale Persian prose behind — the importer
+ * refuses a translation whose hash no longer matches rather than quietly keeping it.
+ *
+ * Names and cities do not use it: those are written by hand and are not translations.
+ */
+const translationColumns = {
+  textTranslated: boolean("text_translated").notNull().default(false),
+  translatedFromHash: text("translated_from_hash"),
+};
+
 // --- data tables ---------------------------------------------------------------
 
 /** Tiny lookup table — only active countries appear in the filter. */
@@ -136,6 +153,7 @@ export const universities = pgTable(
     descriptionEn: text("description_en"),
     descriptionFa: text("description_fa"),
     logoUrl: text("logo_url"),
+    ...translationColumns,
     ...trustColumns,
     ...timestamps,
   },
@@ -196,6 +214,7 @@ export const programs = pgTable(
     officialUrl: text("official_url").notNull(),
     descriptionEn: text("description_en"),
     descriptionFa: text("description_fa"),
+    ...translationColumns,
     ...trustColumns,
     ...timestamps,
   },
@@ -252,6 +271,7 @@ export const admissionRequirements = pgTable(
       scale: 1,
     }),
     sortOrder: integer("sort_order").notNull().default(0),
+    ...translationColumns,
     ...trustColumns,
   },
   (table) => [
@@ -280,6 +300,7 @@ export const universityCosts = pgTable(
     period: costPeriodEnum("period"),
     notesEn: text("notes_en"),
     notesFa: text("notes_fa"),
+    ...translationColumns,
     ...trustColumns,
   },
   (table) => [

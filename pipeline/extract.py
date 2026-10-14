@@ -611,10 +611,15 @@ def build_university(
                 "amount": amount,
                 "currency": currency,
                 "period": "year" if category in ("tuition", "living") else "one_time",
-                "notes_en": sentence or None,
+                # No stored note. The clause a figure came from is often *not English* — UvA's is
+                # Dutch — and a `_en` column holding Dutch would then have to be "translated" from a
+                # language the phase never agreed to translate. The clause is quoted in the run report
+                # for whoever reviews the number, and the row keeps the page it came from.
+                "notes_en": None,
                 "source_url": str(page["url"]),
             }
         )
+        record.note(f"{category} {audience or 'all'}: {amount:g} {currency} — {sentence[:90]}")
 
     # §4 Q9: the international tuition usually lives on the university's own fees page, so that page
     # is the source for it rather than a per-programme figure we would have to fetch programme by
@@ -648,7 +653,7 @@ def build_university(
                     {
                         "audience": None, "category": "insurance", "label_en": "Health insurance, per year",
                         "amount": amount, "currency": currency, "period": "year",
-                        "notes_en": sentence or None, "source_url": str(page["url"]),
+                        "notes_en": None, "source_url": str(page["url"]),
                     }
                 )
                 break

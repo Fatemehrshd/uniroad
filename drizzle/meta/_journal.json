@@ -15,6 +15,13 @@
       "when": 1791997431386,
       "tag": "0001_modern_thunderball",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792005024753,
+      "tag": "0002_colossal_gauntlet",
+      "breakpoints": true
     }
   ]
 }
