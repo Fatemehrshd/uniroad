@@ -13,6 +13,7 @@ import {
 } from "drizzle-orm";
 import { pickFeaturedProgram } from "@/lib/filters";
 import { bandToRange } from "@/lib/format";
+import { imageUrl } from "@/lib/images";
 import type {
   CardProgram,
   DegreeLevel,
@@ -326,7 +327,7 @@ async function loadCards(
       image: primaryImage
         ? {
             id: primaryImage.id,
-            url: primaryImage.storagePath,
+            url: imageUrl(primaryImage.storagePath),
             alt: pick(locale, primaryImage.altEn, primaryImage.altFa) ?? primaryImage.altEn,
             width: primaryImage.width,
             height: primaryImage.height,
@@ -555,7 +556,7 @@ export async function getUniversityDetail(
 
   const mapImage = (image: (typeof imageRows)[number]): UniversityDetail["images"][number] => ({
     id: image.id,
-    url: image.storagePath,
+    url: imageUrl(image.storagePath),
     alt: pick(locale, image.altEn, image.altFa) ?? image.altEn,
     width: image.width,
     height: image.height,
