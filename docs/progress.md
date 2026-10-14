@@ -1,6 +1,6 @@
 # Uniroad — progress log
 
-Updated: 2026-10-13 · Current phase: **Phase 1 — skeleton, database and the main pages** · Branch: `phase-1-skeleton`
+Updated: 2026-10-14 · Current phase: **Phase 2 — data pipeline (spec approved, not built)** · Branch: `phase-2-data`
 
 ## Local database (changed 2026-10-13)
 
@@ -143,6 +143,20 @@ when you are done (Ctrl+C in the terminal that started it). A production check i
    `127.0.0.1`; without it Next blocks `/_next/hmr` and the RSC resume, which showed up as a blank 404 page in
    dev while production was fine. Both spellings are allowed in [`next.config.ts`](next.config.ts).
 
+## Phase 2 — task status (branch `phase-2-data`)
+
+Spec: [`docs/specs/phase-2.md`](docs/specs/phase-2.md) — **approved 2026-10-14, all 18 questions answered.**
+Nothing is built yet; the branch exists for the spec commit.
+
+- [x] **T1 — record the decisions.** All 18 questions answered and dated in the spec; branch `phase-2-data`
+      created and the spec committed. Ten answers were the user's (Q1–Q3, Q5, Q11–Q14, Q16, Q17); five of those
+      changed the shape of the phase — stdlib-only Python, a 15+15 university split, photos committed in
+      `public/` behind one helper, master's + bachelor's only, and Persian translated by the agent with no
+      external API. Eight (Q4, Q6–Q10, Q15, Q18) were taken from the spec's recommendation.
+- [ ] **T2–T14** — not started: pipeline skeleton, Wikidata collector, the photo collector with the licence gate,
+      the polite page reader, the extractor, the staged-record schema, the importer, the `sources` rows, the
+      verify command, the three-university run, the static Persian prose, the `phd` filter fix, and the wrap-up.
+
 ## Applied from the approved decisions (2026-10-10)
 - `application_fee` added to `cost_category` in [`common.ts`](src/lib/schemas/common.ts) + a unit test;
   `docs/db-schema.md` §6 now records which questions are closed.
@@ -157,7 +171,11 @@ when you are done (Ctrl+C in the terminal that started it). A production check i
   so the size half of `docs/db-schema.md` §6.1 is settled; what is still open is *which* free embedding model
   produces 768-wide vectors. Needed in phase 3.
 - The phase-2 file store is deliberately undecided (Supabase Storage is out). Phase 1 serves photos from
-  `public/images/universities/`, so nothing is blocked.
+  `public/images/universities/`, so nothing is blocked. See phase 2 Q3.
+- **Phase 2 is approved:** [`docs/specs/phase-2.md`](docs/specs/phase-2.md) — all 18 questions answered on
+  2026-10-14 and recorded below; ten were the user's own decisions and eight were taken from the spec's
+  recommendation. Nothing is built yet. Q1's fact is measured, not guessed: `pip` and `ensurepip` are absent on
+  this machine, so a Python venv cannot bootstrap pip without an admin step.
 
 ## Decisions approved
 - 2026-10-10 — git init + one branch per phase; commits use your own git name/email.
@@ -184,3 +202,48 @@ when you are done (Ctrl+C in the terminal that started it). A production check i
   cross-origin and the 404 page renders blank in dev.
 - 2026-10-13 — App icon added ([`src/app/icon.svg`](src/app/icon.svg), the header's indigo square + white
   graduation cap), so browsers stop requesting a missing `/favicon.ico`.
+- 2026-10-14 — **Phase 2 Q1: the pipeline is stdlib-only Python** (`urllib.request`, `json`, `html.parser`), no
+  `pip` and no venv. Measured basis: `pip` and `ensurepip` are absent and `python3 -m venv` cannot bootstrap
+  pip without an admin step. Accepted cost: hand-rolled parsing for a few known page shapes, with an unparseable
+  page becoming a rejected record rather than a silent skip.
+- 2026-10-14 — **Phase 2 Q2: 15 Dutch + 15 German universities**, picked by the data criterion (official website
+  in Wikidata + at least two English-taught programmes in our four fields), not from a ranking table. The five
+  phase-1 universities stay in the set.
+- 2026-10-14 — **Phase 2 Q5: Persian free text is machine-translated** rather than hand-written, with three
+  rails: only free text is translated (numbers, dates, currencies and enum labels are copied), the translation
+  is labelled as machine-translated in both languages next to `Source ↗`, and the source text's hash is stored
+  so a changed page invalidates the translation. Names and cities stay hand-written.
+- 2026-10-14 — **Phase 2 Q3: photos stay committed in `public/images/universities/`**, reached only through a
+  small `imageUrl()` helper, so moving the bytes to MinIO or R2 later is a one-function change. MinIO was asked
+  for and declined for three recorded reasons (the phase-0 steering decision explicitly rejected it; a laptop
+  MinIO cannot serve Vercel in phase 5; it needs a second Docker service and an image-proxy route).
+- 2026-10-14 — **Phase 2 Q11: no external translation API — the agent translates.** The user's words:
+  *“ترجمه رو خودت انجام بده، نمیخوام api خارجی برای ترجمه بگیرم”*. The Persian prose is written during
+  development and committed as static content in `data/staged/`, reviewed like any other content. No translation
+  key is added to `.env`, nothing is translated at request time, and the `doc_chunks.embedding` question stays
+  open for phase 3. The “machine-translated” label stays: the reader's question is whether the university wrote
+  it, and the answer is no.
+- 2026-10-14 — **Phase 2 Q12: master's and bachelor's programmes; phd deferred.** A phd page is read only where
+  we are already on it for another reason. Because the degree filter offers three options and the data has two,
+  **`phd` is hidden from the rendered filter until phd rows exist** (a new task, T13) while `?degree=phd` still
+  answers the honest empty state.
+- 2026-10-14 — **Phase 2 Q13: every programme is stored, whatever its subject.** The four study fields stay the
+  only active filter options via `study_fields.is_active`; added field rows get a hand-written Persian name and
+  `is_active = false`. The Programs tab stays truthful instead of looking complete while being partial.
+- 2026-10-14 — **Phase 2 Q14: deadlines are collected in this phase**, only where an official admissions page
+  states them, for the upcoming intake. Nothing inferred, nothing from an aggregator, and programme-level
+  deadlines stay null unless the programme page states one.
+- 2026-10-14 — **Phase 2 Q16: a page that cannot be read without JavaScript is rejected with a reason, and the
+  university is replaced** if enough of them fail to reach ~30. The machine-readable route the site publishes
+  itself is tried first. The licence gate and the `verified` flag are never loosened to make a number.
+- 2026-10-14 — **Phase 2 Q17: review is three profiles in full, five at random, and every reject.** The rest
+  imports as `verified = false`, `last_verified = null`, and the importer prints which five were sampled, so the
+  sample is reproducible.
+- 2026-10-14 — **Phase 2 Q4, Q6–Q10, Q15 and Q18: approved as recommended** (the user said *“بکن”* to taking the
+  spec's recommendations). German programme data comes from official university pages, with DUO's RIO register
+  (CC BY 4.0) used to check the Dutch lists; verification is a `db:verify` command that refuses records with no
+  source; rankings are QS 2026 typed in by hand and never scraped; the sample rows are upserted in place and
+  `is_sample` flips to false while `db:seed` stays as an offline fixture; a university's central fees page
+  supplies the international tuition row; `sources` holds only the pages we parse; a card with no licence-clean
+  photo shows a neutral placeholder; and programme titles stay the official Latin name. The rejected
+  alternatives and the reasoning are in the spec, not only this line.
