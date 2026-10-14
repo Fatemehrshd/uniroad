@@ -6,12 +6,6 @@
     "detail": "no language requirement we could read on the pages we fetched"
   },
   {
-    "label": "Delft University of Technology · costs",
-    "reason": "no_source",
-    "url": "https://www.tudelft.nl/",
-    "detail": "no fee figure we could read on the pages we fetched"
-  },
-  {
     "label": "Delft University of Technology · deadlines",
     "reason": "no_source",
     "url": "https://www.tudelft.nl/onderwijs/toelating-en-aanmelding",
@@ -48,15 +42,15 @@
     "detail": "no application deadline stated on the pages we fetched"
   },
   {
-    "label": "University of Amsterdam · programmes bachelors (1) language",
-    "reason": "ambiguous_value",
+    "label": "University of Amsterdam · programmes (bachelors)",
+    "reason": "unparseable_page",
     "url": "https://www.uva.nl/onderwijs/bachelor/bachelor.html",
-    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+    "detail": "the page is not a programme list we recognise"
   },
   {
-    "label": "University of Amsterdam · programmes masters (2) language",
-    "reason": "ambiguous_value",
+    "label": "University of Amsterdam · programmes (masters)",
+    "reason": "unparseable_page",
     "url": "https://www.uva.nl/onderwijs/master/master.html",
-    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+    "detail": "the page is not a programme list we recognise"
   }
 ]

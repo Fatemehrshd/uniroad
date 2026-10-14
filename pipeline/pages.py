@@ -78,9 +78,25 @@ ROLE_KEYWORDS: dict[str, tuple[str, ...]] = {
 #: silently — the reason has to reach `rejects.json` so a human can decide what to do about it.
 UNREADABLE_SUFFIXES = (".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".zip")
 
-#: How many pages one university may cost us: the homepage, at most two hub pages looked through,
-#: and at most one page per role. Bounded on purpose — politeness is a budget, not a wish.
-MAX_PAGES_PER_UNIVERSITY = 8
+#: How many pages one university may cost us. Bounded on purpose — politeness is a budget, not a wish
+#: — but fifteen rather than eight, because the facts this phase needs (tuition, the language
+#: requirement, deadlines) sit one or two levels below the homepage on most of these sites, and at
+#: eight we were giving up while the answer was still reachable.
+MAX_PAGES_PER_UNIVERSITY = 15
+
+#: How many pages one role may claim. Fees is the exception: universities publish tuition in pieces —
+#: a statutory page, an institutional page, a per-programme table — and reading only the first one is
+#: how a single figure ends up standing in for all of them.
+ROLE_PAGE_LIMIT = {"fees": 3, "admission": 2, "language": 2}
+
+#: Links worth walking into when a role is still unanswered — the site's own navigation, not guessed
+#: URLs. Delft publishes no fee page in its sitemap and links no `/studiekosten` from the pages we
+#: reach, but its "practical matters" section is one menu step away, and this is what takes it.
+NAV_WORDS = (
+    "education", "study", "studeren", "opleiding", "praktische", "practical", "students",
+    "studenten", "studierende", "studium", "service", "international", "about", "over",
+    "admission", "toelating", "apply", "aanmelden", "bewerbung",
+)
 
 
 @dataclass
@@ -473,6 +489,9 @@ def _collect_for(
     def attempt(role: str) -> bool:
         """Fetch the best remaining candidate for `role`. False when there is none to fetch."""
         nonlocal budget
+        wanted = ROLE_PAGE_LIMIT.get(role, 1)
+        if sum(1 for page in pages if page.role == role) >= wanted:
+            return False
         for link in candidates.get(role, []):
             if link in taken:
                 continue
@@ -516,25 +535,79 @@ def _collect_for(
             found_roles.add(role)
             return True
         return False
+        return False
+
+    def nav_candidates(limit: int) -> list[str]:
+        """Shallow, menu-like links of everything fetched so far, best first.
+
+        Bounded and explainable: one or two path segments, preferring names that read like a section
+        (`/en/education/…`, `/onderwijs/praktische-zaken/…`), and never a page already fetched. This
+        is how the crawl reaches the part of the site that holds the facts without guessing a URL.
+        """
+        ranked: list[tuple[int, int, str]] = []
+        for document in fetched.values():
+            for href, anchor in document.links:
+                link = absolute(href, document.url)
+                if not link or not _same_site(link, origin) or not _readable(link):
+                    continue
+                if link in taken or link in fetched:
+                    continue
+                path = urllib.parse.urlsplit(link).path
+                segments = [segment for segment in path.split("/") if segment]
+                if not 1 <= len(segments) <= 2:
+                    continue
+                hits = keyword_hits(f"{path} {anchor}", NAV_WORDS)
+                if hits:
+                    ranked.append((-hits, len(path), link))
+        return [link for _, _, link in sorted(set(ranked))][:limit]
+
+    def still_wanted() -> list[str]:
+        """Roles that have not yet claimed all the pages they are allowed."""
+        return [
+            role
+            for role in ROLES
+            if sum(1 for page in pages if page.role == role) < ROLE_PAGE_LIMIT.get(role, 1)
+        ]
 
     for role in ROLES:
         attempt(role)
 
-    # One more sweep over the links of everything fetched, for the roles still missing.
-    while set(ROLES) - found_roles and budget > 0 and broaden():
+    # Keep sweeping the links of everything fetched while a role still wants a page and the budget
+    # allows it. This is what reaches a second fee page, or an admissions sub-page.
+    while still_wanted() and budget > 0 and broaden():
         progressed = False
-        for role in [role for role in ROLES if role not in found_roles]:
+        for role in still_wanted():
             if attempt(role):
                 progressed = True
-        if not progressed:
+        if progressed:
+            continue
+
+        # Nothing matched directly. Walk into the site's navigation instead — the section a site keeps
+        # its fees and admissions under is often one menu step from a page we already hold.
+        walked = False
+        for link in nav_candidates(limit=2):
+            if budget <= 0:
+                break
+            taken.add(link)
+            budget -= 1
+            page, page_reason = fetch(link, refresh=refresh)
+            if page is None:
+                reporter.reject(f"{institution.name_en} · navigation", page_reason or "page_unreachable", url=link)
+                continue
+            fetched[page.url] = page
+            walked = True
+        if not walked:
             break
 
     for role in ROLES:
-        if role not in found_roles:
+        claimed = [page for page in pages if page.role == role]
+        if not claimed:
             record.absent(role)
             record.note(f"no {role} page found within {MAX_PAGES_PER_UNIVERSITY} pages of {origin}")
         else:
-            record.found(role, next(page.url for page in pages if page.role == role))
+            record.found(f"{role} ({len(claimed)})", claimed[0].url)
+            for page in claimed[1:]:
+                record.note(f"{role} also at {page.url}")
 
     if not pages:
         reporter.reject(

@@ -168,13 +168,37 @@ DEGREE_WORDS = {
     "ba": "bachelor", "beng": "bachelor", "llb": "bachelor",
 }
 
-#: Words that make an anchor text a section label rather than a programme name.
+#: Words that make an anchor text a section label or a menu item rather than a programme name.
+#:
+#: Nav verbs and stop words are in here for a measured reason: UvA's programme list links
+#: "Ontdek alle masters" to a listing page, and a filter that only counted meaningful words accepted
+#: it as a programme called "Ontdek alle masters" — three of those reached the database before this
+#: list grew. All three languages these sites publish in are covered, so a Dutch or German nav item
+#: is rejected as firmly as an English one.
 GENERIC_TITLE_WORDS = {
+    # Sections and list vocabulary
     "programme", "programmes", "program", "programs", "degree", "degrees", "overview", "all",
     "list", "opleiding", "opleidingen", "studie", "studies", "studiengang", "education", "master",
-    "masters", "bachelor", "bachelors", "msc", "bsc", "ma", "ms", "ba", "mba", "and", "of", "the",
-    "in", "for", "at", "on", "with", "our", "your", "more", "see", "find", "search", "menu",
-    "international", "english", "full-time", "part-time", "fulltime", "parttime", "track",
+    "masters", "bachelor", "bachelors", "msc", "bsc", "ma", "ms", "ba", "mba", "minor", "minors",
+    "specialisation", "specialization", "track", "tracks", "variant", "variants", "course",
+    "courses", "opleidingsaanbod", "aanbod",
+    # Menu verbs — "discover all masters", "bekijk alle bachelors", "mehr anzeigen"
+    "ontdek", "bekijk", "lees", "toon", "vind", "zoek", "overzicht", "meer", "alle", "alles",
+    "hier", "direct", "start", "ga", "discover", "explore", "browse", "view", "show", "see",
+    "more", "browse", "entdecken", "anzeigen", "uebersicht", "\u00fcbersicht", "suchen",
+    # English function words
+    "and", "of", "the", "in", "for", "at", "on", "with", "our", "your", "a", "an", "to", "is",
+    "are", "be", "by", "it", "from", "or", "as", "that", "this", "these", "you", "we",
+    # Dutch function words
+    "een", "als", "op", "je", "voor", "van", "het", "de", "en", "met", "bij", "naar", "om", "te",
+    "die", "dat", "zijn", "wordt", "wij", "ook", "nog", "al", "per", "tot", "dan", "deze", "dit",
+    "onze", "jouw", "er", "of",
+    # German function words
+    "der", "das", "und", "f\u00fcr", "fur", "mit", "im", "zum", "zur", "von", "den", "dem", "ein",
+    "eine", "einen", "sie", "ist", "sind", "werden", "auch", "noch",
+    # Modes and languages (a card's label, not a name)
+    "international", "english", "dutch", "german", "nederlands", "deutsch", "engels",
+    "full-time", "part-time", "fulltime", "parttime", "voltijd", "deeltijd", "duaal",
 }
 
 #: Mode and language labels that sit in front of a programme name on a card.
@@ -451,6 +475,230 @@ def _find_deadline(text: str) -> tuple[str, str] | None:
     return None
 
 
+#: An apostrophe as these pages write it — `master's` and `master’s` both occur.
+APOSTROPHE = "['’]"
+
+#: A published tuition **row**. These pages state fees as a table of cohorts, so a keyword plus the
+#: nearest figure is not enough: TU Delft's table has `BSc non-EU €19.906` on one line and
+#: `MSc non-EU €25.633` on the next, and reading the first figure after the word "tuition" published
+#: a bachelor's fee as the master's one.
+#:
+#: Two shapes cover every fee page we have read, and both are tight on purpose:
+#:
+#: 1. a **cohort label** that names the audience and the level together — `MSc non-EU`,
+#:    `Institutional fee for master's students`, `instellingstarief` — with its figure close by;
+#: 2. a **level word written immediately before its figure** — UvA publishes
+#:    `niet EER studenten Bachelor €16.670 … Master €23.455`, one audience phrase introducing a list.
+#:
+#: A looser rule was tried and reverted: allowing the cohort and the level to sit 130 characters
+#: apart made `Master external students … (non-EEA) €10,850` read as the master's fee, which is a
+#: different cohort entirely. A row no rule identifies is not published at all — an empty tuition row
+#: reads as "not read yet", a wrong one reads as a fact.
+_APOSTROPHE = "['\u2019]"
+_NON_EU = r"(?:non[-\s]?(?:eu|eea|eer)|niet[-\s]?(?:eer|eu)|nicht[-\s]?(?:eu|ewr))"
+_INSTITUTIONAL = r"(?:institutional\s+(?:tuition\s+)?fee|instellingstarief|instellingscollegegeld)"
+# The apostrophe is optional — a university writes `Master Geneeskunde`, `Master's students` and
+# `master’s students` in the same table, and a pattern that demanded one matched only the last.
+#
+# The bare abbreviations `ma` and `ba` are deliberately absent. They matched the standalone token
+# "Ma" on TU/e's page and turned a sentence about external students into the master's fee; a
+# two-letter word is too little signal to hang a price on.
+_MASTER = r"(?:msc|m\.sc|master(?:['\u2019]?s)?)"
+_BACHELOR = r"(?:bsc|b\.sc|bachelor(?:['\u2019]?s)?)"
+
+#: How close the two halves of a cohort label must sit to be read as one row.
+#:
+#: Deliberately small. Widening it to 45 made TU/e's "Master external students (extraneï) who don't
+#: meet the nationality criteria (non-EEA) €10,850" read as the institutional master's fee — the
+#: cohort words in between are the difference between a row and a sentence about somebody else.
+COHORT_ADJACENCY = 25
+#: How far the list introduced by an audience phrase may run.
+AUDIENCE_WINDOW = 700
+#: How close a level word must sit to the figure that follows it.
+#:
+#: A university that publishes one figure per level writes `Master €23.455`; one that prices every
+#: programme writes `Master Medical Informatics €25.900`. Nothing but whitespace and punctuation may
+#: stand between the level and its figure — a word there means the fee belongs to that programme, not
+#: to the level. Without this, UvA's programme-specific €25,900 was published as "the" master's fee:
+#: the same plausible-and-wrong number in a new disguise, found on live data twice.
+LEVEL_TO_AMOUNT = 12
+_ANY_WORD = re.compile(r"\w", re.UNICODE)
+
+#: Words that turn a fee into *somebody else's* fee. Between a programme's name and its figure, any
+#: of these means the sentence is describing a cohort rather than listing a price — TU/e publishes
+#: "Data Science bachelor's students (JADS) who meet the nationality (EEA), but not the degree
+#: criteria €13,300", and reading that as the programme's fee would publish a conditional rate as the
+#: price of a degree. Measured on live data, which is why the guard is word-level and not a hunch.
+COHORT_CONDITION = re.compile(
+    r"\b(who|whom|whose|criteria|criterion|condition|conditional|nationality|nationalities|meet|"
+    r"meets|met|already|obtained|degree|exit|entry|transitional|exchange|external|contractor)\b",
+    re.IGNORECASE,
+)
+
+
+def _row(*phrases: str) -> re.Pattern[str]:
+    return re.compile("|".join(phrases), re.IGNORECASE)
+
+
+def _cohort(level: str) -> tuple[re.Pattern[str], ...]:
+    """Labels that name the audience and the level together, either way round."""
+    return (
+        _row(rf"{level}[^.]{{0,{COHORT_ADJACENCY}}}?{_NON_EU}"),
+        _row(rf"{_NON_EU}[^.]{{0,{COHORT_ADJACENCY}}}?{level}"),
+    )
+
+
+TUITION_ROW_MARKERS: dict[tuple[str, str | None], tuple[re.Pattern[str], ...]] = {
+    ("international", "master"): (
+        *_cohort(_MASTER),
+        _row(rf"{_INSTITUTIONAL}[^.]{{0,45}}?master(?:['\u2019]?s)?\s+students?"),
+    ),
+    ("international", "bachelor"): (
+        *_cohort(_BACHELOR),
+        _row(rf"{_INSTITUTIONAL}[^.]{{0,45}}?bachelor(?:['\u2019]?s)?\s+students?"),
+    ),
+    # The statutory fee is one published figure for everyone the law covers, so it needs no level:
+    # it is the same for a bachelor's and a master's student.
+    ("domestic", None): (
+        _row(r"statutory\s+(?:tuition\s+)?fee"),
+        _row(r"wettelijk\s+collegegeld"),
+        _row(r"statutair\s+collegegeld"),
+        _row(r"\beu\s*/\s*efta\b"),
+        _row(r"semesterbeitrag"),
+    ),
+}
+
+#: A level word, for the list shape: one audience phrase followed by `Bachelor €X … Master €Y`.
+_LEVEL_WORDS = {
+    "master": re.compile(rf"\b{_MASTER}\b", re.IGNORECASE),
+    "bachelor": re.compile(rf"\b{_BACHELOR}\b", re.IGNORECASE),
+}
+_AUDIENCE_PHRASE = re.compile(_NON_EU, re.IGNORECASE)
+
+#: How far a row's figure may sit from the row's own label.
+MAX_ROW_DISTANCE = 90
+
+
+def find_tuition_row(
+    text: str, audience: str, level: str | None, *, minimum: float = 100.0
+) -> tuple[float, str, str]:
+    """The figure published for one tuition cohort: `(amount, currency, clause)` or `(0.0, "", "")`.
+
+    Returns nothing rather than a neighbouring cohort's figure when no row marker matches — a
+    bachelor's fee published as a master's is worse than an empty row, because it looks right.
+    """
+    for marker in TUITION_ROW_MARKERS[(audience, level)]:
+        for match in marker.finditer(text):
+            # A cohort label is a phrase, and a phrase has no price inside it. A figure between the
+            # two halves means the span crossed from one row into the next — TU/e writes
+            # `Bachelor external students … (non-EEA) €9,300 €11,200 Master external students …`, and
+            # without this the second row's "Master" was read as the first row's level.
+            if amounts_with_positions(match.group(0)):
+                continue
+            start, end = _clause_bounds(text, match.start())
+            for amount, currency, position in amounts_with_positions(text[start:end]):
+                absolute = start + position
+                if absolute < match.end() or absolute - match.end() > MAX_ROW_DISTANCE:
+                    continue
+                if amount >= minimum:
+                    return amount, currency, _clause_text(text, match.start())
+
+    # The list shape: an audience phrase introduces a run of `Level €figure` pairs. The level word
+    # must sit *immediately* before its figure, which is what keeps `Master external students …
+    # (non-EEA) €10,850` — where the cohort words come between — from being read as the master's fee.
+    if level is not None:
+        for audience_match in _AUDIENCE_PHRASE.finditer(text):
+            window = min(len(text), audience_match.end() + AUDIENCE_WINDOW)
+            for level_match in _LEVEL_WORDS[level].finditer(text, audience_match.end(), window):
+                start, end = _clause_bounds(text, level_match.start())
+                for amount, currency, position in amounts_with_positions(text[start:end]):
+                    absolute = start + position
+                    if absolute < level_match.end() or absolute - level_match.end() > LEVEL_TO_AMOUNT:
+                        continue
+                    # Only whitespace and punctuation may stand between the level and its figure.
+                    if _ANY_WORD.search(text[level_match.end() : absolute]):
+                        continue
+                    if amount >= minimum:
+                        return amount, currency, _clause_text(text, level_match.start())
+    return 0.0, "", ""
+
+
+def programme_fee_core(name: str) -> str:
+    """The part of a programme title that identifies it: `MSc Computer Science` → `Computer Science`.
+
+    A university's fee table writes the level once for the whole list and then the programme names —
+    UvA has `Master (eenjarig) €23.500 … Master Computer Science * €23.430` — while our programme
+    titles carry their own `MSc`/`Master` prefix. Comparing the cores is what lets the two meet, and
+    it never loosens the match to a substring: the core is matched whole, so `Computer Science` does
+    not match `Computational Science`.
+    """
+    stripped = re.sub(
+        r"^(?:msc|bsc|m\.sc|b\.sc|ma|ms|ba|mba|meng|beng|llm|master['\u2019]?s?|bachelor['\u2019]?s?)\s+",
+        "",
+        name.strip(),
+        flags=re.IGNORECASE,
+    )
+    # A trailing `(Amsterdam Business School)` or a leading `*` is part of how a list is written,
+    # not of the name; the boundary characters would also stop the word-boundary match below.
+    return re.sub(r"\s+", " ", stripped).strip(" ()*-,.\t")
+
+
+#: How far back to look for the level word that belongs to a programme's name.
+LEVEL_BEFORE = 30
+
+
+def level_before(text: str, index: int) -> str | None:
+    """The degree level written just before `index`, or `None` when none is.
+
+    A university's list writes the level once and then the names — `Master Geneeskunde €37.200` — so
+    the level beside a name is part of that name's identity. Without this check, stripping `Master`
+    off `Master Geneeskunde` made the search find `Bachelor Geneeskunde €34.500` first, which is the
+    same mistake as reading Delft's bachelor's row as the master's, one level down.
+    """
+    window = text[max(0, index - LEVEL_BEFORE) : index]
+    if _LEVEL_WORDS["master"].search(window):
+        return "master"
+    if _LEVEL_WORDS["bachelor"].search(window):
+        return "bachelor"
+    return None
+
+
+def find_programme_tuition(
+    text: str, name: str, level: str | None = None, *, minimum: float = 1000.0
+) -> tuple[float, str, str] | None:
+    """The fee a university publishes for one named programme, or `None`.
+
+    Only when the programme's own name is written beside its figure. This is the strictly stronger
+    source the phase wants for a programme's tuition (§4 Q9: "plus per-programme tuition where the
+    programme page states it") — and it is why a level-wide figure is never copied onto a programme:
+    UvA prices a master's in medicine at €37,200 and one in informatics at €25,900, so "the master's
+    fee" is not a fact about either of them.
+    """
+    core = programme_fee_core(name)
+    if len(core) < 5:
+        return None
+
+    pattern = re.compile(r"\b" + r"\s+".join(re.escape(word) for word in core.split()) + r"\b", re.IGNORECASE)
+    for match in pattern.finditer(text):
+        # A name written under another level's heading is not this programme's row.
+        if level is not None and level_before(text, match.start()) not in (None, level):
+            continue
+
+        start, end = _clause_bounds(text, match.start())
+        for amount, currency, position in amounts_with_positions(text[start:end]):
+            absolute = start + position
+            if absolute < match.end() or absolute - match.end() > MAX_ROW_DISTANCE:
+                continue
+            if amount < minimum:
+                continue
+            # Refuse a figure that a condition sits in front of: the price of a degree is what the
+            # university charges for it, not what one cohort pays under an exception.
+            if COHORT_CONDITION.search(text[match.end() : absolute]):
+                continue
+            return amount, currency, _clause_text(text, match.start())
+    return None
+
+
 def _find_insurance(text: str) -> tuple[float, str, str]:
     """An insurance figure, only from a phrase that prices it.
 
@@ -509,12 +757,22 @@ def build_university(
         record.note("no licence-clean photo; the card shows the neutral placeholder")
 
     # --- the pages, by role --------------------------------------------------------
-    by_role = {str(page.get("role")): page for page in pages}
+    # Pages arrive grouped by role, and a role may hold more than one page: universities publish
+    # tuition in pieces (statutory, institutional, per programme), and reading only the first fee page
+    # is how one figure ends up standing in for all of them.
+    by_role: dict[str, list[dict[str, Any]]] = {}
+    for page in pages:
+        by_role.setdefault(str(page.get("role")), []).append(page)
+
     # Master's and bachelor's are read from whichever list pages we found — sometimes two, sometimes
     # one combined list, which the same code handles because the level comes from each title.
-    programme_pages = [page for page in (by_role.get("masters"), by_role.get("bachelors")) if page]
-    fees_page = by_role.get("fees")
-    admission_page = by_role.get("admission")
+    programme_pages = [*by_role.get("masters", []), *by_role.get("bachelors", [])]
+    fee_pages = by_role.get("fees", [])
+    admission_pages = by_role.get("admission", [])
+    language_pages = by_role.get("language", [])
+    # Ordered by how likely each kind of page is to state the fact: a language-requirements page
+    # first, then admissions, then fees, then everything else we fetched.
+    fact_pages = [*language_pages, *admission_pages, *fee_pages, *by_role.get("insurance", [])]
 
     # --- programmes ----------------------------------------------------------------
     programs: list[dict[str, Any]] = []
@@ -544,6 +802,26 @@ def build_university(
         for programme in found:
             field_slug = classify_field(programme.name_en)
             seen_urls.add(programme.official_url)
+
+            # A fee the university publishes for *this* programme, if it publishes one. Never a
+            # level-wide figure copied across: that is a different claim, and UvA's own table shows
+            # why it would be wrong (a master's in medicine €37,200, in informatics €25,900).
+            tuition_amount: float | None = None
+            tuition_currency: str | None = None
+            tuition_source = str(page["url"])
+            for fee_page in fee_pages:
+                priced = find_programme_tuition(
+                    str(fee_page.get("text", "")), programme.name_en, programme.degree_level
+                )
+                if priced:
+                    tuition_amount, tuition_currency, clause = priced
+                    # The row's source becomes the page that carries its fee, which is the claim a
+                    # reader is most likely to check; the list page it was read from is in the report.
+                    tuition_source = str(fee_page["url"])
+                    record.found(f"tuition {programme.name_en}", tuition_source)
+                    record.note(f"{programme.name_en}: {tuition_amount:g} {tuition_currency} — {clause[:80]}")
+                    break
+
             programs.append(
                 {
                     "name_en": programme.name_en,
@@ -552,11 +830,11 @@ def build_university(
                     "field_name_en": FIELD_NAMES[field_slug],
                     "duration_months": None,
                     "languages": languages,
-                    "tuition_amount": None,
-                    "tuition_currency": None,
+                    "tuition_amount": tuition_amount,
+                    "tuition_currency": tuition_currency,
                     "official_url": programme.official_url,
                     "description_en": None,
-                    "source_url": str(page["url"]),
+                    "source_url": tuition_source if tuition_amount else str(page["url"]),
                 }
             )
         if found:
@@ -584,12 +862,22 @@ def build_university(
     # --- costs ---------------------------------------------------------------------
     costs: list[dict[str, Any]] = []
 
-    def add_cost(page: dict[str, Any] | None, audience: str, category: str, label: str, *keywords: str,
-                 minimum: float = 100.0) -> None:
-        if page is None:
+    def add_cost(candidates: list[dict[str, Any]], audience: str, category: str, label: str,
+                 *keywords: str, minimum: float = 100.0) -> None:
+        """The first of `candidates` that states this figure, with *that* page as its source."""
+        if any(cost["category"] == category and cost["audience"] == audience for cost in costs):
             return
-        amount, currency, sentence = _find_money(str(page.get("text", "")), *keywords, minimum=minimum)
-        if not amount:
+        amount = currency = 0.0
+        sentence = ""
+        page: dict[str, Any] | None = None
+        for candidate in candidates:
+            amount, currency, sentence = _find_money(
+                str(candidate.get("text", "")), *keywords, minimum=minimum
+            )
+            if amount:
+                page = candidate
+                break
+        if not amount or page is None:
             return
         costs.append(
             {
@@ -613,26 +901,41 @@ def build_university(
     # is the source for it rather than a per-programme figure we would have to fetch programme by
     # programme and mostly not find.
     #
-    # The keywords are audience-specific on purpose. A generic "tuition fee" would match whichever
-    # figure the page lists first — on UvA's page that is the €2,771 statutory fee, which would then
-    # have been published as "Tuition (international)". Only a phrase that names the audience may
-    # produce an audience-labelled row; a generic tuition figure is recorded as the neutral one.
-    add_cost(fees_page, "international", "tuition", "Tuition (international), per year",
-             "non-eu tuition", "non-eu students", "non-eu", "international tuition", "instellingstarief",
-             "institutional tuition fee", "tuition fee for international", minimum=1000.0)
-    add_cost(fees_page, "domestic", "tuition", "Tuition (domestic), per year",
-             "statutory tuition fee", "statutory fee", "wettelijk collegegeld", "semesterbeitrag",
-             minimum=100.0)
-    # No neutral "tuition" row on purpose: a fees page lists the statutory fee and the institutional
-    # one a paragraph apart, and a generic "tuition fee" match picked whichever came first — which
-    # published UvA's domestic €2,771 as the university's tuition. Without a phrase that names the
-    # audience, there is no tuition row at all.
-    add_cost(fees_page, None, "application_fee", "Application fee",
+    # Tuition is read **row by row**, not keyword by keyword. These pages publish a table of cohorts —
+    # statutory, non-EU bachelor's, non-EU master's — and the figures differ by thousands. A keyword
+    # plus the nearest number published Delft's bachelor's fee (€19,906) as its master's, and TU/e's
+    # transitional rate (€14,200) as its institutional one, so only a marker that names the cohort
+    # *and* the level may produce a row, and a row we cannot identify is not published at all.
+    def add_row_cost(audience: str, level: str | None, label: str, *, minimum: float = 100.0) -> None:
+        for candidate in fee_pages:
+            amount, currency, clause = find_tuition_row(
+                str(candidate.get("text", "")), audience, level, minimum=minimum
+            )
+            if amount:
+                costs.append(
+                    {
+                        "audience": audience,
+                        "category": "tuition",
+                        "label_en": label,
+                        "amount": amount,
+                        "currency": currency,
+                        "period": "year",
+                        "notes_en": None,
+                        "source_url": str(candidate["url"]),
+                    }
+                )
+                record.note(f"{label}: {amount:g} {currency} — {clause[:110]}")
+                return
+        record.absent(f"tuition ({audience}, {level or 'any level'})")
+
+    add_row_cost("domestic", None, "Tuition (statutory), per year")
+    add_row_cost("international", "master", "Tuition (non-EU master's), per year", minimum=1000.0)
+    add_row_cost("international", "bachelor", "Tuition (non-EU bachelor's), per year", minimum=1000.0)
+    add_cost([*admission_pages, *fee_pages], None, "application_fee", "Application fee",
              "application fee", "handling fee", "inschrijfgeld", minimum=5.0)
-    add_cost(admission_page, None, "application_fee", "Application fee",
-             "application fee", "handling fee", "inschrijfgeld", minimum=5.0)
-    add_cost(by_role.get("insurance"), None, "insurance", "Health insurance, per year",
-             "insurance", "verzekering", "versicherung", minimum=20.0)
+    add_cost(by_role.get("insurance", []), None, "insurance", "Health insurance, per year",
+             "insurance costs", "insurance premium", "verzekering kost", "versicherung kostet",
+             minimum=20.0)
     if not any(cost["category"] == "insurance" for cost in costs):
         for page in pages:
             amount, currency, sentence = _find_insurance(str(page.get("text", "")))
@@ -652,13 +955,13 @@ def build_university(
         record.absent("costs")
         reporter.reject(
             f"{institution.name_en} · costs", "no_source",
-            url=str(fees_page["url"]) if fees_page else institution.website_url,
+            url=str(fee_pages[0]["url"]) if fee_pages else institution.website_url,
             detail="no fee figure we could read on the pages we fetched",
         )
 
     # --- admission -----------------------------------------------------------------
     admission: list[dict[str, Any]] = []
-    for page in (by_role.get("language"), admission_page, fees_page):
+    for page in fact_pages:
         if page is None:
             continue
         found = find_language_test(str(page.get("text", "")))
@@ -684,14 +987,14 @@ def build_university(
         record.absent("admission")
         reporter.reject(
             f"{institution.name_en} · admission", "no_source",
-            url=str(admission_page["url"]) if admission_page else institution.website_url,
+            url=str(admission_pages[0]["url"]) if admission_pages else institution.website_url,
             detail="no language requirement we could read on the pages we fetched",
         )
 
     # --- deadlines -----------------------------------------------------------------
     # §4 Q14: collected only where an official page states them, for the upcoming intake.
     deadlines: list[dict[str, Any]] = []
-    for page in (admission_page, fees_page):
+    for page in fact_pages:
         if page is None:
             continue
         found_deadline = _find_deadline(str(page.get("text", "")))
@@ -714,7 +1017,7 @@ def build_university(
         record.absent("deadlines")
         reporter.reject(
             f"{institution.name_en} · deadlines", "no_source",
-            url=str(admission_page["url"]) if admission_page else institution.website_url,
+            url=str(admission_pages[0]["url"]) if admission_pages else institution.website_url,
             detail="no application deadline stated on the pages we fetched",
         )
 

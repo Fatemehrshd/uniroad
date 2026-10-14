@@ -102,5 +102,85 @@ class AdmissionPage(unittest.TestCase):
         self.assertIsNone(extract.find_language_test("We welcome applications from abroad."))
 
 
+class TuitionRows(unittest.TestCase):
+    """The fee tables, which are where a wrong number is easiest to publish and hardest to notice.
+
+    Every case here is a real shape: Delft's row-labelled table, TU/e's institutional table with
+    transitional and external-student rates floating around it, and UvA's per-programme list.
+    """
+
+    def test_a_row_labelled_table_is_read_by_row(self) -> None:
+        text = load("fees-row-labels.html").text
+        statutory, _, _ = extract.find_tuition_row(text, "domestic", None)
+        master, master_currency, _ = extract.find_tuition_row(text, "international", "master")
+        bachelor, _, _ = extract.find_tuition_row(text, "international", "bachelor")
+        self.assertEqual(statutory, 2694.0)
+        self.assertEqual((master, master_currency), (25633.0, "EUR"))
+        self.assertEqual(bachelor, 19906.0)
+
+    def test_the_masters_fee_is_never_the_bachelors(self) -> None:
+        # The bug this test exists for: reading the first figure after the word "tuition" published
+        # Delft's €19,906 bachelor's rate as the master's.
+        text = load("fees-row-labels.html").text
+        master, _, _ = extract.find_tuition_row(text, "international", "master")
+        self.assertNotEqual(master, 19906.0)
+
+    def test_an_institutional_table_is_read_by_cohort(self) -> None:
+        text = load("fees-institutional-rows.html").text
+        self.assertEqual(extract.find_tuition_row(text, "domestic", None)[0], 2694.0)
+        self.assertEqual(extract.find_tuition_row(text, "international", "master")[0], 21700.0)
+        self.assertEqual(extract.find_tuition_row(text, "international", "bachelor")[0], 18600.0)
+
+    def test_a_transitional_or_external_rate_is_not_the_institutional_one(self) -> None:
+        # TU/e's page also carries €14,200 (a transitional lower rate) and €10,850 (external
+        # students); neither is the institutional fee for a master's student.
+        text = load("fees-institutional-rows.html").text
+        master, _, _ = extract.find_tuition_row(text, "international", "master")
+        self.assertNotIn(master, (14200.0, 10850.0))
+
+    def test_a_span_that_crosses_two_rows_is_refused(self) -> None:
+        # TU/e writes `Bachelor external students … (non-EEA) €9,300 €11,200 Master external students
+        # …`; a span from one row's cohort to the next row's level word read €10,850 as the master's
+        # fee. A cohort label contains no price, so a figure inside the match means it crossed rows.
+        text = load("fees-institutional-rows.html").text
+        master, _, _ = extract.find_tuition_row(text, "international", "master")
+        self.assertEqual(master, 21700.0)
+
+    def test_no_marker_means_no_row_rather_than_a_nearby_figure(self) -> None:
+        self.assertEqual(extract.find_tuition_row("We have a campus and a library.", "international", "master")[0], 0.0)
+
+
+class ProgrammeFees(unittest.TestCase):
+    """A university that prices each programme differently, which two of the three do."""
+
+    def setUp(self) -> None:
+        self.text = load("fees-programme-list.html").text
+
+    def test_a_named_programme_gets_its_own_fee(self) -> None:
+        self.assertEqual(extract.find_programme_tuition(self.text, "Master Geneeskunde", "master")[0], 37200.0)
+        self.assertEqual(extract.find_programme_tuition(self.text, "MSc Finance", "master")[0], 25300.0)
+
+    def test_a_degree_prefix_does_not_stop_the_match(self) -> None:
+        # Our titles say `MSc`; the university's table writes `Master`.
+        self.assertEqual(extract.programme_fee_core("MSc Medical Informatics"), "Medical Informatics")
+        self.assertEqual(extract.find_programme_tuition(self.text, "MSc Medical Informatics", "master")[0], 25900.0)
+
+    def test_a_conditional_rate_is_not_the_programmes_price(self) -> None:
+        # The last row is a cohort condition, not a price for the programme.
+        self.assertIsNone(extract.find_programme_tuition(self.text, "Bachelor Data Science", "bachelor"))
+
+    def test_a_programme_the_page_does_not_price_gets_nothing(self) -> None:
+        self.assertIsNone(extract.find_programme_tuition(self.text, "MSc Computer Science", "master"))
+
+    def test_a_bachelors_row_is_not_a_masters_fee(self
+    ) -> None:
+        self.assertEqual(extract.find_programme_tuition(self.text, "Bachelor Geneeskunde", "bachelor")[0], 34500.0)
+        self.assertNotEqual(extract.find_programme_tuition(self.text, "Master Geneeskunde", "master")[0], 34500.0)
+
+    def test_a_similar_name_is_not_a_match(self) -> None:
+        # `Computer Science` must not be found inside `Computational Science`.
+        self.assertIsNone(extract.find_programme_tuition("Master Computational Science € 23.600", "MSc Computer Science"))
+
+
 if __name__ == "__main__":
     unittest.main()
