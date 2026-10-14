@@ -46,6 +46,15 @@ covers happens later, by the data criterion (an official website **and** English
 our fields) recorded in a frozen candidate list — never by quietly loosening this query, and never by
 copying a ranking table.
 
+Identity and detail are **two queries on purpose**. Asking for the five descriptive properties in the
+same query as the subject set multiplies the rows per university: the combined Netherlands+Germany
+query returned **14,498 rows and 23 MB** and outran the Query Service's 60-second processing budget
+(measured — the run had to be killed). So `institutions` collects every university's QID, name,
+website and country in one light query, then fetches coordinates, founding year, student count and
+`P18` with a second query bounded by `VALUES` to the universities being staged. Wikidata descriptions
+are a third, cheap call on the Action API — fifty QIDs per request — made by `extract`, for the same
+reason.
+
 ## What "staged" means, and why the split is here
 
 `data/raw/` is **gitignored**: it is large, network- and time-dependent, and reproducible by

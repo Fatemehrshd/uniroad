@@ -6,9 +6,13 @@ Every institution keeps its **QID**, which is what lets a re-run match the same 
 of creating a second row (the `universities.wikidata_id` column) and what the photo stage uses to
 find the right `P18` file.
 
-The subject set is `P31/P279* → Q3918` (instance of, or a subclass of, university) filtered by
-country, and an official website (`P856`) is **required**: a university with no official site is one
-we can never source programmes or fees from, so it never enters the pipeline.
+**Two queries, not one.** The subject set — `P31/P279* → Q3918` for the country, with an official
+website — and the descriptive properties are asked for separately, because asking together is
+disproportionately expensive: the five optional properties multiply per university, and the combined
+query for the Netherlands and Germany returned **14,498 rows and 23 MB** and outran the Query
+Service's 60-second budget (measured — the run had to be killed). Identity is collected for every
+university in the two countries; coordinates, founding year and student numbers are collected only
+for the universities a run actually stages, which is one small request for up to fifty of them.
 """
 
 from __future__ import annotations
@@ -24,19 +28,31 @@ from typing import Any
 from . import config, polite, report, store
 
 ENDPOINT = "https://query.wikidata.org/sparql"
+ENTITIES_ENDPOINT = "https://www.wikidata.org/w/api.php"
 CACHE_DIR = config.RAW_WIKIDATA / "cache"
 
-#: `P31/P279* → Q3918` walks the "university" class and its subclasses (technical universities,
-#: research universities, …). `P17` picks the country and `P856` requires an official website.
-#: `?nameEn` is asked for separately from the label service so a university whose only label is
-#: German or Dutch is visible as such instead of silently becoming the English name.
-INSTITUTION_QUERY = """\
-SELECT ?item ?itemLabel ?nameEn ?website ?coords ?inception ?students ?studentsTime ?image
-       ?city ?cityLabel ?country WHERE {
+#: Who counts as a university: `P31/P279* → Q3918` walks the "university" class and its subclasses
+#: (technical universities, research universities, …). `P17` picks the country and `P856` is
+#: **required** — a university with no official site is one we can never source programmes or fees
+#: from, so it never enters the pipeline. `?nameEn` is asked for separately from the label service so
+#: a university whose only label is German or Dutch is visible as such instead of silently becoming
+#: the English name.
+IDENTITY_QUERY = """\
+SELECT ?item ?itemLabel ?nameEn ?website ?country WHERE {
   VALUES ?country { %(countries)s }
   ?item wdt:P31/wdt:P279* wd:Q3918 ;
         wdt:P17 ?country ;
         wdt:P856 ?website .
+  OPTIONAL { ?item rdfs:label ?nameEn . FILTER(lang(?nameEn) = "en") }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,de,nl". }
+}
+"""
+
+#: `VALUES ?item { … }` keeps this bounded to the universities being staged, which is what makes the
+#: statement-level student path (needed for its date qualifier) affordable at all.
+DETAIL_QUERY = """\
+SELECT ?item ?coords ?inception ?students ?studentsTime ?image ?city ?cityLabel WHERE {
+  VALUES ?item { %(items)s }
   OPTIONAL { ?item wdt:P625 ?coords }
   OPTIONAL { ?item wdt:P571 ?inception }
   OPTIONAL {
@@ -46,21 +62,30 @@ SELECT ?item ?itemLabel ?nameEn ?website ?coords ?inception ?students ?studentsT
   }
   OPTIONAL { ?item wdt:P18 ?image }
   OPTIONAL { ?item wdt:P131 ?city }
-  OPTIONAL { ?item rdfs:label ?nameEn . FILTER(lang(?nameEn) = "en") }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en,de,nl". }
 }
 """
 
+#: How many QIDs one `VALUES` clause may list, and how many entities one `wbgetentities` call may
+#: name. Fifty is the Action API's own limit.
+BATCH = 50
+
 
 @dataclass
 class Institution:
-    """One university, as Wikidata describes it. Persian names are deliberately absent — they are
-    written by hand (§4 Q5), not read from a label."""
+    """One university, as Wikidata describes it.
+
+    Persian names are deliberately absent — they are written by hand (§4 Q5), not read from a label.
+    """
 
     qid: str
     country_code: str
     name_en: str
     website_url: str
+    #: Wikidata's one-line English description, e.g. "public university in Delft, Netherlands".
+    #: Used as the card summary, with the Wikidata item as its source — never composed by us.
+    #: Fetched separately by [`fetch_descriptions`](wikidata.py); `None` until then.
+    description_en: str | None = None
     city_name: str | None = None
     city_qid: str | None = None
     latitude: float | None = None
@@ -77,6 +102,7 @@ class Institution:
             "qid": self.qid,
             "country_code": self.country_code,
             "name_en": self.name_en,
+            "description_en": self.description_en,
             "website_url": self.website_url,
             "city_name": self.city_name,
             "city_qid": self.city_qid,
@@ -96,12 +122,10 @@ def _sparql(query: str, *, refresh: bool = False) -> dict[str, Any]:
     """Run one SPARQL query, cached on disk by query text.
 
     The request itself is [`polite.request`](polite.py): one query per second to this host, a
-    descriptive User-Agent, `Retry-After` honoured, bounded retries. `POST` because the query is
-    long and belongs in the body, as the Query Service asks.
-
-    Every response is cached, so a re-run of the pipeline does not re-ask what it already knows —
-    which matters here more than anywhere: the Query Service's budget is 60 s of processing per
-    60 s, counted per User-Agent + IP. Pass `refresh=True` to go to the network anyway.
+    descriptive User-Agent, `Retry-After` honoured, bounded retries, `POST` because the query is long
+    and belongs in the body. Every response is cached, so a re-run does not re-ask what it already
+    knows — which matters here more than anywhere, since the Query Service's budget is 60 seconds of
+    processing per 60 seconds, counted per User-Agent + IP.
     """
     digest = hashlib.sha256(query.encode("utf-8")).hexdigest()[:16]
     cache_path = CACHE_DIR / f"{digest}.json"
@@ -119,6 +143,13 @@ def _sparql(query: str, *, refresh: bool = False) -> dict[str, Any]:
                 "Accept": "application/sparql-results+json",
                 "Content-Type": "application/x-www-form-urlencoded",
             },
+            # The Query Service's own budget is 60 s of processing per request; the default socket
+            # timeout is far below that and would abort a slow-but-legitimate query.
+            timeout=config.SPARQL_TIMEOUT,
+            # Responses here are hundreds of kilobytes and the link to the Query Service truncates
+            # them now and then (measured: an `IncompleteRead` after 544 KB, repeatedly). One more
+            # attempt than a page fetch costs nothing when it works first time.
+            attempts=4,
         )
     except polite.RequestFailed as error:
         raise RuntimeError(f"Wikidata Query Service: {error.detail}") from error
@@ -132,7 +163,7 @@ def _sparql(query: str, *, refresh: bool = False) -> dict[str, Any]:
 
 
 def _qid(uri: str) -> str:
-    """`http://www.wikidata.org/entity/Q752` → `Q752`."""
+    """`http://www.wikidata.org/entity/Q752663` → `Q752663`."""
     return uri.rsplit("/", 1)[-1]
 
 
@@ -148,8 +179,8 @@ def _year(value: str) -> int | None:
 def _point(value: str) -> tuple[float, float] | None:
     """A `geo:wktLiteral` point → `(latitude, longitude)`.
 
-    Wikidata writes `Point(<longitude> <latitude>)` — longitude first, which is the opposite of how
-    a coordinate is spoken and the single easiest way to put a university in the wrong country.
+    Wikidata writes `Point(<longitude> <latitude>)` — longitude first, which is the opposite of how a
+    coordinate is spoken and the single easiest way to put a university in the wrong country.
     """
     inner = value.partition("(")[2].partition(")")[0].split()
     if len(inner) != 2:
@@ -161,84 +192,28 @@ def _point(value: str) -> tuple[float, float] | None:
     return latitude, longitude
 
 
+def _file_name(value: str) -> str:
+    """A Commons `Special:FilePath` URL → its file name, which is what the Commons API wants."""
+    return urllib.parse.unquote(value.rsplit("/", 1)[-1]).replace("_", " ")
+
+
 def _bindings(payload: dict[str, Any]) -> list[dict[str, dict[str, str]]]:
     return payload.get("results", {}).get("bindings", [])
 
 
-def parse_institutions(payload: dict[str, Any], country_by_qid: dict[str, str]) -> list[Institution]:
-    """Turn one SPARQL response into institutions, one row per QID.
+def _grouped(payload: dict[str, Any]) -> dict[str, list[dict[str, dict[str, str]]]]:
+    """The response rows, keyed by the QID they describe.
 
-    The query joins five optional properties, so a single university arrives as several rows — one
-    per website/city/coordinate/student-count combination. Everything is collected per QID first and
-    then resolved with an explicit, deterministic rule, because leaving the choice to row order
-    would make two runs of the same query disagree:
-
-    - **name**: the English label, else the label service's best (noted, so a German-only name is visible);
-    - **website / city / coordinates**: the lexicographically first, so the same query always picks the same one;
-    - **founded**: the earliest year;
-    - **students**: the figure with the newest `P585` date, else the largest — and a note when undated;
-    - **image**: the lexicographically first `P18`.
+    Both queries join optional properties, so one university arrives as several rows. Grouping first
+    is what lets each value below be resolved by an explicit, deterministic rule instead of by
+    whatever order the rows happened to come back in.
     """
     grouped: dict[str, list[dict[str, dict[str, str]]]] = defaultdict(list)
     for row in _bindings(payload):
         item = row.get("item", {}).get("value")
         if item:
             grouped[_qid(item)].append(row)
-
-    institutions: list[Institution] = []
-    for qid, rows in grouped.items():
-        country_qid = rows[0].get("country", {}).get("value", "")
-        country_code = country_by_qid.get(_qid(country_qid)) if country_qid else None
-        if country_code is None:
-            continue  # a country we did not ask for — cannot happen, but never guess
-
-        notes: list[str] = []
-        name_en = _first(rows, "nameEn")
-        if name_en is None:
-            name_en = _first(rows, "itemLabel") or qid
-            notes.append("no English label on Wikidata; used the fallback label")
-
-        websites = _unique(rows, "website")
-        if len(websites) > 1:
-            notes.append(f"{len(websites)} official websites on Wikidata; kept the first")
-        if not websites:
-            continue  # required by the query, but never invent one
-
-        city_qids = _unique(rows, "city")
-        # Stored as bare QIDs (`Q690`), like `qid` — the full entity URI is a SPARQL detail.
-        cities = [(_qid(uri), _label_for(rows, "city", uri)) for uri in city_qids]
-        if len(cities) > 1:
-            notes.append(f"{len(cities)} administrative locations on Wikidata; kept the first")
-
-        points = [_point(value) for value in _unique(rows, "coords")]
-        point = next((candidate for candidate in points if candidate is not None), None)
-
-        years = [year for year in (_year(value) for value in _unique(rows, "inception")) if year]
-        student_count, student_note = _resolve_students(rows)
-        if student_note:
-            notes.append(student_note)
-
-        images = _unique(rows, "image")
-
-        institutions.append(
-            Institution(
-                qid=qid,
-                country_code=country_code,
-                name_en=name_en,
-                website_url=websites[0],
-                city_name=cities[0][1] if cities else None,
-                city_qid=cities[0][0] if cities else None,
-                latitude=point[0] if point else None,
-                longitude=point[1] if point else None,
-                founded_year=min(years) if years else None,
-                student_count=student_count,
-                commons_image=_file_name(images[0]) if images else None,
-                notes=notes,
-            )
-        )
-
-    institutions.sort(key=lambda item: (item.country_code, item.name_en.casefold(), item.qid))
-    return institutions
+    return grouped
 
 
 def _first(rows: list[dict[str, dict[str, str]]], key: str) -> str | None:
@@ -265,7 +240,7 @@ def _label_for(rows: list[dict[str, dict[str, str]]], uri_key: str, uri: str) ->
 
 
 def _resolve_students(rows: list[dict[str, dict[str, str]]]) -> tuple[int | None, str | None]:
-    """The newest student count, or the largest undated one — with a note when the choice was made."""
+    """The newest student count, or the largest undated one — noted, because the choice was made."""
     dated: list[tuple[str, int]] = []
     undated: list[int] = []
     for row in rows:
@@ -284,87 +259,158 @@ def _resolve_students(rows: list[dict[str, dict[str, str]]]) -> tuple[int | None
 
     if dated:
         newest = max(dated, key=lambda item: item[0])
-        note = f"{len(dated)} student counts on Wikidata; kept the newest ({newest[0][:10]})"
-        return newest[1], note
+        return newest[1], f"{len(dated)} dated student counts; kept the newest ({newest[0][:10]})"
     if undated:
-        note = "no date on the student count" if len(undated) == 1 else (
-            f"{len(undated)} undated student counts; kept the largest"
+        note = (
+            "no date on the student count"
+            if len(undated) == 1
+            else f"{len(undated)} undated student counts; kept the largest"
         )
         return max(undated), note
     return None, None
 
 
-def _file_name(value: str) -> str:
-    """A Commons `Special:FilePath` URL → its file name, which is what the Commons API wants."""
-    return urllib.parse.unquote(value.rsplit("/", 1)[-1]).replace("_", " ")
+def parse_identity(payload: dict[str, Any], country_by_qid: dict[str, str]) -> list[Institution]:
+    """`IDENTITY_QUERY` → institutions with their QID, name, website and country.
 
-
-# --- the stage -------------------------------------------------------------------
-
-
-def collect(
-    countries: tuple[str, ...],
-    limit: int | None,
-    refresh: bool,
-    reporter: report.Reporter,
-) -> list[Institution]:
-    """Fetch the institution list for `countries`, apply `limit` per country, and cache it.
-
-    The result is written to `data/raw/wikidata/institutions.json` — the artifact every later stage
-    reads — so `--limit 3` filters once, here, and the photo, page and extract stages all see the
-    same three universities.
+    Two resolutions, both documented because both could reasonably be done differently: the name is
+    the English label with the label service as a fallback (noted, so a German-only name is visible
+    rather than silently presented as English), and a university with several official websites keeps
+    the lexicographically first — deterministic, and the multiplicity is noted.
     """
-    unknown = [code for code in countries if code not in config.COUNTRIES]
-    if unknown:
-        raise SystemExit(f"unknown country code(s): {', '.join(unknown)}")
+    institutions: list[Institution] = []
 
-    country_by_qid = {qid: code for code, qid in config.COUNTRIES.items()}
-    values = " ".join(f"wd:{config.COUNTRIES[code]}" for code in countries)
-    query = INSTITUTION_QUERY % {"countries": values}
+    for qid, rows in _grouped(payload).items():
+        country_value = _first(rows, "country")
+        country_code = country_by_qid.get(_qid(country_value)) if country_value else None
+        if country_code is None:
+            continue  # a country we did not ask for — cannot happen, but never guess
 
-    payload = _sparql(query, refresh=refresh)
-    institutions = [
-        institution
-        for institution in parse_institutions(payload, country_by_qid)
-        if institution.country_code in countries
-    ]
+        websites = _unique(rows, "website")
+        if not websites:
+            continue  # required by the query, but never invent one
 
-    per_country: dict[str, list[Institution]] = defaultdict(list)
-    for institution in institutions:
-        per_country[institution.country_code].append(institution)
-        for note in institution.notes:
-            reporter.warn(f"{institution.name_en} ({institution.qid}): {note}")
+        notes: list[str] = []
+        name_en = _first(rows, "nameEn")
+        if name_en is None:
+            name_en = _first(rows, "itemLabel") or qid
+            notes.append("no English label on Wikidata; used the fallback label")
+        if len(websites) > 1:
+            notes.append(f"{len(websites)} official websites on Wikidata; kept the first")
 
-    for code in countries:
-        print(f"  wikidata: {code} — {len(per_country.get(code, []))} institutions")
+        institutions.append(
+            Institution(
+                qid=qid,
+                country_code=country_code,
+                name_en=name_en,
+                website_url=websites[0],
+                notes=notes,
+            )
+        )
 
-    # The artifact holds *everything* Wikidata gave for these countries, so a later stage can be
-    # re-run with a different `--limit` without going back to the network. Narrowing happens in
-    # `select`, which every stage applies identically.
-    store.write_json(
-        config.RAW_INSTITUTIONS,
-        {
-            "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "endpoint": ENDPOINT,
-            "query": query,
-            "countries": {code: config.COUNTRIES[code] for code in countries},
-            "count": len(institutions),
-            "institutions": [institution.as_dict() for institution in institutions],
-        },
-    )
-    print(f"  wikidata: wrote {len(institutions)} institutions to {config.RAW_INSTITUTIONS.name}")
-
+    institutions.sort(key=lambda item: (item.country_code, item.name_en.casefold(), item.qid))
     return institutions
+
+
+def apply_details(institutions: list[Institution], payload: dict[str, Any]) -> int:
+    """Fill in the descriptive properties from `DETAIL_QUERY`. Returns how many were filled.
+
+    Same determinism as [`parse_identity`](wikidata.py): the first coordinate pair, the earliest
+    founding year, the newest student count, the first `P18` and the first administrative location —
+    each sorted before it is chosen, so two runs of the same query cannot disagree.
+    """
+    by_qid = {institution.qid: institution for institution in institutions}
+    filled = 0
+
+    for qid, rows in _grouped(payload).items():
+        institution = by_qid.get(qid)
+        if institution is None:
+            continue
+
+        points = [_point(value) for value in _unique(rows, "coords")]
+        point = next((candidate for candidate in points if candidate is not None), None)
+        if point:
+            institution.latitude, institution.longitude = point
+
+        years = [year for year in (_year(value) for value in _unique(rows, "inception")) if year]
+        if years:
+            institution.founded_year = min(years)
+
+        student_count, student_note = _resolve_students(rows)
+        if student_count is not None:
+            institution.student_count = student_count
+        if student_note:
+            institution.notes.append(student_note)
+
+        images = _unique(rows, "image")
+        if images:
+            institution.commons_image = _file_name(images[0])
+
+        city_qids = _unique(rows, "city")
+        if city_qids:
+            # Stored as a bare QID (`Q690`), like `qid` — the full entity URI is a SPARQL detail.
+            institution.city_qid = _qid(city_qids[0])
+            institution.city_name = _label_for(rows, "city", city_qids[0])
+            if len(city_qids) > 1:
+                institution.notes.append(
+                    f"{len(city_qids)} administrative locations on Wikidata; kept the first"
+                )
+
+        filled += 1
+
+    return filled
+
+
+def fetch_descriptions(qids: list[str], *, refresh: bool = False) -> dict[str, str]:
+    """The English Wikidata description of each QID, in batches of [`BATCH`](wikidata.py).
+
+    The Action API rather than SPARQL: it is the cheap endpoint for exactly this question and one
+    request covers fifty universities. Cached like every other response.
+    """
+    descriptions: dict[str, str] = {}
+
+    for start in range(0, len(qids), BATCH):
+        batch = qids[start : start + BATCH]
+        query = urllib.parse.urlencode(
+            {
+                "action": "wbgetentities",
+                "format": "json",
+                "ids": "|".join(batch),
+                "props": "descriptions",
+                "languages": "en",
+            }
+        )
+        digest = hashlib.sha256(query.encode("utf-8")).hexdigest()[:16]
+        cache_path = CACHE_DIR / f"descriptions-{digest}.json"
+
+        if cache_path.is_file() and not refresh:
+            payload = store.read_json(cache_path)
+        else:
+            try:
+                response = polite.request(f"{ENTITIES_ENDPOINT}?{query}")
+            except polite.RequestFailed as error:
+                raise RuntimeError(f"Wikidata API: {error.detail}") from error
+            payload = json.loads(response.text())
+            store.write_json(cache_path, payload)
+
+        for qid, entity in (payload.get("entities") or {}).items():
+            value = (entity.get("descriptions") or {}).get("en", {}).get("value")
+            if value:
+                descriptions[qid] = value
+
+    return descriptions
+
+
+# --- selection --------------------------------------------------------------------
 
 
 def load_candidates() -> list[str] | None:
     """The frozen QID list from `data/staged/candidates.json`, or `None` when there is not one yet.
 
     The phase's selection rule (§4 Q2) is a *data* criterion — an official website and English-taught
-    programmes in our fields, spread across cities and institution types — and this file is where
-    that selection is recorded and reviewed. It is deliberately a hand-kept list rather than a
-    `LIMIT` on the SPARQL query: a ranking table or a row cap would be exactly the arbitrariness
-    the criterion exists to avoid.
+    programmes in our fields, spread across cities and institution types — and this file is where that
+    selection is recorded and reviewed. It is deliberately a hand-kept list rather than a `LIMIT` on
+    the query: a row cap would be exactly the arbitrariness the criterion exists to avoid.
     """
     if not config.STAGED_CANDIDATES.is_file():
         return None
@@ -379,10 +425,8 @@ def select(
     """The institutions one stage works on: the requested countries, at most `limit` of each.
 
     Applied by **every** stage rather than only at collection, so `--stage photos --limit 3` and a
-    full `--limit 3` run mean the same universities.
-
-    With a candidate list, the order is the list's — which is what makes the run reproducible and
-    the staged diff reviewable. Without one, it is the artifact's order (country, then name).
+    full `--limit 3` run mean the same universities. With a candidate list the order is the list's,
+    which is what makes the staged diff reviewable; without one it is the artifact's order.
     """
     by_qid = {institution.qid: institution for institution in institutions}
     candidates = load_candidates()
@@ -395,7 +439,9 @@ def select(
         ]
         missing = [qid for qid in candidates if qid not in by_qid]
         if missing:
-            print(f"  wikidata: {len(missing)} candidate(s) not found in the collection: {', '.join(missing)}")
+            print(
+                f"  wikidata: {len(missing)} candidate(s) not in the collection: {', '.join(missing)}"
+            )
     else:
         ordered = [item for item in institutions if item.country_code in countries]
 
@@ -408,6 +454,74 @@ def select(
         found = per_country.get(code, [])
         chosen.extend(found[:limit] if limit else found)
     return chosen
+
+
+# --- the stage -------------------------------------------------------------------
+
+
+def collect(
+    countries: tuple[str, ...],
+    limit: int | None,
+    refresh: bool,
+    reporter: report.Reporter,
+) -> list[Institution]:
+    """Collect every university in `countries`, then detail the ones this phase covers.
+
+    The artifact holds **everything** the identity query returned, so a later stage can be re-run
+    with different flags without going back to the network. The descriptive properties are fetched
+    for the whole candidate list rather than for the `--limit`, so which limit a stage is run with
+    cannot change whether a university has coordinates.
+    """
+    unknown = [code for code in countries if code not in config.COUNTRIES]
+    if unknown:
+        raise SystemExit(f"unknown country code(s): {', '.join(unknown)}")
+
+    country_by_qid = {qid: code for code, qid in config.COUNTRIES.items()}
+    values = " ".join(f"wd:{config.COUNTRIES[code]}" for code in countries)
+
+    identity = _sparql(IDENTITY_QUERY % {"countries": values}, refresh=refresh)
+    institutions = [
+        institution
+        for institution in parse_identity(identity, country_by_qid)
+        if institution.country_code in countries
+    ]
+
+    per_country: dict[str, list[Institution]] = defaultdict(list)
+    for institution in institutions:
+        per_country[institution.country_code].append(institution)
+        for note in institution.notes:
+            reporter.warn(f"{institution.name_en} ({institution.qid}): {note}")
+
+    for code in countries:
+        print(f"  wikidata: {code} — {len(per_country.get(code, []))} institutions")
+
+    by_qid = {institution.qid: institution for institution in institutions}
+    wanted = load_candidates() or [item.qid for item in select(institutions, countries, limit)]
+    detailed = [qid for qid in wanted if qid in by_qid]
+
+    for start in range(0, len(detailed), BATCH):
+        batch = detailed[start : start + BATCH]
+        if not batch:
+            continue
+        payload = _sparql(
+            DETAIL_QUERY % {"items": " ".join(f"wd:{qid}" for qid in batch)}, refresh=refresh
+        )
+        filled = apply_details(institutions, payload)
+        print(f"  wikidata: detailed {filled} of {len(batch)} universities")
+
+    store.write_json(
+        config.RAW_INSTITUTIONS,
+        {
+            "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "endpoints": {"query": ENDPOINT, "entities": ENTITIES_ENDPOINT},
+            "countries": {code: config.COUNTRIES[code] for code in countries},
+            "count": len(institutions),
+            "institutions": [institution.as_dict() for institution in institutions],
+        },
+    )
+    print(f"  wikidata: wrote {len(institutions)} institutions to {config.RAW_INSTITUTIONS.name}")
+
+    return institutions
 
 
 def load_institutions() -> list[Institution]:
@@ -424,6 +538,7 @@ def load_institutions() -> list[Institution]:
             country_code=row["country_code"],
             name_en=row["name_en"],
             website_url=row["website_url"],
+            description_en=row.get("description_en"),
             city_name=row.get("city_name"),
             city_qid=row.get("city_qid"),
             latitude=row.get("latitude"),

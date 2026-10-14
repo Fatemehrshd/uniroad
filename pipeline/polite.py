@@ -85,6 +85,7 @@ def request(
     data: bytes | None = None,
     extra_headers: Mapping[str, str] | None = None,
     attempts: int | None = None,
+    timeout: float | None = None,
 ) -> Response:
     """Make one polite request and return the response, or raise [`RequestFailed`](polite.py).
 
@@ -92,19 +93,23 @@ def request(
     is where we ended up — which matters when a site redirects `http` to `https` or a path to a
     slightly different one.
 
-    `attempts` overrides the default retry budget. A multi-megabyte image download on a flaky
-    link is the case it exists for: it is worth one more try than a page, because a truncated
-    transfer has nothing to do with the server being unwilling.
+    `attempts` overrides the default retry budget. A multi-megabyte image download on a flaky link
+    is the case it exists for: it is worth one more try than a page, because a truncated transfer
+    has nothing to do with the server being unwilling.
+
+    `timeout` raises the per-read socket timeout. The Wikidata Query Service budget is 60 seconds of
+    processing per request, so a query that is legitimately slow needs more than the default.
     """
     headers = {"User-Agent": config.user_agent(), **(extra_headers or {})}
     total_attempts = attempts or config.MAX_ATTEMPTS
+    socket_timeout = timeout or config.REQUEST_TIMEOUT
     last_error: RequestFailed | None = None
 
     for attempt in range(1, total_attempts + 1):
         _throttle(url)
         outgoing = urllib.request.Request(url, data=data, headers=headers, method=method)
         try:
-            with urllib.request.urlopen(outgoing, timeout=config.REQUEST_TIMEOUT) as response:
+            with urllib.request.urlopen(outgoing, timeout=socket_timeout) as response:
                 _last_request_by_host[_host(url)] = time.monotonic()
                 return Response(
                     url=response.url,

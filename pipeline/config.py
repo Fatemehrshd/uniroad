@@ -69,6 +69,9 @@ def user_agent() -> str:
 #: Enforced in `polite.py`, which is the only place that talks to the network.
 HOST_MIN_INTERVAL = 1.0
 REQUEST_TIMEOUT = 30.0
+#: The Wikidata Query Service allows 60 s of processing per request, so its reads are given that
+#: long before a socket timeout is treated as a failure.
+SPARQL_TIMEOUT = 60.0
 #: How many times to try a request before giving up. Small on purpose: for a page we cannot
 #: read, a reject with a reason beats hammering somebody's server.
 MAX_ATTEMPTS = 3
