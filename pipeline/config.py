@@ -35,6 +35,8 @@ RAW_PHOTOS = DATA_RAW / "photos.json"
 #: The frozen list of universities this phase covers, in the order they are staged (§4 Q2).
 #: Committed, so the selection is reviewable before the import runs.
 STAGED_CANDIDATES = DATA_STAGED / "candidates.json"
+#: Hand-entered rankings (§4 Q7) — optional; without it no university has a ranking row.
+STAGED_RANKINGS = DATA_STAGED / "rankings.json"
 STAGED_UNIVERSITIES = DATA_STAGED / "universities.json"
 STAGED_REJECTS = DATA_STAGED / "rejects.json"
 

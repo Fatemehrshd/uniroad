@@ -29,9 +29,9 @@ from pathlib import Path
 from . import config, polite, report, robots, store
 from .wikidata import Institution, load_institutions, select
 
-#: The page roles the extractor looks for. Order matters: the first roles are the ones the phase
-#: cannot do without.
-ROLES = ("programmes", "fees", "admission", "deadlines", "insurance")
+#: The page roles the extractor looks for. Order matters twice over: the earlier roles are the ones
+#: the phase cannot do without, and when two roles match the same link the earlier one keeps it.
+ROLES = ("programmes", "fees", "admission", "language", "deadlines", "insurance")
 
 #: Link keywords per role, across the languages these sites publish in (English, Dutch, German).
 #: Matched against the URL path *and* the anchor text, because a site may put the meaningful words
@@ -49,18 +49,17 @@ ROLE_KEYWORDS: dict[str, tuple[str, ...]] = {
         "admission", "admissions", "toelating", "apply", "application", "requirement",
         "requirements", "bewerbung", "zulassung", "enrol", "inschrijv", "eligib",
     ),
+    # A page of its own on most sites, and worth looking for: the language requirement is the one
+    # admission fact that is standardised enough to read reliably (IELTS 6.5, TOEFL iBT 90).
+    "language": (
+        "english language", "language requirement", "language requirements", "language proficiency",
+        "english proficiency", "ielts", "toefl", "taalvaardigheid", "sprachkenntnisse",
+    ),
     "deadlines": (
         "deadline", "deadlines", "dates", "intake", "frist", "termin", "application-date",
     ),
     "insurance": ("insurance", "versicherung", "verzekering", "health-cover"),
 }
-
-#: Links whose text or path suggests a hub page — a page of links rather than a fact. When a role
-#: is not reachable from the homepage, one of these is looked through before giving up.
-HUB_KEYWORDS = (
-    "education", "study", "studies", "studeren", "opleidingen", "international", "prospective",
-    "future-student", "students", "studium", "studierende",
-)
 
 #: Kinds of file we cannot read. A fees page behind a PDF is a page we must reject, not skip
 #: silently — the reason has to reach `rejects.json` so a human can decide what to do about it.
@@ -363,29 +362,30 @@ def rank_links(document: HtmlDocument, origin: str) -> dict[str, list[str]]:
         if not link or not _same_site(link, origin) or not _readable(link):
             continue
 
-        haystack = f"{urllib.parse.urlsplit(link).path} {anchor}"
-        path_length = len(urllib.parse.urlsplit(link).path)
+        path = urllib.parse.urlsplit(link).path
+        haystack = f"{path} {anchor}"
 
         for role, keywords in ROLE_KEYWORDS.items():
             hits = keyword_hits(haystack, keywords)
             if hits:
-                scored[role].append((-hits, path_length, link))
+                # English variants win a tie. Sites publish the same page in both languages, and the
+                # language of the page we read decides the language of the programme titles we stage.
+                scored[role].append((-hits, -english_marker(link), len(path), link))
 
-    return {role: [link for _, _, link in sorted(set(candidates))] for role, candidates in scored.items()}
+    return {role: [link for _, _, _, link in sorted(set(candidates))] for role, candidates in scored.items()}
 
 
-def hub_links(document: HtmlDocument, origin: str) -> list[str]:
-    """Pages of links worth looking through when a role is not on the homepage."""
-    found: list[tuple[int, int, str]] = []
-    for href, anchor in document.links:
-        link = absolute(href, document.url)
-        if not link or not _same_site(link, origin) or not _readable(link):
-            continue
-        haystack = f"{urllib.parse.urlsplit(link).path} {anchor}"
-        hits = keyword_hits(haystack, HUB_KEYWORDS)
-        if hits:
-            found.append((-hits, len(urllib.parse.urlsplit(link).path), link))
-    return [link for _, _, link in sorted(set(found))]
+def english_marker(link: str) -> int:
+    """1 when the URL is the English variant of a path, else 0. A ranking nudge, not a filter.
+
+    Checked first as its own path segment (`/en/education/…`) because a lone `en` inside another
+    word — `/enrolment/` — is not the English marker.
+    """
+    path = urllib.parse.urlsplit(link).path.lower()
+    segments = [segment for segment in path.split("/") if segment]
+    if segments and segments[0] in ("en", "english", "eng"):
+        return 1
+    return 1 if "/en/" in path or path.endswith("/en") else 0
 
 
 # --- the stage --------------------------------------------------------------------
@@ -429,76 +429,99 @@ def _collect_for(
         return []
 
     record.found("homepage", home.url)
-    pages: list[Page] = []
-    candidates = rank_links(home, origin)
 
-    # One level deeper, through at most two hub pages, before a role is written off: most Dutch and
-    # German sites keep `/en/education/…` behind a hub rather than linking it from the homepage.
-    # With 1 homepage + 2 hubs + at most one page per role, a university costs at most
-    # `MAX_PAGES_PER_UNIVERSITY` requests — which is what that constant bounds.
-    if any(not candidates.get(role) for role in ROLES):
-        for hub in hub_links(home, origin)[:2]:
-            hub_page, hub_reason = fetch(hub, refresh=refresh)
-            if hub_page is None:
-                reporter.reject(
-                    f"{institution.name_en} · hub", hub_reason or "page_unreachable", url=hub
-                )
-                continue
-            for role, links in rank_links(hub_page, origin).items():
+    # A bounded crawl, not a scrape: the homepage, then links from the pages we fetch, until every
+    # role is filled or the budget runs out. Following links from the pages we fetch is what reaches
+    # the language-requirements page, which on several sites hangs off the admissions page rather
+    # than off the homepage.
+    budget = MAX_PAGES_PER_UNIVERSITY - 1  # the homepage is already spent
+    fetched: dict[str, HtmlDocument] = {home.url: home}
+    candidates = rank_links(home, origin)
+    pages: list[Page] = []
+
+    def broaden() -> bool:
+        """Merge the links of everything fetched so far into the candidate pool. True if new ones."""
+        grew = False
+        for document in list(fetched.values()):
+            for role, links in rank_links(document, origin).items():
                 known = candidates.setdefault(role, [])
-                known.extend(link for link in links if link not in known)
+                for link in links:
+                    if link not in known:
+                        known.append(link)
+                        grew = True
+        return grew
 
     # Each role claims a *different* page. Without this, two roles whose keywords both appear on one
     # link — UvA's master overview mentions programmes and admission alike — collapse onto the same
-    # URL, and the page that actually carries the second shape is never read. Whichever role comes
-    # first in `ROLES` keeps its best match and the later one takes its next.
+    # URL, and the page that actually carries the second shape is never read.
     taken: set[str] = set()
+    found_roles: set[str] = set()
+
+    def attempt(role: str) -> bool:
+        """Fetch the best remaining candidate for `role`. False when there is none to fetch."""
+        nonlocal budget
+        for link in candidates.get(role, []):
+            if link in taken:
+                continue
+            if budget <= 0:
+                return False
+            taken.add(link)
+            if not allowed(link):
+                reporter.reject(
+                    f"{institution.name_en} · {role}",
+                    "robots_disallow",
+                    url=link,
+                    detail="robots.txt disallows the page that would carry this",
+                )
+                continue
+            budget -= 1
+            page, page_reason = fetch(link, refresh=refresh)
+            if page is None:
+                reporter.reject(
+                    f"{institution.name_en} · {role}", page_reason or "page_unreachable", url=link
+                )
+                continue
+
+            meta = cached_meta(page.url) or {}
+            pages.append(
+                Page(
+                    qid=institution.qid,
+                    role=role,
+                    url=page.url,
+                    title=page.title or page.url,
+                    text=page.text,
+                    content_hash=str(
+                        meta.get("content_hash") or content_hash(page.text)
+                    ),
+                    fetched_at=str(
+                        meta.get("fetched_at", datetime.now(timezone.utc).isoformat(timespec="seconds"))
+                    ),
+                    html_file=_cache_paths(page.url)[0].name,
+                )
+            )
+            fetched[page.url] = page
+            found_roles.add(role)
+            return True
+        return False
 
     for role in ROLES:
-        wanted = [candidate for candidate in (candidates.get(role) or []) if candidate not in taken]
-        if not wanted:
+        attempt(role)
+
+    # One more sweep over the links of everything fetched, for the roles still missing.
+    while set(ROLES) - found_roles and budget > 0 and broaden():
+        progressed = False
+        for role in [role for role in ROLES if role not in found_roles]:
+            if attempt(role):
+                progressed = True
+        if not progressed:
+            break
+
+    for role in ROLES:
+        if role not in found_roles:
             record.absent(role)
-            record.note(f"no {role} page found on {origin}")
-            continue
-
-        link = wanted[0]
-        taken.add(link)
-        if not allowed(link):
-            reporter.reject(
-                f"{institution.name_en} · {role}",
-                "robots_disallow",
-                url=link,
-                detail="robots.txt disallows the page that would carry this",
-            )
-            record.absent(role)
-            continue
-
-        page, page_reason = fetch(link, refresh=refresh)
-        if page is None:
-            reporter.reject(
-                f"{institution.name_en} · {role}", page_reason or "page_unreachable", url=link
-            )
-            record.absent(role)
-            continue
-
-        meta = cached_meta(page.url) or {}
-        fetched_at = str(meta.get("fetched_at", datetime.now(timezone.utc).isoformat(timespec="seconds")))
-        digest = str(meta.get("content_hash") or content_hash(page.text))
-        html_file = _cache_paths(page.url)[0].name
-
-        pages.append(
-            Page(
-                qid=institution.qid,
-                role=role,
-                url=page.url,
-                title=page.title or page.url,
-                text=page.text,
-                content_hash=digest,
-                fetched_at=fetched_at,
-                html_file=html_file,
-            )
-        )
-        record.found(role, page.url)
+            record.note(f"no {role} page found within {MAX_PAGES_PER_UNIVERSITY} pages of {origin}")
+        else:
+            record.found(role, next(page.url for page in pages if page.role == role))
 
     if not pages:
         reporter.reject(

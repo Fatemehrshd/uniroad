@@ -1,0 +1,806 @@
+{
+  "generated_at": "2026-10-14T18:55:49+00:00",
+  "count": 3,
+  "study_fields": [
+    {
+      "slug": "other",
+      "name_en": "Other fields of study",
+      "is_active": false
+    }
+  ],
+  "universities": [
+    {
+      "slug": "delft-university-of-technology",
+      "wikidata_id": "Q752663",
+      "country_code": "NL",
+      "name_en": "Delft University of Technology",
+      "city_en": "Delft",
+      "summary_en": "Dutch university",
+      "description_en": null,
+      "website_url": "https://www.tudelft.nl/",
+      "institution_type": null,
+      "founded_year": 1842,
+      "student_count": 24703,
+      "latitude": 52.001666666,
+      "longitude": 4.3725,
+      "source_url": "https://www.wikidata.org/wiki/Q752663",
+      "photos": [
+        {
+          "file": "delft-university-of-technology-3.jpg",
+          "url": "/images/universities/delft-university-of-technology-3.jpg",
+          "author": "Nol Aders",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "file_page": "https://commons.wikimedia.org/wiki/File:TU-Delft-Bibl-1.jpg",
+          "width": 1280,
+          "height": 768
+        },
+        {
+          "file": "delft-university-of-technology-4.jpg",
+          "url": "/images/universities/delft-university-of-technology-4.jpg",
+          "author": "M8scho",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Mekel_Park_-_Campus_Delft_University_of_Technology_01.jpg",
+          "width": 1280,
+          "height": 853
+        }
+      ],
+      "programs": [
+        {
+          "name_en": "MSc Aerospace Engineering",
+          "degree_level": "master",
+          "field_slug": "mechanical-engineering",
+          "field_name_en": "Mechanical Engineering",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/ae/msc-aerospace-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Applied Geophysics",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/ag/msc-applied-geophysics",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Applied Mathematics",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/am/msc-applied-mathematics",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Applied Physics",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/ap/msc-applied-physics",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Architecture, Urbanism and Building Sciences",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/aubs/msc-architecture-urbanism-and-building-sciences",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc BioMedical Engineering",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/bme/msc-biomedical-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Chemical Engineering",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/cheme/msc-chemical-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Civil Engineering",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/ce/msc-civil-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Complex Systems Engineering and Management",
+          "degree_level": "master",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/cosem/msc-complex-systems-engineering-and-management",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Computer & Embedded Systems Engineering",
+          "degree_level": "master",
+          "field_slug": "computer-science",
+          "field_name_en": "Computer Science",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/cese/msc-computer-embedded-systems-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Computer Science",
+          "degree_level": "master",
+          "field_slug": "computer-science",
+          "field_name_en": "Computer Science",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/cs/msc-computer-science",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Construction Management and Engineering",
+          "degree_level": "master",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/cme/msc-construction-management-and-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Data Science and Artificial Intelligence Technology",
+          "degree_level": "master",
+          "field_slug": "data-science",
+          "field_name_en": "Data Science",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/dsait/msc-data-science-and-artificial-intelligence-technology",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Design for Interaction",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/dfi/msc-design-for-interaction",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Earth, Climate and Technology",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/ect/msc-earth-climate-and-technology",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Electrical Engineering",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/ee/msc-electrical-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Engineering and Policy Analysis",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/epa/msc-engineering-and-policy-analysis",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Environmental Engineering",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/enve/msc-environmental-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Geographical Information Management and Applications",
+          "degree_level": "master",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/sgim/msc-geographical-information-management-and-applications",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Geomatics for the Built Environment",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/gm/msc-geomatics",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Industrial Ecology",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/ie/msc-industrial-ecology",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Integrated Product Design",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/ipd/msc-integrated-product-design",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Life Science and Technology",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/lst/msc-life-science-and-technology",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Management of Technology",
+          "degree_level": "master",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/mot/msc-management-of-technology",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Marine Technology",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/mt/msc-marine-technology",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Materials Science & Engineering",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/mse/msc-materials-science-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Mechanical Engineering",
+          "degree_level": "master",
+          "field_slug": "mechanical-engineering",
+          "field_name_en": "Mechanical Engineering",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/me/msc-mechanical-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Metropolitan Analysis, Design and Engineering",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/made/msc-metropolitan-analysis-design-and-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Offshore & Dredging Engineering",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/ode/msc-offshore-dredging-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Quantum Information Science & Technology",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/qist/msc-quantum-information-science-technology",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Science Education and Communication",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/sec/msc-science-education-and-communication",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Strategic Product Design",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/spd/msc-strategic-product-design",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Sustainable Energy Technology",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/set/msc-sustainable-energy-technology",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Systems & Control",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/sc/msc-systems-control",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Technical Medicine",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/tm/msc-technical-medicine",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        },
+        {
+          "name_en": "MSc Transport, Infrastructure and Logistics",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/til/msc-transport-infrastructure-and-logistics",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+        }
+      ],
+      "costs": [],
+      "admission": [],
+      "deadlines": [],
+      "rankings": []
+    },
+    {
+      "slug": "university-of-amsterdam",
+      "wikidata_id": "Q214341",
+      "country_code": "NL",
+      "name_en": "University of Amsterdam",
+      "city_en": "Amsterdam",
+      "summary_en": "public university in Amsterdam, Netherlands",
+      "description_en": null,
+      "website_url": "https://www.uva.nl/",
+      "institution_type": null,
+      "founded_year": 1632,
+      "student_count": 41000,
+      "latitude": 52.368333333,
+      "longitude": 4.890277777,
+      "source_url": "https://www.wikidata.org/wiki/Q214341",
+      "photos": [
+        {
+          "file": "university-of-amsterdam-3.jpg",
+          "url": "/images/universities/university-of-amsterdam-3.jpg",
+          "author": "C messier",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "file_page": "https://commons.wikimedia.org/wiki/File:University_of_Amsterdam_235_2094.jpg",
+          "width": 1280,
+          "height": 1012
+        },
+        {
+          "file": "university-of-amsterdam-4.jpg",
+          "url": "/images/universities/university-of-amsterdam-4.jpg",
+          "author": "Fons Heijnsbroek",
+          "license": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "file_page": "https://commons.wikimedia.org/wiki/File:A_view_over_the_concrete_bow_of_the_foot_and_bicycle_bridge,_and_the_university_campus_on_Roeterseiland,_Amsterdam;_high_resolution_image_by_FotoDutch_in_June_2013..jpg",
+          "width": 1280,
+          "height": 960
+        }
+      ],
+      "programs": [],
+      "costs": [
+        {
+          "audience": "international",
+          "category": "tuition",
+          "label_en": "Tuition (international), per year",
+          "amount": 13200.0,
+          "currency": "EUR",
+          "period": "year",
+          "notes_en": "or niet EER studenten Bachelor € 16.670 Bachelor Computational Social Science € 21.240 Master € 23.455 Master lerarenopleidingen (ILO) * € 13.200 * Let op: het instellingstarief geldt niet als je al een master hebt behaald en nu een master gaat doen in onderwijs of zorg, dan betaal je het wettelijk tarief (€2.771)",
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "audience": "domestic",
+          "category": "tuition",
+          "label_en": "Tuition (domestic), per year",
+          "amount": 2771.0,
+          "currency": "EUR",
+          "period": "year",
+          "notes_en": "Wettelijk collegegeld 2027-2028 Voltijdstudenten € 2.771 Deeltijdstudenten € 2.361 Duale studenten € 2.771 AUC-studenten € 5.780 PPLE-studenten € 5.819 Het tarief geldt voor één studiejaar",
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        }
+      ],
+      "admission": [],
+      "deadlines": [],
+      "rankings": []
+    },
+    {
+      "slug": "eindhoven-university-of-technology",
+      "wikidata_id": "Q280824",
+      "country_code": "NL",
+      "name_en": "Eindhoven University of Technology",
+      "city_en": "Eindhoven",
+      "summary_en": "public technical university in Eindhoven, Netherlands",
+      "description_en": null,
+      "website_url": "http://www.tue.nl",
+      "institution_type": null,
+      "founded_year": 1956,
+      "student_count": 13069,
+      "latitude": 51.448055555,
+      "longitude": 5.489722222,
+      "source_url": "https://www.wikidata.org/wiki/Q280824",
+      "photos": [
+        {
+          "file": "eindhoven-university-of-technology-1.jpg",
+          "url": "/images/universities/eindhoven-university-of-technology-1.jpg",
+          "author": "Arno van den Tillaart from Eindhoven, Netherlands",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "file_page": "https://commons.wikimedia.org/wiki/File:TU_Eindhoven.jpg",
+          "width": 1280,
+          "height": 960
+        },
+        {
+          "file": "eindhoven-university-of-technology-2.jpg",
+          "url": "/images/universities/eindhoven-university-of-technology-2.jpg",
+          "author": "A. C. Santacruz",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Luna_Eindhoven.jpg",
+          "width": 1280,
+          "height": 576
+        }
+      ],
+      "programs": [
+        {
+          "name_en": "Master Architecture, Building and Planning",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tue.nl/en/education/graduate-school/master-architecture-building-and-planning",
+          "description_en": null,
+          "source_url": "https://www.tue.nl/en/education/degree-programs/master-programs"
+        },
+        {
+          "name_en": "Master Automotive Technology",
+          "degree_level": "master",
+          "field_slug": "mechanical-engineering",
+          "field_name_en": "Mechanical Engineering",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tue.nl/en/education/graduate-school/master-automotive-technology",
+          "description_en": null,
+          "source_url": "https://www.tue.nl/en/education/degree-programs/master-programs"
+        },
+        {
+          "name_en": "Master Chemical Engineering",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tue.nl/en/education/graduate-school/master-chemical-engineering",
+          "description_en": null,
+          "source_url": "https://www.tue.nl/en/education/degree-programs/master-programs"
+        },
+        {
+          "name_en": "Master Construction Management and Engineering",
+          "degree_level": "master",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tue.nl/en/education/graduate-school/master-construction-management-and-engineering",
+          "description_en": null,
+          "source_url": "https://www.tue.nl/en/education/degree-programs/master-programs"
+        },
+        {
+          "name_en": "Master Data Science and Artificial Intelligence",
+          "degree_level": "master",
+          "field_slug": "data-science",
+          "field_name_en": "Data Science",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tue.nl/en/education/graduate-school/master-data-science-and-artificial-intelligence",
+          "description_en": null,
+          "source_url": "https://www.tue.nl/en/education/degree-programs/master-programs"
+        },
+        {
+          "name_en": "Master Embedded Systems",
+          "degree_level": "master",
+          "field_slug": "computer-science",
+          "field_name_en": "Computer Science",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": null,
+          "tuition_currency": null,
+          "official_url": "https://www.tue.nl/en/education/graduate-school/master-embedded-systems",
+          "description_en": null,
+          "source_url": "https://www.tue.nl/en/education/degree-programs/master-programs"
+        }
+      ],
+      "costs": [
+        {
+          "audience": null,
+          "category": "application_fee",
+          "label_en": "Application fee",
+          "amount": 100.0,
+          "currency": "EUR",
+          "period": "one_time",
+          "notes_en": "Amounts of different fees Application fee Students with a foreign education pay an application fee of € 100 for each application",
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs"
+        }
+      ],
+      "admission": [],
+      "deadlines": [],
+      "rankings": []
+    }
+  ]
+}

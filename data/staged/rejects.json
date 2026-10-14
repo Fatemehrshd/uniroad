@@ -1,0 +1,50 @@
+[
+  {
+    "label": "Delft University of Technology · admission",
+    "reason": "no_source",
+    "url": "https://www.tudelft.nl/onderwijs/toelating-en-aanmelding",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "Delft University of Technology · costs",
+    "reason": "no_source",
+    "url": "https://www.tudelft.nl/",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "Delft University of Technology · deadlines",
+    "reason": "no_source",
+    "url": "https://www.tudelft.nl/onderwijs/toelating-en-aanmelding",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "Eindhoven University of Technology · admission",
+    "reason": "no_source",
+    "url": "https://www.tue.nl/en/education/become-a-tue-student/admission-and-enrollment",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "Eindhoven University of Technology · deadlines",
+    "reason": "no_source",
+    "url": "https://www.tue.nl/en/education/become-a-tue-student/admission-and-enrollment",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "University of Amsterdam · admission",
+    "reason": "no_source",
+    "url": "https://www.uva.nl/onderwijs/bachelor/bachelor.html",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Amsterdam · deadlines",
+    "reason": "no_source",
+    "url": "https://www.uva.nl/onderwijs/bachelor/bachelor.html",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "University of Amsterdam · programmes",
+    "reason": "ambiguous_value",
+    "url": "https://www.uva.nl/onderwijs/master/master.html",
+    "detail": "the programme list page does not say which language it is published in"
+  }
+]
