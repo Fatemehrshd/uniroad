@@ -18,6 +18,12 @@
     "detail": "no application deadline stated on the pages we fetched"
   },
   {
+    "label": "Delft University of Technology · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.tudelft.nl/onderwijs/opleidingen/bachelors",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
     "label": "Eindhoven University of Technology · admission",
     "reason": "no_source",
     "url": "https://www.tue.nl/en/education/become-a-tue-student/admission-and-enrollment",
@@ -32,19 +38,25 @@
   {
     "label": "University of Amsterdam · admission",
     "reason": "no_source",
-    "url": "https://www.uva.nl/onderwijs/bachelor/bachelor.html",
+    "url": "https://www.uva.nl/onderwijs/inschrijven/master/inschrijven-master.html",
     "detail": "no language requirement we could read on the pages we fetched"
   },
   {
     "label": "University of Amsterdam · deadlines",
     "reason": "no_source",
-    "url": "https://www.uva.nl/onderwijs/bachelor/bachelor.html",
+    "url": "https://www.uva.nl/onderwijs/inschrijven/master/inschrijven-master.html",
     "detail": "no application deadline stated on the pages we fetched"
   },
   {
-    "label": "University of Amsterdam · programmes",
+    "label": "University of Amsterdam · programmes bachelors (1) language",
+    "reason": "ambiguous_value",
+    "url": "https://www.uva.nl/onderwijs/bachelor/bachelor.html",
+    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+  },
+  {
+    "label": "University of Amsterdam · programmes masters (2) language",
     "reason": "ambiguous_value",
     "url": "https://www.uva.nl/onderwijs/master/master.html",
-    "detail": "the programme list page does not say which language it is published in"
+    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
   }
 ]

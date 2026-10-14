@@ -101,21 +101,25 @@ export async function ProgramsTab({
                   <bdi>{t("programs.duration", { months: program.durationMonths })}</bdi>
                 </li>
               )}
-              <li>
-                <bdi>
-                  {t("programs.taughtIn", {
-                    languages: program.languages
-                      .map((code) =>
-                        code === "de"
-                          ? tFilters("languages.de")
-                          : code === "nl"
-                            ? tFilters("languages.nl")
-                            : tFilters("languages.en"),
-                      )
-                      .join(" / "),
-                  })}
-                </bdi>
-              </li>
+              {/* Only when the official list states one: an empty list means we did not read a
+                  language of instruction, and the page must not answer that with "English". */}
+              {program.languages.length > 0 && (
+                <li>
+                  <bdi>
+                    {t("programs.taughtIn", {
+                      languages: program.languages
+                        .map((code) =>
+                          code === "de"
+                            ? tFilters("languages.de")
+                            : code === "nl"
+                              ? tFilters("languages.nl")
+                              : tFilters("languages.en"),
+                        )
+                        .join(" / "),
+                    })}
+                  </bdi>
+                </li>
+              )}
               {program.tuition && (
                 <li className="font-semibold text-ink">
                   <bdi dir="ltr">

@@ -31,15 +31,28 @@ from .wikidata import Institution, load_institutions, select
 
 #: The page roles the extractor looks for. Order matters twice over: the earlier roles are the ones
 #: the phase cannot do without, and when two roles match the same link the earlier one keeps it.
-ROLES = ("programmes", "fees", "admission", "language", "deadlines", "insurance")
+#:
+#: Master's and bachelor's are separate roles because they are separate pages on most sites, and
+#: §4 Q12 wants both levels. A site with one combined list still works: both roles fall back to the
+#: generic programme keywords, and whichever role does not win the page simply yields nothing.
+ROLES = ("masters", "bachelors", "fees", "admission", "language", "deadlines", "insurance")
 
 #: Link keywords per role, across the languages these sites publish in (English, Dutch, German).
 #: Matched against the URL path *and* the anchor text, because a site may put the meaningful words
 #: in only one of them (`/en/education/…` with the link text "Master's programmes").
 ROLE_KEYWORDS: dict[str, tuple[str, ...]] = {
-    "programmes": (
+    # The two programme lists. The generic words sit in both, so a single combined list is still
+    # found; the level-specific word is what makes one page the master's list and another the
+    # bachelor's.
+    "masters": (
+        "master", "masters", "msc", "ma", "graduate", "postgraduate",
+        "masteropleiding", "masterstudiengang", "programme", "program", "programmes", "programs",
+        "opleiding", "studie", "studium", "studiengang", "degree", "education", "courses",
+    ),
+    "bachelors": (
+        "bachelor", "bachelors", "bsc", "undergraduate", "bacheloropleiding", "bachelorstudiengang",
         "programme", "program", "programmes", "programs", "opleiding", "studie", "studium",
-        "studiengang", "degree", "bachelor", "master", "graduate", "education", "courses",
+        "studiengang", "degree", "education", "courses",
     ),
     "fees": (
         "tuition", "fee", "fees", "cost", "costs", "collegegeld", "studiekosten", "gebuehr",

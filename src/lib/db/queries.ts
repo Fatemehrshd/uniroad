@@ -68,12 +68,21 @@ const DEGREE_ORDER: DegreeLevel[] = ["bachelor", "master", "phd"];
 export type FilterOptions = {
   countries: { code: string; slug: string; name: string }[];
   fields: { slug: string; name: string }[];
+  /**
+   * The degree levels that actually have programmes, in the order the design shows them.
+   *
+   * This is why the filter can be honest: phase 2 stages master's and bachelor's programmes and
+   * defers doctoral ones (§4 Q12), so offering "PhD" in the degree control would be offering a choice
+   * that returns nothing. A degree appears here when a programme exists for it, and a hand-typed
+   * `?degree=phd` still reaches the honest empty state.
+   */
+  degrees: DegreeLevel[];
 };
 
 export async function getFilterOptions(locale: Locale): Promise<FilterOptions> {
   const db = getDb();
 
-  const [countryRows, fieldRows] = await Promise.all([
+  const [countryRows, fieldRows, degreeRows] = await Promise.all([
     db
       .select()
       .from(countries)
@@ -84,7 +93,10 @@ export async function getFilterOptions(locale: Locale): Promise<FilterOptions> {
       .from(studyFields)
       .where(eq(studyFields.isActive, true))
       .orderBy(asc(studyFields.sortOrder), asc(studyFields.nameEn)),
+    db.selectDistinct({ degreeLevel: programs.degreeLevel }).from(programs),
   ]);
+
+  const presentDegrees = new Set(degreeRows.map((row) => row.degreeLevel));
 
   return {
     countries: countryRows.map((row) => ({
@@ -96,6 +108,7 @@ export async function getFilterOptions(locale: Locale): Promise<FilterOptions> {
       slug: row.slug,
       name: pick(locale, row.nameEn, row.nameFa) ?? row.nameEn,
     })),
+    degrees: DEGREE_ORDER.filter((degree) => presentDegrees.has(degree)),
   };
 }
 
@@ -419,7 +432,7 @@ function chooseFeaturedProgram(
     fieldSlug: chosen.fieldSlug,
     fieldName: pick(input.locale, chosen.fieldNameEn, chosen.fieldNameFa) ?? chosen.fieldNameEn,
     durationMonths: chosen.durationMonths,
-    languages: chosen.languages.length > 0 ? chosen.languages : ["en"],
+    languages: chosen.languages,
     tuition:
       chosen.tuitionAmount !== null
         ? {
@@ -617,7 +630,7 @@ export async function getUniversityDetail(
       fieldSlug: program.fieldSlug,
       fieldName: pick(locale, program.fieldNameEn, program.fieldNameFa) ?? program.fieldNameEn,
       durationMonths: program.durationMonths,
-      languages: program.languages.length > 0 ? program.languages : ["en"],
+      languages: program.languages,
       tuition:
         program.tuitionAmount !== null
           ? {

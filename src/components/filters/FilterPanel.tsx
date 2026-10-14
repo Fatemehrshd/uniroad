@@ -32,6 +32,10 @@ export async function FilterPanel({
   const tDegrees = await getTranslations("Filters.degreeLevels");
   const isResults = variant === "results";
 
+  // Only the degrees that have programmes, in the design's order. The data decides, not the enum —
+  // so the control never offers a level that would return an empty list (§4 Q12, task T13).
+  const degrees = DEGREE_ORDER.filter((degree) => options.degrees.includes(degree));
+
   return (
     <form
       id="filters"
@@ -106,7 +110,7 @@ export async function FilterPanel({
       <fieldset className="flex flex-col gap-2">
         <legend className="text-label text-ink">{t("degree")}</legend>
         <div className="inline-flex w-fit items-center gap-1 rounded-pill bg-surface-muted p-1">
-          {DEGREE_ORDER.map((degree) => (
+          {degrees.map((degree) => (
             <label key={degree} className="cursor-pointer">
               <input
                 type="radio"

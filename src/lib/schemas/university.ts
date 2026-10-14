@@ -75,7 +75,13 @@ export const programSchema = z.object({
   fieldSlug: slugSchema,
   fieldName: z.string().min(1).max(80),
   durationMonths: z.int().positive().nullable(),
-  languages: z.array(z.string().length(2)).min(1), // e.g. ["en"]
+  /**
+   * ISO 639-1 codes, e.g. `["en"]`. **May be empty**, and that is a real answer: the pipeline
+   * stages a programme it read from the official list, and the language of instruction is a
+   * separate fact that the list may not state. An empty array renders as nothing, never as
+   * "English" — the page must not claim a language nobody published.
+   */
+  languages: z.array(z.string().length(2)),
   tuition: tuitionSchema.nullable(), // null = not published, never invented
   officialUrl: httpUrlSchema, // the official program page
   description: z.string().max(2000).nullable(),
@@ -133,7 +139,7 @@ export const cardProgramSchema = z.object({
   fieldSlug: slugSchema,
   fieldName: z.string().min(1).max(80),
   durationMonths: z.int().positive().nullable(),
-  languages: z.array(z.string().length(2)).min(1),
+  languages: z.array(z.string().length(2)),
   tuition: tuitionSchema.nullable(),
 });
 export type CardProgram = z.infer<typeof cardProgramSchema>;

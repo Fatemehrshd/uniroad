@@ -510,56 +510,76 @@ def build_university(
 
     # --- the pages, by role --------------------------------------------------------
     by_role = {str(page.get("role")): page for page in pages}
-    programmes_page = by_role.get("programmes")
+    # Master's and bachelor's are read from whichever list pages we found — sometimes two, sometimes
+    # one combined list, which the same code handles because the level comes from each title.
+    programme_pages = [page for page in (by_role.get("masters"), by_role.get("bachelors")) if page]
     fees_page = by_role.get("fees")
     admission_page = by_role.get("admission")
 
     # --- programmes ----------------------------------------------------------------
     programs: list[dict[str, Any]] = []
-    if programmes_page is None:
+    seen_urls: set[str] = set()
+
+    if not programme_pages:
         record.absent("programmes")
         reporter.reject(
             f"{institution.name_en} · programmes", "no_official_programme_page",
             url=institution.website_url, detail="no programme list page was found",
         )
-    else:
+
+    for page in programme_pages:
         from .pages import parse_html
 
-        document = parse_html(str(programmes_page.get("html", "")), str(programmes_page["url"]))
-        languages = page_language(str(programmes_page["url"]), str(programmes_page.get("text", "")))
-        if not languages:
-            record.absent("programmes")
-            reporter.reject(
-                f"{institution.name_en} · programmes", "ambiguous_value", url=str(programmes_page["url"]),
-                detail="the programme list page does not say which language it is published in",
+        document = parse_html(str(page.get("html", "")), str(page["url"]))
+        # The page's own language, when it states one. Empty is a real answer: the programme's name
+        # and its official page are facts we read, and the language of instruction is a fact we may
+        # not have — so the programme is staged with no language rather than one we assumed.
+        languages = page_language(str(page["url"]), str(page.get("text", "")))
+
+        found = [
+            programme
+            for programme in find_programmes(document, institution.website_url)
+            if programme.official_url not in seen_urls
+        ]
+        for programme in found:
+            field_slug = classify_field(programme.name_en)
+            seen_urls.add(programme.official_url)
+            programs.append(
+                {
+                    "name_en": programme.name_en,
+                    "degree_level": programme.degree_level,
+                    "field_slug": field_slug,
+                    "field_name_en": FIELD_NAMES[field_slug],
+                    "duration_months": None,
+                    "languages": languages,
+                    "tuition_amount": None,
+                    "tuition_currency": None,
+                    "official_url": programme.official_url,
+                    "description_en": None,
+                    "source_url": str(page["url"]),
+                }
             )
-        else:
-            for programme in find_programmes(document, institution.website_url):
-                field_slug = classify_field(programme.name_en)
-                programs.append(
-                    {
-                        "name_en": programme.name_en,
-                        "degree_level": programme.degree_level,
-                        "field_slug": field_slug,
-                        "field_name_en": FIELD_NAMES[field_slug],
-                        "duration_months": None,
-                        "languages": languages,
-                        "tuition_amount": None,
-                        "tuition_currency": None,
-                        "official_url": programme.official_url,
-                        "description_en": None,
-                        "source_url": str(programmes_page["url"]),
-                    }
-                )
-            if programs:
-                record.found(f"programmes ({len(programs)})", str(programmes_page["url"]))
-            else:
-                record.absent("programmes")
+        if found:
+            where = f"programmes {page['role']} ({len(found)})"
+            record.found(where, str(page["url"]))
+            if not languages:
+                record.note(f"{page['role']}: the list does not state a language of instruction")
                 reporter.reject(
-                    f"{institution.name_en} · programmes", "unparseable_page",
-                    url=str(programmes_page["url"]),
-                    detail="the page is not a programme list we recognise",
+                    f"{institution.name_en} · {where} language", "ambiguous_value",
+                    url=str(page["url"]),
+                    detail="the list does not say which language it is taught in; the programmes are "
+                    "staged with no language rather than a guess",
                 )
+        else:
+            record.absent(f"programmes ({page['role']})")
+            reporter.reject(
+                f"{institution.name_en} · programmes ({page['role']})", "unparseable_page",
+                url=str(page["url"]), detail="the page is not a programme list we recognise",
+            )
+
+    if programs:
+        levels = sorted({program["degree_level"] for program in programs})
+        record.note(f"degrees staged: {', '.join(levels)}")
 
     # --- costs ---------------------------------------------------------------------
     costs: list[dict[str, Any]] = []

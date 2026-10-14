@@ -91,9 +91,10 @@ class Discovery(unittest.TestCase):
         self.candidates = pages.rank_links(home(), ORIGIN)
 
     def test_each_role_gets_the_page_that_carries_it(self) -> None:
-        self.assertEqual(
-            self.candidates["programmes"][0], f"{ORIGIN}/en/education/master-programmes"
-        )
+        # Master's and bachelor's are separate roles: one fixture page is the master's list, the other
+        # the bachelor's, and each role must pick its own.
+        self.assertEqual(self.candidates["masters"][0], f"{ORIGIN}/en/education/master-programmes")
+        self.assertEqual(self.candidates["bachelors"][0], f"{ORIGIN}/en/education/bachelor-programmes")
         self.assertEqual(self.candidates["fees"][0], f"{ORIGIN}/en/tuition-fees")
         self.assertEqual(self.candidates["admission"][0], f"{ORIGIN}/en/admissions/requirements")
         self.assertEqual(
