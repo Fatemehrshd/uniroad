@@ -15,10 +15,13 @@ python3 -m pipeline.run --help                              # the flags
 python3 -m pipeline.run --country NL --limit 3              # the three-university review run
 python3 -m pipeline.run --country NL --country DE           # both countries, no limit
 python3 -m pipeline.run --stage extract                     # re-stage from what is already cached
+python3 -m pipeline.run --stage institutions --refresh       # ignore the cache and re-fetch
 ```
 
-`--limit` is **per country**. `--stage` picks one stage (`institutions`, `photos`, `pages`,
-`extract`) or `all`, which runs them in that order.
+`--limit` is **per country**, and it is applied once — at collection — so every later stage sees the
+same set. `--stage` picks one stage (`institutions`, `photos`, `pages`, `extract`) or `all`, which
+runs them in that order. Without `--refresh`, a stage serves whatever it already fetched, so a
+second run makes no requests at all.
 
 ## The stages
 
@@ -28,6 +31,12 @@ python3 -m pipeline.run --stage extract                     # re-stage from what
 | `photos` | Wikidata `P18`, then a Commons search | `public/images/universities/*`, `data/raw/photos.json`, `src/lib/db/commons-photos.ts` |
 | `pages` | the universities' own official pages | `data/raw/pages/**`, `data/raw/sources.json` |
 | `extract` | everything above | `data/staged/universities.json`, `data/staged/rejects.json` |
+
+The subject query is deliberately the **whole** `university` class, so the German result (~530) still
+contains Fachhochschulen, conservatories and seminaries. Narrowing to the ~30 profiles this phase
+covers happens later, by the data criterion (an official website **and** English-taught programmes in
+our fields) recorded in a frozen candidate list — never by quietly loosening this query, and never by
+copying a ranking table.
 
 ## What "staged" means, and why the split is here
 

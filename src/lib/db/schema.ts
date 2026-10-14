@@ -111,6 +111,14 @@ export const universities = pgTable(
   {
     id: uuid("id").primaryKey().defaultRandom(),
     slug: text("slug").notNull().unique(),
+    /**
+     * The Wikidata QID the identity values came from, e.g. `Q752` for TU Delft.
+     *
+     * Two jobs: provenance (the "Source ↗" of a university's own facts) and re-run dedupe —
+     * the same institution matched twice must stay one row. Nullable because phase-1 sample
+     * rows predate it.
+     */
+    wikidataId: text("wikidata_id").unique(),
     nameEn: text("name_en").notNull(),
     nameFa: text("name_fa").notNull(),
     countryId: uuid("country_id")

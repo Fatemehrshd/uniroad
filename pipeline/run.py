@@ -57,6 +57,14 @@ def build_parser() -> argparse.ArgumentParser:
             "one from what is already on disk. Default: all."
         ),
     )
+    parser.add_argument(
+        "--refresh",
+        action="store_true",
+        help=(
+            "ignore every cached response and re-fetch. Without it a stage serves what it "
+            "already has, so a second run makes no requests at all."
+        ),
+    )
     return parser
 
 
@@ -73,39 +81,48 @@ def main(argv: list[str] | None = None) -> int:
 
     for stage in stages:
         print(f"\n== {stage} ==")
-        _STAGES[stage](countries, args.limit, reporter)
+        _STAGES[stage](countries, args.limit, args.refresh, reporter)
 
     reporter.print_summary()
     return 0
 
 
 # --- stages ----------------------------------------------------------------------
-# Each stage is a thin call into its module. The imports are deliberate inside the functions:
-# `--help` and a single-stage run must not require the modules a stage in front of it needs.
+# Each stage is a thin call into its module, and every stage takes the same four arguments so the
+# order they run in never changes a signature. The imports are deliberate inside the functions:
+# `--help` and a single-stage run must not require the modules of the stages around them.
 
 
-def _collect_institutions(countries: tuple[str, ...], limit: int | None, reporter: report.Reporter) -> None:
+def _collect_institutions(
+    countries: tuple[str, ...], limit: int | None, refresh: bool, reporter: report.Reporter
+) -> None:
     from . import wikidata
 
-    wikidata.collect(countries=countries, limit=limit, reporter=reporter)
+    wikidata.collect(countries=countries, limit=limit, refresh=refresh, reporter=reporter)
 
 
-def _collect_photos(countries: tuple[str, ...], limit: int | None, reporter: report.Reporter) -> None:
+def _collect_photos(
+    countries: tuple[str, ...], limit: int | None, refresh: bool, reporter: report.Reporter
+) -> None:
     from . import commons
 
-    commons.collect(countries=countries, limit=limit, reporter=reporter)
+    commons.collect(countries=countries, limit=limit, refresh=refresh, reporter=reporter)
 
 
-def _read_pages(countries: tuple[str, ...], limit: int | None, reporter: report.Reporter) -> None:
+def _read_pages(
+    countries: tuple[str, ...], limit: int | None, refresh: bool, reporter: report.Reporter
+) -> None:
     from . import pages
 
-    pages.collect(countries=countries, limit=limit, reporter=reporter)
+    pages.collect(countries=countries, limit=limit, refresh=refresh, reporter=reporter)
 
 
-def _extract(countries: tuple[str, ...], limit: int | None, reporter: report.Reporter) -> None:
+def _extract(
+    countries: tuple[str, ...], limit: int | None, refresh: bool, reporter: report.Reporter
+) -> None:
     from . import extract
 
-    extract.build(countries=countries, limit=limit, reporter=reporter)
+    extract.build(countries=countries, limit=limit, refresh=refresh, reporter=reporter)
 
 
 _STAGES = {
