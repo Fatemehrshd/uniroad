@@ -193,21 +193,32 @@ Spec: [`docs/specs/phase-2.md`](docs/specs/phase-2.md) — **approved 2026-10-14
 
 Before scaling, this is what the staged file holds and what the database says:
 
-| university | photos | programmes | costs | admission | deadlines |
-|---|---|---|---|---|---|
-| Delft University of Technology | 2 | 36 (master) | — | — | — |
-| University of Amsterdam | 2 | 3 (bachelor + master) | 2 tuition | — | — |
-| Eindhoven University of Technology | 2 | 22 (bachelor + master) | 1 application fee | — | — |
+| university | photos | programmes | tuition rows (all from the university's own fees page) |
+|---|---|---|---|
+| Delft University of Technology | 2 | 36 (master) | statutory €2,694 · non-EU master's €25,633 · non-EU bachelor's €19,906 |
+| University of Amsterdam | 2 | 0 (see below) | statutory €2,771 · non-EU master's €21,300 · non-EU bachelor's €17,600 |
+| Eindhoven University of Technology | 2 | 22 (bachelor + master) | statutory €2,694 · non-EU master's €21,700 · non-EU bachelor's €18,600 · application fee €100 |
 
-Six photographs, all licence-clean and credited; 61 programmes over both degree levels; no row anywhere
-without a `source_url`. What the pipeline could **not** source is in `data/staged/rejects.json` — 10 entries,
-each with a reason. The recurring ones, and why they are expected rather than hidden:
+Six photographs, all licence-clean and credited; 58 programmes over both degree levels; 10 cost rows; no row
+anywhere without a `source_url`. Every tuition figure was checked against its source page by eye, and each is
+the **row** the page publishes for that cohort rather than the nearest number to a keyword: Delft's table has
+`BSc non-EU €19.906` and `MSc non-EU €25.633` on consecutive lines, and TU/e's carries €14,200 and €10,850 for
+transitional and external-student cohorts beside the institutional €21,700.
 
-1. **No language requirement on any of the three.** The pages that carry IELTS/TOEFL are not linked from the
-   homepages within our eight-page budget, and the admission pages we do read never mention a test. The
-   Admission tab is therefore empty and the page says so (§4 Q16: reject the block, keep the rest).
-2. **No deadlines on any of the three.** Same shape: the dates live on pages we cannot reach.
-3. **UvA's programme list yields three programmes.** The rest of its lists are behind JavaScript.
+What the pipeline could **not** source is in `data/staged/rejects.json`, each entry with a reason:
+
+1. **No language requirement and no deadline on any of the three.** The pages that carry IELTS/TOEFL and the
+   application dates are not reachable within the fifteen-page budget, and the admission pages we do read never
+   state them. Both blocks are empty and the page says so (§4 Q16: reject the block, keep the rest).
+2. **UvA's programme list is JavaScript-rendered.** Its master overview answers with 1,759 characters of
+   navigation and the sentence *“Voor de beste ervaring schakelt u JavaScript in”* — the machine-readable route
+   §4 Q16 asks us to try first does not exist, so the block is rejected and UvA's other data is kept. The three
+   "programmes" an earlier run staged from UvA were menu items (“Ontdek alle masters”); the title filter now
+   rejects those outright.
+3. **No programme carries its own tuition**, because none of these three publishes a fee beside a programme we
+   can read. UvA publishes per-programme fees — but its programme list is the JavaScript one, so there is
+   nothing to attach them to. UvA prices a master's in medicine at €37,200 and in informatics at €25,900, which
+   is why a level-wide figure was never copied onto a programme.
 4. **Delft's summary is “Dutch university”** — Wikidata's own one-line description, stored as-is because
    composing a better sentence would be inventing one.
 
@@ -227,16 +238,17 @@ Last full run, 2026-10-14: `typecheck` exit 0, `lint` exit 0, `test` **88 unit +
 
 ### Known limitations at the checkpoint (measured, not assumed)
 
-1. **Programme-level tuition is empty**, so the “Annual tuition” filter matches nothing for imported rows.
-   §4 Q9 puts the international figure in a university-level cost row, which is what the Costs tab shows,
-   but the filter reads `programs.tuition_amount`. Filling it would mean applying a central figure to every
-   programme, which is exactly the inference “never invent data” forbids — so it is left empty and recorded
-   here for the review to decide.
+1. **The “Annual tuition” filter still matches only the phase-1 sample rows.** The filter compares
+   `programs.tuition_amount`, and no imported programme has one: the three universities publish their tuition
+   by cohort (the Costs tab shows those figures, all real and sourced) and UvA, which does publish
+   per-programme fees, has no readable programme list to attach them to. Two ways forward, both for the review
+   to choose: relax the filter to fall back to a university's published non-EU figure for its level, or leave
+   it matching only programmes whose own fee the university publishes.
 2. **`institution_type` is null** for imported rows: Wikidata's `P31` was not part of the collection, so the
    page shows a university without “Public research university”.
 3. **Descriptions are Wikidata's one-liners**, not an official “about” page — the pipeline reads no such page.
-4. **The page reader stops at eight pages per university**, which is where the language-requirement and
-   deadline gaps come from.
+4. **The page reader stops at fifteen pages per university** (raised from eight at the review's request), which
+   is where the language-requirement and deadline gaps now come from.
 5. **A fee note is not stored** when the source sentence is not English (UvA's is Dutch); it is quoted in the
    run report instead, so no `_en` column holds prose in another language.
 
