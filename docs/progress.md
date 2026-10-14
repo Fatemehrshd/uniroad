@@ -146,16 +146,99 @@ when you are done (Ctrl+C in the terminal that started it). A production check i
 ## Phase 2 — task status (branch `phase-2-data`)
 
 Spec: [`docs/specs/phase-2.md`](docs/specs/phase-2.md) — **approved 2026-10-14, all 18 questions answered.**
-Nothing is built yet; the branch exists for the spec commit.
+**Built through T13 and stopped at the three-university review checkpoint** (§4 Q17, and the roadmap's
+“run it on 3 universities first and show me the results before scaling up”). Nothing has been scaled to
+~30 yet; T11's second half, and T14, are still open.
 
-- [x] **T1 — record the decisions.** All 18 questions answered and dated in the spec; branch `phase-2-data`
-      created and the spec committed. Ten answers were the user's (Q1–Q3, Q5, Q11–Q14, Q16, Q17); five of those
-      changed the shape of the phase — stdlib-only Python, a 15+15 university split, photos committed in
-      `public/` behind one helper, master's + bachelor's only, and Persian translated by the agent with no
-      external API. Eight (Q4, Q6–Q10, Q15, Q18) were taken from the spec's recommendation.
-- [ ] **T2–T14** — not started: pipeline skeleton, Wikidata collector, the photo collector with the licence gate,
-      the polite page reader, the extractor, the staged-record schema, the importer, the `sources` rows, the
-      verify command, the three-university run, the static Persian prose, the `phd` filter fix, and the wrap-up.
+- [x] **T1 — record the decisions.** All 18 questions answered and dated in the spec.
+- [x] **T2 — pipeline skeleton.** `pipeline/` with `run.py`, `report.py`, `config.py`, `store.py` and a README
+      stating the politeness rules; `data/raw/` ignored and `data/staged/` tracked. *Verified:*
+      `python3 -m pipeline.run --help` prints the flags; `git check-ignore data/raw/x` matches and
+      `data/staged/x` does not.
+- [x] **T3 — Wikidata collector.** `pipeline/wikidata.py`, the `universities.wikidata_id` column and migration
+      `0001`. *Verified:* 28 NL + 529 DE institutions collected; TU Delft (Q752663), UvA (Q214341) and TUM
+      (Q157808) match their Wikidata item pages on QID, website, city, coordinates and founding year; a second
+      run served entirely from cache.
+- [x] **T4 — photo collector with the licence gate.** `pipeline/commons.py`, `naming.py`, `polite.py`, the
+      licence tests, and `commons-photos.ts` extended with `phase`. *Verified:* three universities each got a
+      chosen photo with author, licence and file page; four real `Category:CC-BY-NC-4.0` files were refused
+      with a reason.
+- [x] **T5 — polite page reader.** `pipeline/pages.py` and `pipeline/robots.py`. *Verified:* 20 requests then
+      **0** on the second run (20 cache hits); a `Disallow`-ed path is skipped before the fetch and recorded.
+- [x] **T6 — extractor.** `pipeline/extract.py` writes `data/staged/universities.json` and `rejects.json`.
+      *Verified:* every non-null value carries a `source_url` and every empty block has a reason — checked by
+      walking the staged file, not by eye.
+- [x] **T7 — staged-record schema, fixtures and tests.** `src/lib/schemas/staged.ts` with tests over the real
+      committed file, plus one saved page per pattern in `pipeline/tests/fixtures/`. *Verified:* a record with
+      an empty `source_url` fails and the offending field is named; the suite is offline.
+- [x] **T8 — importer.** `scripts/import-data.ts` + `npm run db:import`. *Verified:* two runs print the same
+      digest (`94d22eb7…`) and leave the counts unchanged; a hand-edited file is refused with the field named.
+- [x] **T9 — `sources` rows.** The corpus is upserted with `content_hash`, `fetched_at` and `doc_type`.
+      *Verified:* 8 rows for 8 cached pages, every one with a hash and a publisher, and `doc_chunks` still 0.
+- [x] **T10 — review command.** `scripts/verify-record.ts` + `npm run db:verify`. *Verified:* after verifying,
+      Delft's page reads “Last verified: 14 Oct 2026” while the untouched sample profile keeps
+      “Not yet verified” and its sample note; a record with no source is refused.
+- [~] **T11 — three universities, then scale.** The three-university half is done and verified (§ below).
+      Scaling to ~30 is **not started** — it waits for the review this checkpoint asks for.
+- [x] **T12 — the Persian prose, written once and stored statically.** `data/staged/persian.json`, with names
+      and cities by hand and free text translated by the agent. *Verified:* the importer refuses a missing
+      translation instead of falling back to stale text, and no imported row has an empty Persian field where
+      English has content.
+- [x] **T13 — the degree filter tells the truth.** The filter renders the levels that have programmes.
+      *Verified:* two options (bachelor, master) in `/en` and `/fa`, and a hand-typed `?degree=phd` answers
+      the empty state.
+- [ ] **T14 — phase wrap-up.** Waits for the scaled run.
+
+### The three-university checkpoint (what to review)
+
+Before scaling, this is what the staged file holds and what the database says:
+
+| university | photos | programmes | costs | admission | deadlines |
+|---|---|---|---|---|---|
+| Delft University of Technology | 2 | 36 (master) | — | — | — |
+| University of Amsterdam | 2 | 3 (bachelor + master) | 2 tuition | — | — |
+| Eindhoven University of Technology | 2 | 22 (bachelor + master) | 1 application fee | — | — |
+
+Six photographs, all licence-clean and credited; 61 programmes over both degree levels; no row anywhere
+without a `source_url`. What the pipeline could **not** source is in `data/staged/rejects.json` — 10 entries,
+each with a reason. The recurring ones, and why they are expected rather than hidden:
+
+1. **No language requirement on any of the three.** The pages that carry IELTS/TOEFL are not linked from the
+   homepages within our eight-page budget, and the admission pages we do read never mention a test. The
+   Admission tab is therefore empty and the page says so (§4 Q16: reject the block, keep the rest).
+2. **No deadlines on any of the three.** Same shape: the dates live on pages we cannot reach.
+3. **UvA's programme list yields three programmes.** The rest of its lists are behind JavaScript.
+4. **Delft's summary is “Dutch university”** — Wikidata's own one-line description, stored as-is because
+   composing a better sentence would be inventing one.
+
+### Reproduce the three-university run
+
+```bash
+docker compose up -d                                   # Postgres 18 + pgvector on 127.0.0.1:5433
+npm run db:migrate
+python3 -m pipeline.run --country NL --limit 3         # institutions → photos → pages → extract
+npm run db:import                                      # twice: the digest must not change
+npm run db:verify -- --slug=delft-university-of-technology
+npm run dev                                            # /en and /fa
+```
+
+Last full run, 2026-10-14: `typecheck` exit 0, `lint` exit 0, `test` **88 unit + 84 pipeline passing**,
+`build` exit 0, `db:import` idempotent at digest `94d22eb7…`.
+
+### Known limitations at the checkpoint (measured, not assumed)
+
+1. **Programme-level tuition is empty**, so the “Annual tuition” filter matches nothing for imported rows.
+   §4 Q9 puts the international figure in a university-level cost row, which is what the Costs tab shows,
+   but the filter reads `programs.tuition_amount`. Filling it would mean applying a central figure to every
+   programme, which is exactly the inference “never invent data” forbids — so it is left empty and recorded
+   here for the review to decide.
+2. **`institution_type` is null** for imported rows: Wikidata's `P31` was not part of the collection, so the
+   page shows a university without “Public research university”.
+3. **Descriptions are Wikidata's one-liners**, not an official “about” page — the pipeline reads no such page.
+4. **The page reader stops at eight pages per university**, which is where the language-requirement and
+   deadline gaps come from.
+5. **A fee note is not stored** when the source sentence is not English (UvA's is Dutch); it is quoted in the
+   run report instead, so no `_en` column holds prose in another language.
 
 ## Applied from the approved decisions (2026-10-10)
 - `application_fee` added to `cost_category` in [`common.ts`](src/lib/schemas/common.ts) + a unit test;

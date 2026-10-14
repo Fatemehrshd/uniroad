@@ -211,62 +211,71 @@ the only data in this phase whose source is a ranking table rather than a univer
 ---
 
 ## 3. Tasks (checklist — one logical change and one commit each)
-
 - [x] **T1 — Record the decisions.** ✅ Done 2026-10-14: all 18 questions answered — ten yours, eight taken from
       the spec's recommendation — and written into this spec and [`progress.md`](docs/progress.md); branch
       `phase-2-data` created and this spec committed. *Verified:* the status line reads “approved”, every
       question carries an `ANSWERED` marker with a date, and nothing in the spec still says “still open”.
-- [ ] **T2 — Pipeline skeleton.** `pipeline/` with `run.py`, `report.py`, the `data/raw` + `data/staged`
+- [x] **T2 — Pipeline skeleton.** `pipeline/` with `run.py`, `report.py`, the `data/raw` + `data/staged`
       directories, a `pipeline/README.md` that states the politeness rules, and `data/staged/` confirmed
       tracked while `data/raw/` stays ignored. *Verified:* `python3 -m pipeline.run --help` prints the flags;
       `git check-ignore data/raw/x` says ignored and `git check-ignore data/staged/x` does not.
-- [ ] **T3 — Wikidata collector.** `pipeline/wikidata.py` + a `wikidata_id` column and its migration; collect
+      ✅ Done 2026-10-14. `pipeline/` with `run.py`, `report.py` and two support modules (`config.py`, `store.py`); `data/raw/` ignored, `data/staged/` tracked with a `.gitkeep`.
+- [x] **T3 — Wikidata collector.** `pipeline/wikidata.py` + a `wikidata_id` column and its migration; collect
       all universities in NL + DE that have an official website. *Verified:* the raw JSON count printed, and for
       the three known institutions (TU Delft, UvA, TUM) the QID, website, city and coordinates match the
       Wikidata item page by eye.
-- [ ] **T4 — Photo collector with the licence gate.** `pipeline/commons.py`, licence classification with unit
+      ✅ Done 2026-10-14. `pipeline/wikidata.py` + `universities.wikidata_id` (migration `0001`). 28 NL + 529 DE collected; TU Delft, UvA and TUM match their item pages; the second run used the cache.
+- [x] **T4 — Photo collector with the licence gate.** `pipeline/commons.py`, licence classification with unit
       tests, `P18` first then search fallback, thumbnail download into `public/images/universities/`, and
       `commons-photos.ts` extended for both phases. *Verified:* run on **three** universities and show the
       chosen photo, author, licence and file page; deliberately feed it an NC-only file and see it rejected
       with a reason.
-- [ ] **T5 — Polite page reader.** `pipeline/pages.py`: `robots.txt`, 1 req/host/s, cache, content hash,
+      ✅ Done 2026-10-14. `pipeline/commons.py` + `naming.py` + a shared `polite.py`; `commons-photos.ts` gained a `phase` field. Three universities photographed with credits; four real NC files refused with reasons.
+- [x] **T5 — Polite page reader.** `pipeline/pages.py`: `robots.txt`, 1 req/host/s, cache, content hash,
       bounded retries. *Verified:* a second run serves from the cache (no network), and a
       `Disallow`-ed path is skipped rather than fetched.
-- [ ] **T6 — Extractor.** `pipeline/extract.py` per source shape (fees, programme list, admission, deadlines,
+      ✅ Done 2026-10-14. `pipeline/pages.py` + `robots.py` (most-specific rule matching — see the task note below). 20 requests, then 0 with 20 cache hits; a disallowed path skipped and recorded.
+- [x] **T6 — Extractor.** `pipeline/extract.py` per source shape (fees, programme list, admission, deadlines,
       insurance, application fee) with per-fact `source_url`; records written to `data/staged/`. Scope settled by
       Q12–Q14:
       master's and bachelor's programmes, **every** subject, deadlines only where an official page states them.
       *Verified:* a run on the three universities produces staged JSON where every non-null value has a source,
       and `rejects.json` explains each missing one.
-- [ ] **T7 — Staged-record schema + fixtures.** A Zod schema for the staged records (reusing the shared
+      ✅ Done 2026-10-14. `pipeline/extract.py`; programmes, costs, admission and deadlines with a per-fact `source_url`, and a reason for every gap.
+- [x] **T7 — Staged-record schema + fixtures.** A Zod schema for the staged records (reusing the shared
       schemas), its unit tests, and the saved HTML fixtures they run on. *Verified:* a staged record with an
       empty `source_url` fails the test; the suite passes with no network access.
-- [ ] **T8 — Importer.** `scripts/import-data.ts` + `npm run db:import`: Zod validation, upsert by slug,
+      ✅ Done 2026-10-14. `src/lib/schemas/staged.ts` + `persian.ts`, one saved page per pattern under `pipeline/tests/fixtures/`; `npm test` runs the Python suite too.
+- [x] **T8 — Importer.** `scripts/import-data.ts` + `npm run db:import`: Zod validation, upsert by slug,
       `wikidata_id` dedupe, `is_sample = false`, `verified = false`, `last_verified = null`, stable digest.
       *Verified:* two runs print the same digest; row counts do not move; a hand-edited invalid record is
       refused with the offending field named.
-- [ ] **T9 — `sources` rows.** Store the fetched official text with `content_hash`, `fetched_at` and
+      ✅ Done 2026-10-14. `scripts/import-data.ts` + `npm run db:import`; two runs print the same digest and move no counts.
+- [x] **T9 — `sources` rows.** Store the fetched official text with `content_hash`, `fetched_at` and
       `doc_type`. *Verified:* `SELECT count(*) FROM sources` matches the number of cached pages, and
       `doc_chunks` is still empty.
-- [ ] **T10 — Review command.** `scripts/verify-record.ts` + `npm run db:verify`, setting `verified` and
+      ✅ Done 2026-10-14. The corpus is upserted into `sources`; 8 rows, every one hashed, `doc_chunks` still empty.
+- [x] **T10 — Review command.** `scripts/verify-record.ts` + `npm run db:verify`, setting `verified` and
       `last_verified` for one record and refusing to verify a record with no source. *Verified:* a record flips
       to `verified = true` with today's date, and the UI's “Last verified” line changes from
       “Not yet verified” to the date.
-- [ ] **T11 — Three universities, then scale.** Run the whole pipeline on three, show you the staged output and
-      the rendered pages, then scale to ~30 and import. *Verified:* the acceptance criteria in §1, including the
-      Persian pages and the second results page, plus the **five randomly sampled profiles printed for your
-      review** (Q17).
-- [ ] **T12 — The Persian prose, written once and stored statically.** Translate the free-text `_fa` fields
+      ✅ Done 2026-10-14. `scripts/verify-record.ts` + `npm run db:verify`; the page's “Last verified” line changes and a record with no source is refused.
+- [~] **T11 — Three universities, then scale.** ✅ The three-university half is done and verified
+      (§1 acceptance criteria 1–5, 7, 9, 10, plus the interim note in [`progress.md`](docs/progress.md)).
+      **Awaiting your review before scaling to ~30** — the roadmap's own instruction for this phase.
+- [x] **T12 — The Persian prose, written once and stored statically.** Translate the free-text `_fa` fields
       during development — numbers, dates, currencies and enum labels are copied, never translated — commit the
       result as static content in `data/staged/`, and store the source text's content hash beside it. No
       external service, no key, no runtime call. *Verified:* a translated row renders with its
       machine-translation note and its `Source ↗` link; every numeric and enum field is identical across both
       locales; and `git diff` shows the Persian text as reviewable content rather than something fetched at
       request time.
-- [ ] **T13 — The degree filter tells the truth.** Hide `phd` from the rendered degree options until phd rows
+      ✅ Done 2026-10-14. `data/staged/persian.json`, content-addressed by the SHA-256 of the English; no imported row has an empty Persian field where English has content.
+- [x] **T13 — The degree filter tells the truth.** Hide `phd` from the rendered degree options until phd rows
       exist, so the filter never offers a choice that returns nothing, while `?degree=phd` still answers the
       honest empty state. *Verified:* with the imported data the filter renders two options in `/en` and `/fa`,
       and a hand-typed `?degree=phd` shows the empty state rather than an error.
+      ✅ Done 2026-10-14. The degree control lists the levels that have programmes; two options in both locales, and `?degree=phd` answers the empty state.
 - [ ] **T14 — Phase wrap-up.** Update [`progress.md`](docs/progress.md) (what ran, the digest, the hand-check
       list, the known limitations), the spec's task ticks and `db-schema.md` if a column was added.
       *Verified:* `typecheck` 0, `lint` 0, `test` all pass, `build` 0, dev server serves `/en` and `/fa`.
