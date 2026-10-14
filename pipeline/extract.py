@@ -27,6 +27,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from . import config, naming, report, store
+from .pages import page_language
 from .wikidata import Institution, fetch_descriptions, load_institutions, select
 
 # --- currency and amounts ---------------------------------------------------------
@@ -219,17 +220,6 @@ _SCORE_AFTER_TEST = re.compile(
     re.I,
 )
 
-#: Path segments that say which language a page is published in. Used to label the language of
-#: instruction on the programmes we stage, and to refuse a list we cannot label at all.
-LANGUAGE_SEGMENTS = {
-    "en": "en", "english": "en", "eng": "en",
-    "nl": "nl", "nederlands": "nl", "dutch": "nl",
-    "de": "de", "deutsch": "de", "german": "de",
-}
-_TAUGHT_IN_ENGLISH = re.compile(r"english[- ]taught|taught in english|in english\b", re.I)
-_TAUGHT_IN_DUTCH = re.compile(r"nederlandstalig|in het nederlands", re.I)
-_TAUGHT_IN_GERMAN = re.compile(r"deutschsprachig|auf deutsch", re.I)
-
 
 def degree_from_title(title: str) -> str | None:
     """`"MSc Computer Science"` → `master`; `"PhD position"` and `"Summer school"` → `None`."""
@@ -279,28 +269,6 @@ def find_language_test(text: str) -> tuple[str, float] | None:
     if score is None or not 0 < score <= 120:
         return None
     return test, score
-
-
-def page_language(url: str, text: str) -> list[str]:
-    """The language a page is published in, from its URL then its own words. Empty when unknown.
-
-    This decides the `languages` of the programmes staged from the page, so it has to be evidence and
-    not a default: a programme list we cannot label produces no programmes and a recorded reason,
-    rather than programmes labelled English because English is the usual answer.
-    """
-    segments = [segment for segment in url.split("/") if segment]
-    for segment in reversed(segments):
-        if segment.lower() in LANGUAGE_SEGMENTS:
-            return [LANGUAGE_SEGMENTS[segment.lower()]]
-
-    if _TAUGHT_IN_ENGLISH.search(text):
-        return ["en"]
-    if _TAUGHT_IN_DUTCH.search(text):
-        return ["nl"]
-    if _TAUGHT_IN_GERMAN.search(text):
-        return ["de"]
-    return []
-
 
 # --- programmes from a programme list ---------------------------------------------
 

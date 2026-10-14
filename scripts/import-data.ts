@@ -28,13 +28,15 @@ import { commonsPhotos } from "../src/lib/db/commons-photos";
 import * as schema from "../src/lib/db/schema";
 import { contentDigest } from "../src/lib/db/seed-digest";
 import { persianFileSchema } from "../src/lib/schemas/persian";
-import { MVP_FIELD_SLUGS, stagedFileSchema, type StagedFile } from "../src/lib/schemas/staged";
+import { MVP_FIELD_SLUGS, corpusFileSchema, stagedFileSchema, type StagedFile } from "../src/lib/schemas/staged";
 import type { ZodType } from "zod";
 
 const STAGED_DIR = path.join(process.cwd(), "data", "staged");
 const STAGED_FILE = path.join(STAGED_DIR, "universities.json");
 const PERSIAN_FILE = path.join(STAGED_DIR, "persian.json");
 const WORKSHEET_FILE = path.join(STAGED_DIR, "to-translate.json");
+/** The corpus phase 3 will search. Gitignored: it is raw network output, reproducible by re-running. */
+const CORPUS_FILE = path.join(process.cwd(), "data", "raw", "sources.json");
 const IMAGES_DIR = path.join(process.cwd(), "public", "images", "universities");
 
 /** English names of the two countries this phase covers. The Persian ones come from the Persian file. */
@@ -172,6 +174,15 @@ async function main() {
     process.exit(1);
   }
 
+  // The corpus is optional: `--stage pages` needs the network, and an import with the network off
+  // must still work. Without it there are simply no `sources` rows and `doc_chunks` stays empty.
+  const corpus = existsSync(CORPUS_FILE)
+    ? validate(corpusFileSchema, readJson(CORPUS_FILE), "data/raw/sources.json")
+    : null;
+  if (!corpus) {
+    console.log("No data/raw/sources.json — importing without the phase-3 corpus (run `--stage pages`).");
+  }
+
   const client = postgres(url!, { max: 1, onnotice: () => {} });
   const db = drizzle(client, { schema });
 
@@ -214,7 +225,7 @@ async function main() {
     const fieldRows = await tx.select({ id: schema.studyFields.id, slug: schema.studyFields.slug }).from(schema.studyFields);
     const fieldIdBySlug = new Map(fieldRows.map((row) => [row.slug, row.id]));
 
-    const counts = { universities: 0, programs: 0, images: 0, costs: 0, admission: 0, deadlines: 0, rankings: 0 };
+    const counts = { universities: 0, programs: 0, images: 0, costs: 0, admission: 0, deadlines: 0, rankings: 0, sources: 0 };
     const importedIds: string[] = [];
 
     for (const university of staged.universities) {
@@ -417,6 +428,39 @@ async function main() {
       }
     }
 
+    // --- the corpus for phase 3 ----------------------------------------------------
+    // §4 Q10: the text of exactly the pages we parse for data. Keyed by URL, so re-importing after a
+    // re-fetch updates the text and its hash in place rather than adding a second row for one page.
+    if (corpus) {
+      const nameByQid = new Map(staged.universities.map((university) => [university.wikidata_id, university.name_en]));
+      for (const source of corpus.sources) {
+        await tx
+          .insert(schema.sources)
+          .values({
+            url: source.url,
+            title: source.title,
+            publisher: nameByQid.get(source.qid) ?? null,
+            docType: source.doc_type,
+            language: source.language,
+            textContent: source.text,
+            contentHash: source.content_hash,
+            fetchedAt: new Date(source.fetched_at),
+            isActive: true,
+          })
+          .onConflictDoUpdate({
+            target: schema.sources.url,
+            set: {
+              title: source.title,
+              publisher: nameByQid.get(source.qid) ?? null,
+              textContent: source.text,
+              contentHash: source.content_hash,
+              fetchedAt: new Date(source.fetched_at),
+            },
+          });
+        counts.sources += 1;
+      }
+    }
+
     return { counts, importedIds };
   });
 
@@ -432,6 +476,12 @@ async function main() {
     db.select().from(schema.rankings).where(inArray(schema.rankings.universityId, ids)),
   ]);
 
+  // The corpus is part of what this import wrote, so it is part of the proof that a second run
+  // changed nothing.
+  const sourceRows = corpus
+    ? await db.select().from(schema.sources).where(inArray(schema.sources.url, corpus.sources.map((row) => row.url)))
+    : [];
+
   const digest = contentDigest([
     ["universities", universities],
     ["programs", programs],
@@ -440,6 +490,7 @@ async function main() {
     ["admission_requirements", admission],
     ["program_deadlines", deadlines],
     ["rankings", rankingRows],
+    ["sources", sourceRows],
   ]);
 
   console.log("imported:", counts.counts);

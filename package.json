@@ -18,6 +18,7 @@
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "node --env-file=.env --import tsx scripts/seed.ts",
     "db:import": "node --env-file=.env --import tsx scripts/import-data.ts",
+    "db:verify": "node --env-file=.env --import tsx scripts/verify-record.ts",
     "photos:fetch": "node scripts/fetch-commons-photos.mjs"
   },
   "dependencies": {

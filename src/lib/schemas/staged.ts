@@ -199,3 +199,34 @@ export const stagedFileSchema = z
     }
   });
 export type StagedFile = z.infer<typeof stagedFileSchema>;
+
+/* ------------------------------------------------------------------ *
+ * The corpus: `data/raw/sources.json`, the text of the pages we parse for data.
+ *
+ * It lives under `data/raw/` — gitignored, reproducible by re-running the pipeline — and it exists
+ * for phase 3: the chatbot answers only from official text we stored, so the corpus is collected
+ * while the pipeline is already on the page (§4 Q10: the pages we parse, not a crawl).
+ *
+ * Every row carries the `content_hash` of the text and the time it was fetched, which is what will
+ * tell a future refresh job that a page changed instead of re-reading all of them.
+ * ------------------------------------------------------------------ */
+
+export const corpusRowSchema = z.object({
+  qid: z.string().regex(/^Q\d+$/),
+  role: z.string().min(2).max(20),
+  url: httpUrlSchema,
+  title: z.string().min(1).max(300),
+  doc_type: z.literal("official_page"),
+  language: z.string().length(2),
+  text: z.string().min(1),
+  content_hash: z.string().regex(/^[0-9a-f]{64}$/),
+  fetched_at: z.iso.datetime({ offset: true }),
+});
+export type CorpusRow = z.infer<typeof corpusRowSchema>;
+
+export const corpusFileSchema = z.object({
+  generated_at: z.iso.datetime({ offset: true }),
+  count: z.int().nonnegative(),
+  sources: z.array(corpusRowSchema),
+});
+export type CorpusFile = z.infer<typeof corpusFileSchema>;

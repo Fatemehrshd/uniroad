@@ -534,6 +534,65 @@ def _collect_for(
     return pages
 
 
+#: Path segments that say which language a page is published in. Used to label the language of
+#: instruction on the programmes we stage, and to refuse a list we cannot label at all.
+LANGUAGE_SEGMENTS = {
+    "en": "en", "english": "en", "eng": "en",
+    "nl": "nl", "nederlands": "nl", "dutch": "nl",
+    "de": "de", "deutsch": "de", "german": "de",
+}
+_TAUGHT_IN_ENGLISH = re.compile(r"english[- ]taught|taught in english|in english\b", re.I)
+_TAUGHT_IN_DUTCH = re.compile(r"nederlandstalig|in het nederlands", re.I)
+_TAUGHT_IN_GERMAN = re.compile(r"deutschsprachig|auf deutsch", re.I)
+
+
+def page_language(url: str, text: str) -> list[str]:
+    """The language a page is published in, from its URL then its own words. Empty when unknown.
+
+    This decides the `languages` of the programmes staged from the page, so it has to be evidence and
+    not a default: a programme list we cannot label produces no programmes and a recorded reason,
+    rather than programmes labelled English because English is the usual answer.
+    """
+    segments = [segment for segment in url.split("/") if segment]
+    for segment in reversed(segments):
+        if segment.lower() in LANGUAGE_SEGMENTS:
+            return [LANGUAGE_SEGMENTS[segment.lower()]]
+
+    if _TAUGHT_IN_ENGLISH.search(text):
+        return ["en"]
+    if _TAUGHT_IN_DUTCH.search(text):
+        return ["nl"]
+    if _TAUGHT_IN_GERMAN.search(text):
+        return ["de"]
+    return []
+
+
+#: Common words per language, for tagging a stored page. Used only to fill the corpus's `language`
+#: column — never to decide anything about a university — and always one of these three, which are
+#: the languages these sites publish in.
+_STOPWORDS = {
+    "en": ("the", "and", "of", "for", "students", "with", "you", "are", "this", "your"),
+    "nl": ("van", "het", "een", "voor", "studenten", "met", "niet", "deze", "onze", "wordt"),
+    "de": ("der", "die", "und", "für", "studierende", "mit", "nicht", "diese", "unser", "werden"),
+}
+
+
+def detect_language(text: str) -> str:
+    """The likeliest language of a stored page: `en`, `nl` or `de`.
+
+    A word-count heuristic, used only for the corpus's own `language` tag — phase 3 searches that
+    text and benefits from knowing what it is, and no user-facing fact depends on it. The input is
+    the page's own words, so this is an inference from the source rather than a default; a page with
+    nothing recognisable in it comes back as `en`, the language the product's pages are written in.
+    """
+    words = _TOKENS.findall(text.lower())
+    counts = {
+        code: sum(1 for word in words if word in stopwords) for code, stopwords in _STOPWORDS.items()
+    }
+    best = max(counts, key=lambda code: counts[code])
+    return best if counts[best] > 0 else "en"
+
+
 def collect(
     countries: tuple[str, ...],
     limit: int | None,
@@ -547,12 +606,21 @@ def collect(
     for institution in institutions:
         pages.extend(_collect_for(institution, refresh, reporter))
 
+    # The corpus keeps the language of each page's own text, so phase 3's search knows what it is
+    # looking at. Evidence first (the URL or the page's own words), then a word-count fallback.
+    rows = []
+    for page in pages:
+        row = page.source_row()
+        language = page_language(page.url, page.text)
+        row["language"] = language[0] if language else detect_language(page.text)
+        rows.append(row)
+
     store.write_json(
         config.RAW_SOURCES,
         {
             "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "count": len(pages),
-            "sources": [page.source_row() for page in pages],
+            "count": len(rows),
+            "sources": rows,
         },
     )
     print(f"  pages: kept {len(pages)} official pages from {len(institutions)} universities")
