@@ -24,6 +24,7 @@ CREDITS_FILE = PROJECT_ROOT / "src" / "lib" / "db" / "commons-photos.ts"
 
 RAW_WIKIDATA = DATA_RAW / "wikidata"
 RAW_PAGES = DATA_RAW / "pages"
+RAW_COMMONS = DATA_RAW / "commons"
 
 RAW_INSTITUTIONS = RAW_WIKIDATA / "institutions.json"
 #: The text of the pages we actually parse, for task T9 to turn into `sources` rows.
@@ -31,6 +32,9 @@ RAW_SOURCES = DATA_RAW / "sources.json"
 #: The photos a run kept, with their credits.
 RAW_PHOTOS = DATA_RAW / "photos.json"
 
+#: The frozen list of universities this phase covers, in the order they are staged (§4 Q2).
+#: Committed, so the selection is reviewable before the import runs.
+STAGED_CANDIDATES = DATA_STAGED / "candidates.json"
 STAGED_UNIVERSITIES = DATA_STAGED / "universities.json"
 STAGED_REJECTS = DATA_STAGED / "rejects.json"
 
@@ -60,10 +64,9 @@ def user_agent() -> str:
     )
 
 
-#: Wikidata Query Service allows 60 s of processing per 60 s per User-Agent + IP, so we
-#: stay at one query per second and honour `Retry-After` (enforced in `wikidata.py`).
-WIKIDATA_MIN_INTERVAL = 1.0
-#: One request per host per second, for Commons and for university sites alike.
+#: One request per host per second — for the Wikidata Query Service (whose budget is 60 s of
+#: processing per 60 s, counted per User-Agent + IP), for Commons, and for every university site.
+#: Enforced in `polite.py`, which is the only place that talks to the network.
 HOST_MIN_INTERVAL = 1.0
 REQUEST_TIMEOUT = 30.0
 #: How many times to try a request before giving up. Small on purpose: for a page we cannot

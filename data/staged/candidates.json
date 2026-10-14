@@ -1,0 +1,9 @@
+{
+  "note": "The universities this phase covers, in the order they are staged. Reviewed before the import runs (phase-2 spec §4 Q2). This is the three-university review set; it grows to the full 15 Dutch + 15 German once these three are approved (T11).",
+  "criterion": "Has an official website on Wikidata (P856) and publishes English-taught bachelor's or master's programmes in computer science, data science, mechanical engineering or business administration; chosen across cities and institution types, never from a ranking table.",
+  "qids": [
+    "Q752663",
+    "Q214341",
+    "Q280824"
+  ]
+}

@@ -18,10 +18,18 @@ python3 -m pipeline.run --stage extract                     # re-stage from what
 python3 -m pipeline.run --stage institutions --refresh       # ignore the cache and re-fetch
 ```
 
-`--limit` is **per country**, and it is applied once — at collection — so every later stage sees the
-same set. `--stage` picks one stage (`institutions`, `photos`, `pages`, `extract`) or `all`, which
-runs them in that order. Without `--refresh`, a stage serves whatever it already fetched, so a
-second run makes no requests at all.
+`--limit` is **per country** and is applied by **every** stage, so `--stage photos --limit 3` selects
+the same three universities a full `--limit 3` run would. `--stage` picks one stage
+(`institutions`, `photos`, `pages`, `extract`) or `all`, which runs them in that order. Without
+`--refresh`, a stage serves whatever it already fetched, so a second run makes no requests at all.
+
+**Which** universities a run covers comes from [`data/staged/candidates.json`](../data/staged/candidates.json)
+— the frozen list from the phase-2 spec §4 Q2. It is committed so the selection can be reviewed
+before an import, and the stages follow its order, which is what makes a staged diff reproducible.
+Without that file, a stage falls back to the artifact's order (country, then name).
+
+The `institutions` stage always writes **everything** Wikidata returned for the requested countries;
+`--limit` narrows what the later stages work on, not what is collected.
 
 ## The stages
 

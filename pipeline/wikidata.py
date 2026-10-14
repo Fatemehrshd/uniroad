@@ -15,16 +15,13 @@ from __future__ import annotations
 
 import hashlib
 import json
-import time
-import urllib.error
 import urllib.parse
-import urllib.request
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any
 
-from . import config, report, store
+from . import config, polite, report, store
 
 ENDPOINT = "https://query.wikidata.org/sparql"
 CACHE_DIR = config.RAW_WIKIDATA / "cache"
@@ -95,17 +92,16 @@ class Institution:
 # --- the SPARQL client ------------------------------------------------------------
 
 
-#: When the previous Query Service request finished, so consecutive queries stay a second apart.
-_last_request_at = 0.0
-
-
 def _sparql(query: str, *, refresh: bool = False) -> dict[str, Any]:
     """Run one SPARQL query, cached on disk by query text.
 
-    Politeness, all of it required by the Query Service's own terms: a descriptive User-Agent, one
-    query per second, a `POST` (the query is long and belongs in the body), `Retry-After` honoured
-    on 429/503, and every response cached — a re-run of the pipeline must not re-ask what it
-    already knows. Pass `refresh=True` to go to the network anyway.
+    The request itself is [`polite.request`](polite.py): one query per second to this host, a
+    descriptive User-Agent, `Retry-After` honoured, bounded retries. `POST` because the query is
+    long and belongs in the body, as the Query Service asks.
+
+    Every response is cached, so a re-run of the pipeline does not re-ask what it already knows —
+    which matters here more than anywhere: the Query Service's budget is 60 s of processing per
+    60 s, counted per User-Agent + IP. Pass `refresh=True` to go to the network anyway.
     """
     digest = hashlib.sha256(query.encode("utf-8")).hexdigest()[:16]
     cache_path = CACHE_DIR / f"{digest}.json"
@@ -114,70 +110,22 @@ def _sparql(query: str, *, refresh: bool = False) -> dict[str, Any]:
         print(f"  wikidata: using cached response ({cache_path.name})")
         return store.read_json(cache_path)
 
-    body = urllib.parse.urlencode({"query": query}).encode("utf-8")
-    request = urllib.request.Request(
-        ENDPOINT,
-        data=body,
-        headers={
-            "User-Agent": config.user_agent(),
-            "Accept": "application/sparql-results+json",
-            "Content-Type": "application/x-www-form-urlencoded",
-        },
-        method="POST",
-    )
+    try:
+        response = polite.request(
+            ENDPOINT,
+            method="POST",
+            data=urllib.parse.urlencode({"query": query}).encode("utf-8"),
+            extra_headers={
+                "Accept": "application/sparql-results+json",
+                "Content-Type": "application/x-www-form-urlencoded",
+            },
+        )
+    except polite.RequestFailed as error:
+        raise RuntimeError(f"Wikidata Query Service: {error.detail}") from error
 
-    global _last_request_at
-    payload: dict[str, Any] | None = None
-
-    for attempt in range(1, config.MAX_ATTEMPTS + 1):
-        _wait_for_slot()
-        try:
-            with urllib.request.urlopen(request, timeout=config.REQUEST_TIMEOUT) as response:
-                _last_request_at = time.monotonic()
-                payload = _read_json(response)
-            break
-        except urllib.error.HTTPError as error:
-            _last_request_at = time.monotonic()
-            if error.code in (429, 503) and attempt < config.MAX_ATTEMPTS:
-                print(f"  wikidata: {error.code}, waiting {_retry_after(error)}s")
-                time.sleep(_retry_after(error))
-                continue
-            raise RuntimeError(f"Wikidata Query Service answered {error.code}") from error
-        except (urllib.error.URLError, TimeoutError) as error:
-            _last_request_at = time.monotonic()
-            if attempt < config.MAX_ATTEMPTS:
-                print(f"  wikidata: {type(error).__name__}, retrying")
-                time.sleep(2 ** attempt)
-                continue
-            raise RuntimeError(f"Wikidata Query Service unreachable: {error}") from error
-
-    if payload is None:
-        raise RuntimeError("Wikidata Query Service returned no response")
-
+    payload = json.loads(response.text())
     store.write_json(cache_path, payload)
     return payload
-
-
-def _wait_for_slot() -> None:
-    """Sleep until at least `WIKIDATA_MIN_INTERVAL` has passed since the last request."""
-    elapsed = time.monotonic() - _last_request_at
-    remaining = config.WIKIDATA_MIN_INTERVAL - elapsed
-    if elapsed >= 0 and remaining > 0:
-        time.sleep(remaining)
-
-
-def _retry_after(error: urllib.error.HTTPError) -> float:
-    """The server's `Retry-After`, in seconds, or a sensible default."""
-    raw = error.headers.get("Retry-After") if error.headers else None
-    try:
-        seconds = float(raw) if raw is not None else 5.0
-    except ValueError:
-        seconds = 5.0
-    return max(seconds, 1.0)
-
-
-def _read_json(response: Any) -> dict[str, Any]:
-    return json.loads(response.read().decode("utf-8"))
 
 
 # --- parsing ---------------------------------------------------------------------
@@ -384,19 +332,15 @@ def collect(
     per_country: dict[str, list[Institution]] = defaultdict(list)
     for institution in institutions:
         per_country[institution.country_code].append(institution)
-
-    kept: list[Institution] = []
-    for code in countries:
-        found = per_country.get(code, [])
-        chosen = found[:limit] if limit else found
-        kept.extend(chosen)
-        note = f" (limited from {len(found)})" if limit and limit < len(found) else ""
-        print(f"  wikidata: {code} — {len(chosen)} institutions{note}")
-
-    for institution in kept:
         for note in institution.notes:
             reporter.warn(f"{institution.name_en} ({institution.qid}): {note}")
 
+    for code in countries:
+        print(f"  wikidata: {code} — {len(per_country.get(code, []))} institutions")
+
+    # The artifact holds *everything* Wikidata gave for these countries, so a later stage can be
+    # re-run with a different `--limit` without going back to the network. Narrowing happens in
+    # `select`, which every stage applies identically.
     store.write_json(
         config.RAW_INSTITUTIONS,
         {
@@ -404,13 +348,66 @@ def collect(
             "endpoint": ENDPOINT,
             "query": query,
             "countries": {code: config.COUNTRIES[code] for code in countries},
-            "count": len(kept),
-            "institutions": [institution.as_dict() for institution in kept],
+            "count": len(institutions),
+            "institutions": [institution.as_dict() for institution in institutions],
         },
     )
-    print(f"  wikidata: wrote {len(kept)} institutions to {config.RAW_INSTITUTIONS.name}")
+    print(f"  wikidata: wrote {len(institutions)} institutions to {config.RAW_INSTITUTIONS.name}")
 
-    return kept
+    return institutions
+
+
+def load_candidates() -> list[str] | None:
+    """The frozen QID list from `data/staged/candidates.json`, or `None` when there is not one yet.
+
+    The phase's selection rule (§4 Q2) is a *data* criterion — an official website and English-taught
+    programmes in our fields, spread across cities and institution types — and this file is where
+    that selection is recorded and reviewed. It is deliberately a hand-kept list rather than a
+    `LIMIT` on the SPARQL query: a ranking table or a row cap would be exactly the arbitrariness
+    the criterion exists to avoid.
+    """
+    if not config.STAGED_CANDIDATES.is_file():
+        return None
+    payload = store.read_json(config.STAGED_CANDIDATES)
+    qids = payload.get("qids") or []
+    return [str(qid) for qid in qids] or None
+
+
+def select(
+    institutions: list[Institution], countries: tuple[str, ...], limit: int | None
+) -> list[Institution]:
+    """The institutions one stage works on: the requested countries, at most `limit` of each.
+
+    Applied by **every** stage rather than only at collection, so `--stage photos --limit 3` and a
+    full `--limit 3` run mean the same universities.
+
+    With a candidate list, the order is the list's — which is what makes the run reproducible and
+    the staged diff reviewable. Without one, it is the artifact's order (country, then name).
+    """
+    by_qid = {institution.qid: institution for institution in institutions}
+    candidates = load_candidates()
+
+    if candidates:
+        ordered = [
+            by_qid[qid]
+            for qid in candidates
+            if qid in by_qid and by_qid[qid].country_code in countries
+        ]
+        missing = [qid for qid in candidates if qid not in by_qid]
+        if missing:
+            print(f"  wikidata: {len(missing)} candidate(s) not found in the collection: {', '.join(missing)}")
+    else:
+        ordered = [item for item in institutions if item.country_code in countries]
+
+    per_country: dict[str, list[Institution]] = defaultdict(list)
+    for institution in ordered:
+        per_country[institution.country_code].append(institution)
+
+    chosen: list[Institution] = []
+    for code in countries:
+        found = per_country.get(code, [])
+        chosen.extend(found[:limit] if limit else found)
+    return chosen
 
 
 def load_institutions() -> list[Institution]:

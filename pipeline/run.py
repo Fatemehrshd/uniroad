@@ -46,7 +46,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--limit",
         type=_positive_int,
         metavar="N",
-        help="maximum number of universities to keep per country. Default: no limit.",
+        help=(
+            "maximum number of universities per country, applied by every stage (so a "
+            "single-stage run selects the same set). Default: no limit."
+        ),
     )
     parser.add_argument(
         "--stage",
