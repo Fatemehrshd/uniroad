@@ -1,0 +1,551 @@
+"""Read the official university pages we are allowed to read — politely, once, and cached.
+
+This stage answers one question per university: **which of its own pages carry the facts we need**.
+It fetches the homepage, scores its links for the pages that usually hold programmes, fees,
+admission, deadlines and insurance, fetches the best candidate for each, and stops. It does not
+parse those pages into records — that is `extract.py` — but it does keep their text, because
+phase 3's chatbot corpus is collected here (§4 Q10: the pages we parse for data, not a crawl).
+
+Everything it fetches goes through [`polite.request`](polite.py) (one request per host per second,
+a descriptive User-Agent, bounded retries), and everything it fetches is written to `data/raw/pages/`
+with a **content hash**. A second run therefore makes no requests at all, and a page that changes
+later is detectable because its hash moves — which is exactly what the phase's "fetch once and store
+what we saw" rule needs, and what a post-MVP refresh job would build on.
+
+`robots.txt` is read first, per host, and a disallowed path is **skipped and recorded**, never
+fetched. A page we cannot read is a reject with a reason, never a silent gap.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+import urllib.parse
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+
+from . import config, polite, report, robots, store
+from .wikidata import Institution, load_institutions, select
+
+#: The page roles the extractor looks for. Order matters: the first roles are the ones the phase
+#: cannot do without.
+ROLES = ("programmes", "fees", "admission", "deadlines", "insurance")
+
+#: Link keywords per role, across the languages these sites publish in (English, Dutch, German).
+#: Matched against the URL path *and* the anchor text, because a site may put the meaningful words
+#: in only one of them (`/en/education/…` with the link text "Master's programmes").
+ROLE_KEYWORDS: dict[str, tuple[str, ...]] = {
+    "programmes": (
+        "programme", "program", "programmes", "programs", "opleiding", "studie", "studium",
+        "studiengang", "degree", "bachelor", "master", "graduate", "education", "courses",
+    ),
+    "fees": (
+        "tuition", "fee", "fees", "cost", "costs", "collegegeld", "studiekosten", "gebuehr",
+        "gebühren", "beitrag", "financ", "scholarship",
+    ),
+    "admission": (
+        "admission", "admissions", "toelating", "apply", "application", "requirement",
+        "requirements", "bewerbung", "zulassung", "enrol", "inschrijv", "eligib",
+    ),
+    "deadlines": (
+        "deadline", "deadlines", "dates", "intake", "frist", "termin", "application-date",
+    ),
+    "insurance": ("insurance", "versicherung", "verzekering", "health-cover"),
+}
+
+#: Links whose text or path suggests a hub page — a page of links rather than a fact. When a role
+#: is not reachable from the homepage, one of these is looked through before giving up.
+HUB_KEYWORDS = (
+    "education", "study", "studies", "studeren", "opleidingen", "international", "prospective",
+    "future-student", "students", "studium", "studierende",
+)
+
+#: Kinds of file we cannot read. A fees page behind a PDF is a page we must reject, not skip
+#: silently — the reason has to reach `rejects.json` so a human can decide what to do about it.
+UNREADABLE_SUFFIXES = (".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".zip")
+
+#: How many pages one university may cost us: the homepage, at most two hub pages looked through,
+#: and at most one page per role. Bounded on purpose — politeness is a budget, not a wish.
+MAX_PAGES_PER_UNIVERSITY = 8
+
+
+@dataclass
+class HtmlDocument:
+    """What we keep from a page: its text, its title, and the links that lead onward."""
+
+    url: str
+    title: str
+    text: str
+    links: list[tuple[str, str]] = field(default_factory=list)  # (absolute url, anchor text)
+
+
+@dataclass
+class Page:
+    """One fetched official page, cached on disk."""
+
+    qid: str
+    role: str
+    url: str
+    title: str
+    text: str
+    content_hash: str
+    fetched_at: str
+    html_file: str
+
+    def source_row(self) -> dict[str, object]:
+        """The shape task T9 turns into a `sources` row (and the phase-3 corpus)."""
+        return {
+            "qid": self.qid,
+            "role": self.role,
+            "url": self.url,
+            "title": self.title,
+            "doc_type": "official_page",
+            "language": "en",
+            "text": self.text,
+            "content_hash": self.content_hash,
+            "fetched_at": self.fetched_at,
+        }
+
+
+# --- HTML → text and links --------------------------------------------------------
+
+
+class _TextExtractor(HTMLParser):
+    """A deliberately small reader: the page's own words, its title, and its links.
+
+    `html.parser` is stdlib, which is what §4 Q1 chose, and it is enough for the few shapes this
+    pipeline claims to understand. It is not a browser: a page that only renders its content with
+    JavaScript yields a short text and is rejected by the extractor with a reason, which is the
+    behaviour §4 Q16 asks for rather than something to work around here.
+    """
+
+    _SKIP = {"script", "style", "noscript", "svg", "template", "iframe"}
+    _BLOCK = {
+        "p", "div", "section", "article", "header", "footer", "li", "tr", "br", "h1", "h2",
+        "h3", "h4", "h5", "h6", "table", "ul", "ol", "dt", "dd",
+    }
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.title = ""
+        self.chunks: list[str] = []
+        self.links: list[tuple[str, str]] = []
+        self._skip_depth = 0
+        self._in_title = False
+        self._anchor: list[str] | None = None
+        self._pending_href: str | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in self._SKIP:
+            self._skip_depth += 1
+        elif tag == "title":
+            self._in_title = True
+        elif tag == "a":
+            self._anchor = []
+            href = dict(attrs).get("href")
+            if href:
+                self._pending_href = href
+        elif tag in self._BLOCK:
+            self.chunks.append("\n")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in self._SKIP and self._skip_depth > 0:
+            self._skip_depth -= 1
+        elif tag == "title":
+            self._in_title = False
+        elif tag == "a" and self._anchor is not None:
+            text = _squeeze(" ".join(self._anchor))
+            if self._pending_href and text:
+                self.links.append((self._pending_href, text))
+            self._anchor = None
+            self._pending_href = None
+        elif tag in self._BLOCK:
+            self.chunks.append("\n")
+
+    def handle_data(self, data: str) -> None:
+        if self._skip_depth > 0:
+            return
+        if self._in_title:
+            self.title += data
+        self.chunks.append(data)
+        if self._anchor is not None:
+            self._anchor.append(data)
+
+    def document(self, url: str) -> HtmlDocument:
+        text = _squeeze("".join(self.chunks), keep_newlines=True)
+        return HtmlDocument(url=url, title=_squeeze(self.title), text=text, links=self.links)
+
+
+def _squeeze(value: str, *, keep_newlines: bool = False) -> str:
+    """Collapse whitespace. With `keep_newlines`, paragraph breaks survive as single newlines."""
+    if keep_newlines:
+        lines = (re.sub(r"[ \t\r\f\v]+", " ", line).strip() for line in value.split("\n"))
+        return "\n".join(line for line in lines if line)
+    return re.sub(r"\s+", " ", value).strip()
+
+
+_TOKENS = re.compile(r"\w+", re.UNICODE)
+
+
+def keyword_hits(text: str, keywords: tuple[str, ...]) -> int:
+    """How many of `keywords` the text actually uses as words.
+
+    Words, not substrings — and the distinction is not academic. Matching substrings sent TU Delft's
+    fees page to `…/feestelijke-opening-van-de-nieuwe-collection-wall`, because *feestelijke*
+    contains *fee*. A keyword of five letters or more may also sit inside a word, which is how the
+    German compounds work (`studiengebühren` contains `gebühren`); shorter ones must match whole, so
+    a three-letter keyword cannot be found in the middle of an unrelated word.
+    """
+    words = set(_TOKENS.findall(text.lower()))
+    return sum(
+        1
+        for keyword in keywords
+        if any(word == keyword or (len(keyword) >= 5 and keyword in word) for word in words)
+    )
+
+
+def parse_html(body: str, url: str) -> HtmlDocument:
+    """Parse a page into text, title and links. Never raises on malformed markup."""
+    parser = _TextExtractor()
+    try:
+        parser.feed(body)
+        parser.close()
+    except Exception:  # html.parser is lenient; a hostile page must not stop the run
+        pass
+    return parser.document(url)
+
+
+# --- fetching, caching, robots ----------------------------------------------------
+
+
+def _cache_paths(url: str) -> tuple[Path, Path]:
+    digest = hashlib.sha256(url.encode("utf-8")).hexdigest()[:16]
+    return config.RAW_PAGES / f"{digest}.html", config.RAW_PAGES / f"{digest}.json"
+
+
+#: Requests made versus pages served from disk. Printed after a run so "the second run makes no
+#: requests" is something a reviewer reads rather than takes on trust.
+_stats = {"network": 0, "cache": 0}
+
+
+def content_hash(text: str) -> str:
+    """A stable hash of the page's *text*, so a change to markup alone is not a change."""
+    return hashlib.sha256(_squeeze(text).encode("utf-8")).hexdigest()
+
+
+def fetch(url: str, *, refresh: bool = False) -> tuple[HtmlDocument | None, str | None]:
+    """Fetch and cache one page. Returns `(document, None)` or `(None, reason)`.
+
+    The cache key is the URL, and the cache holds both the raw HTML and the parsed text, so a
+    re-run costs no requests and no re-parsing. The reason on failure is one of the report's
+    reject reasons, so the caller never has to invent one.
+    """
+    html_path, meta_path = _cache_paths(url)
+
+    if html_path.is_file() and meta_path.is_file() and not refresh:
+        meta = store.read_json(meta_path)
+        _stats["cache"] += 1
+        if meta.get("status") != 200:
+            return None, meta.get("reason") or "page_unreachable"
+        body = html_path.read_text(encoding="utf-8", errors="replace")
+        return parse_html(body, url), None
+
+    _stats["network"] += 1
+    try:
+        response = polite.request(url, extra_headers={"Accept": "text/html,application/xhtml+xml"})
+    except polite.RequestFailed as error:
+        reason = "page_404" if error.status in (404, 410) else "page_unreachable"
+        store.write_json(meta_path, {"url": url, "status": error.status, "reason": reason})
+        return None, reason
+
+    if response.status != 200:
+        store.write_json(meta_path, {"url": url, "status": response.status, "reason": "page_unreachable"})
+        return None, "page_unreachable"
+
+    body = response.text()
+    document = parse_html(body, response.url)
+
+    store.ensure_dir(config.RAW_PAGES)
+    html_path.write_text(body, encoding="utf-8")
+    store.write_json(
+        meta_path,
+        {
+            "url": response.url,
+            "status": 200,
+            "title": document.title,
+            "content_hash": content_hash(document.text),
+            "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "text": document.text,
+        },
+    )
+    return document, None
+
+
+def cached_meta(url: str) -> dict[str, object] | None:
+    """The stored metadata for a cached page, without re-fetching or re-parsing it."""
+    _, meta_path = _cache_paths(url)
+    if not meta_path.is_file():
+        return None
+    meta = store.read_json(meta_path)
+    return meta if meta.get("status") == 200 else None
+
+
+def _robots(origin: str, *, refresh: bool = False) -> robots.RobotsPolicy | None:
+    """The host's `robots.txt` as a [`RobotsPolicy`](robots.py), or `None` when it cannot be read.
+
+    A missing `robots.txt` (404) means "no rules published", so everything is allowed — the standard
+    reading, and an empty policy says exactly that. An unreachable one is different: we do not know
+    what is disallowed, and the honest answer is to skip that host for this run rather than guess.
+    Both outcomes are recorded so a reviewer can tell them apart.
+    """
+    url = f"{origin}/robots.txt"
+    html_path, meta_path = _cache_paths(url)
+
+    if not html_path.is_file() or refresh:
+        _stats["network"] += 1
+        try:
+            response = polite.request(url)
+        except polite.RequestFailed as error:
+            if error.status in (404, 410):
+                store.ensure_dir(config.RAW_PAGES)
+                store.write_json(meta_path, {"url": url, "status": error.status, "text": ""})
+                return robots.RobotsPolicy("", config.user_agent())
+            return None
+        store.ensure_dir(config.RAW_PAGES)
+        text = response.text()
+        html_path.write_text(text, encoding="utf-8")
+        store.write_json(meta_path, {"url": url, "status": response.status, "text": text})
+    else:
+        _stats["cache"] += 1
+
+    meta = store.read_json(meta_path)
+    return robots.RobotsPolicy(str(meta.get("text", "")), config.user_agent())
+
+
+# --- discovery --------------------------------------------------------------------
+
+
+def _readable(link: str) -> bool:
+    path = urllib.parse.urlsplit(link).path.lower()
+    return not path.endswith(UNREADABLE_SUFFIXES)
+
+
+def _same_site(link: str, origin: str) -> bool:
+    """Same host, ignoring the `www.` that sites switch on and off between links."""
+    host = urllib.parse.urlsplit(link).netloc.lower().removeprefix("www.")
+    return host == urllib.parse.urlsplit(origin).netloc.lower().removeprefix("www.")
+
+
+def absolute(href: str, base: str) -> str | None:
+    """Resolve a link against its page, dropping fragments and anything not http(s)."""
+    if href.startswith(("mailto:", "tel:", "javascript:", "#")):
+        return None
+    joined = urllib.parse.urljoin(base, href)
+    split = urllib.parse.urlsplit(joined)
+    if split.scheme not in ("http", "https"):
+        return None
+    return urllib.parse.urlunsplit((split.scheme, split.netloc, split.path, split.query, ""))
+
+
+def rank_links(document: HtmlDocument, origin: str) -> dict[str, list[str]]:
+    """Which of a page's links look like each role, best first.
+
+    Scoring is deliberately simple and explainable — a keyword in the path or the anchor text — and
+    ties break on the shorter path and then alphabetically, so the same page always produces the
+    same choice. A cleverer score would be harder to review, and the human review step is the point.
+    """
+    scored: dict[str, list[tuple[int, int, str]]] = {role: [] for role in ROLES}
+
+    for href, anchor in document.links:
+        link = absolute(href, document.url)
+        if not link or not _same_site(link, origin) or not _readable(link):
+            continue
+
+        haystack = f"{urllib.parse.urlsplit(link).path} {anchor}"
+        path_length = len(urllib.parse.urlsplit(link).path)
+
+        for role, keywords in ROLE_KEYWORDS.items():
+            hits = keyword_hits(haystack, keywords)
+            if hits:
+                scored[role].append((-hits, path_length, link))
+
+    return {role: [link for _, _, link in sorted(set(candidates))] for role, candidates in scored.items()}
+
+
+def hub_links(document: HtmlDocument, origin: str) -> list[str]:
+    """Pages of links worth looking through when a role is not on the homepage."""
+    found: list[tuple[int, int, str]] = []
+    for href, anchor in document.links:
+        link = absolute(href, document.url)
+        if not link or not _same_site(link, origin) or not _readable(link):
+            continue
+        haystack = f"{urllib.parse.urlsplit(link).path} {anchor}"
+        hits = keyword_hits(haystack, HUB_KEYWORDS)
+        if hits:
+            found.append((-hits, len(urllib.parse.urlsplit(link).path), link))
+    return [link for _, _, link in sorted(set(found))]
+
+
+# --- the stage --------------------------------------------------------------------
+
+
+def _collect_for(
+    institution: Institution, refresh: bool, reporter: report.Reporter
+) -> list[Page]:
+    """Find and fetch the role pages of one university."""
+    record = reporter.record(f"{institution.name_en} ({institution.qid})")
+    origin = "{0.scheme}://{0.netloc}".format(urllib.parse.urlsplit(institution.website_url))
+
+    robots = _robots(origin, refresh=refresh)
+    if robots is None:
+        reporter.reject(
+            institution.name_en,
+            "page_unreachable",
+            url=f"{origin}/robots.txt",
+            detail="robots.txt could not be read, so nothing on this host was fetched",
+        )
+        record.absent("all pages")
+        return []
+
+    def allowed(url: str) -> bool:
+        return robots.allows(url)
+
+    if not allowed(institution.website_url):
+        reporter.reject(
+            institution.name_en,
+            "robots_disallow",
+            url=institution.website_url,
+            detail="robots.txt disallows the homepage",
+        )
+        record.absent("all pages")
+        return []
+
+    home, reason = fetch(institution.website_url, refresh=refresh)
+    if home is None:
+        reporter.reject(institution.name_en, reason or "page_unreachable", url=institution.website_url)
+        record.absent("all pages")
+        return []
+
+    record.found("homepage", home.url)
+    pages: list[Page] = []
+    candidates = rank_links(home, origin)
+
+    # One level deeper, through at most two hub pages, before a role is written off: most Dutch and
+    # German sites keep `/en/education/…` behind a hub rather than linking it from the homepage.
+    # With 1 homepage + 2 hubs + at most one page per role, a university costs at most
+    # `MAX_PAGES_PER_UNIVERSITY` requests — which is what that constant bounds.
+    if any(not candidates.get(role) for role in ROLES):
+        for hub in hub_links(home, origin)[:2]:
+            hub_page, hub_reason = fetch(hub, refresh=refresh)
+            if hub_page is None:
+                reporter.reject(
+                    f"{institution.name_en} · hub", hub_reason or "page_unreachable", url=hub
+                )
+                continue
+            for role, links in rank_links(hub_page, origin).items():
+                known = candidates.setdefault(role, [])
+                known.extend(link for link in links if link not in known)
+
+    # Each role claims a *different* page. Without this, two roles whose keywords both appear on one
+    # link — UvA's master overview mentions programmes and admission alike — collapse onto the same
+    # URL, and the page that actually carries the second shape is never read. Whichever role comes
+    # first in `ROLES` keeps its best match and the later one takes its next.
+    taken: set[str] = set()
+
+    for role in ROLES:
+        wanted = [candidate for candidate in (candidates.get(role) or []) if candidate not in taken]
+        if not wanted:
+            record.absent(role)
+            record.note(f"no {role} page found on {origin}")
+            continue
+
+        link = wanted[0]
+        taken.add(link)
+        if not allowed(link):
+            reporter.reject(
+                f"{institution.name_en} · {role}",
+                "robots_disallow",
+                url=link,
+                detail="robots.txt disallows the page that would carry this",
+            )
+            record.absent(role)
+            continue
+
+        page, page_reason = fetch(link, refresh=refresh)
+        if page is None:
+            reporter.reject(
+                f"{institution.name_en} · {role}", page_reason or "page_unreachable", url=link
+            )
+            record.absent(role)
+            continue
+
+        meta = cached_meta(page.url) or {}
+        fetched_at = str(meta.get("fetched_at", datetime.now(timezone.utc).isoformat(timespec="seconds")))
+        digest = str(meta.get("content_hash") or content_hash(page.text))
+        html_file = _cache_paths(page.url)[0].name
+
+        pages.append(
+            Page(
+                qid=institution.qid,
+                role=role,
+                url=page.url,
+                title=page.title or page.url,
+                text=page.text,
+                content_hash=digest,
+                fetched_at=fetched_at,
+                html_file=html_file,
+            )
+        )
+        record.found(role, page.url)
+
+    if not pages:
+        reporter.reject(
+            institution.name_en,
+            "no_official_programme_page",
+            url=institution.website_url,
+            detail="none of the role pages could be read",
+        )
+
+    return pages
+
+
+def collect(
+    countries: tuple[str, ...],
+    limit: int | None,
+    refresh: bool,
+    reporter: report.Reporter,
+) -> list[Page]:
+    """Read the role pages for every selected university and store the corpus for phase 3."""
+    institutions = select(load_institutions(), countries, limit)
+    pages: list[Page] = []
+
+    for institution in institutions:
+        pages.extend(_collect_for(institution, refresh, reporter))
+
+    store.write_json(
+        config.RAW_SOURCES,
+        {
+            "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "count": len(pages),
+            "sources": [page.source_row() for page in pages],
+        },
+    )
+    print(f"  pages: kept {len(pages)} official pages from {len(institutions)} universities")
+    print(
+        f"  pages: {_stats['network']} requests, {_stats['cache']} served from cache "
+        "(a second run makes no requests)"
+    )
+    print(f"  pages: wrote the corpus to {config.RAW_SOURCES.name}")
+    return pages
+
+
+def load_pages() -> list[dict[str, object]]:
+    """The corpus written by `pages`, as the extractor and task T9 read it."""
+    if not config.RAW_SOURCES.is_file():
+        raise SystemExit(
+            "No pages read yet — run `python3 -m pipeline.run --stage pages` first "
+            f"(expected {config.RAW_SOURCES})."
+        )
+    return list(store.read_json(config.RAW_SOURCES).get("sources", []))

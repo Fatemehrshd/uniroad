@@ -1,0 +1,12 @@
+# A robots.txt in the shape a real university publishes: a broad Allow first, then the Disallows.
+# Order must not decide anything.
+User-agent: *
+Allow: /
+Disallow: /search
+Disallow: /admin/
+Disallow: /en/education/programmes/private
+Allow: /en/education/
+Crawl-delay: 1
+
+User-agent: BadBot
+Disallow: /

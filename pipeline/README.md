@@ -95,16 +95,25 @@ Every rule below is enforced in code, not left to intent.
 pipeline/
   run.py        the CLI and the stage order
   report.py     the per-record report and rejects.json
-  config.py     paths, the two countries, the User-Agent, the rate limits   ← support module
-  store.py      reading/writing the JSON artifacts                          ← support module
   wikidata.py   SPARQL client and the institution list
   commons.py    Commons imageinfo + the licence gate + thumbnail download
-  pages.py      polite fetch: robots.txt, rate limit, cache, content hash
+  pages.py      page discovery and polite fetch, cached with a content hash
   extract.py    official page → staged record, with a source per fact
+  polite.py     the one network layer: User-Agent, throttle, retries, Retry-After   ← support
+  robots.py     robots.txt, evaluated by most-specific match                        ← support
+  naming.py     slugs and photo file names                                          ← support
+  config.py     paths, the two countries, the User-Agent, the rate limits           ← support
+  store.py      reading and writing the JSON artifacts                              ← support
+  tests/        the offline unit tests (`npm run test:pipeline`)
 ```
 
-`config.py` and `store.py` are support modules the phase spec's layout diagram does not name
-individually; they hold what every stage would otherwise repeat.
+The support modules are the ones the phase spec's layout diagram does not name individually; they
+hold what every stage would otherwise repeat.
+
+`robots.py` exists rather than `urllib.robotparser` for a measured reason: the stdlib returns the
+**first** matching rule, so TU Delft's `Allow: /` — written above `Disallow: /typo3/` — makes every
+path look allowed. RFC 9309 says the **most specific** rule wins. Since politeness is the one
+non-negotiable rule of this phase, the matching lives here where it can be read and tested.
 
 ## Configuration
 
