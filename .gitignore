@@ -29,6 +29,7 @@ test-results/
 
 # editor / tool folders
 .freebuff/
+.codebase-memory/
 
 # generated Figma export — regenerate with `node scripts/export-figma.mjs`
 docs/design/figma/file.json
