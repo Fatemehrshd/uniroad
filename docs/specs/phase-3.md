@@ -191,7 +191,26 @@ Each task ends with: how to run it, how to check it in Persian and English, and 
 Every one was taken as recommended, and the reasoning is kept beside the answer so a later phase can
 see *why* rather than only *what*.
 
-**Q1 — The embedding model. (ANSWERED: Gemini `text-embedding-004`)** 768 dimensions, which is exactly
+**Q1 — The embedding model. (ANSWERED: Gemini `text-embedding-004` — then overturned by measurement, 2026-10-15)**
+
+> **Superseded the same day.** Building T3 showed that neither half of this answer can be used on this
+> machine: Google **retired** `text-embedding-004` (`models/text-embedding-004 is not found for API
+> version v1beta`), and its successor `gemini-embedding-001` answers **“User location is not supported
+> for the API use.”** — the model *list* is readable from here, inference is not, so no key fixes it.
+> Mistral's and Cohere's APIs do not answer at all.
+>
+> Every other embedding provider was probed and **is** reachable: Hugging Face, Voyage, Jina, Nomic,
+> DeepInfra, Together, Fireworks, OpenAI. The phase is built against **Hugging Face Inference** with
+> `intfloat/multilingual-e5-base`, which meets every constraint the project has — **768 dimensions**
+> natively, so the column is untouched; **multilingual**, because the corpus is English and the
+> questions may be Persian; a free tier that covers the ingest; and one account that can serve the chat
+> too, so the project still holds a single secret.
+>
+> The provider now lives behind **one file**, [`src/lib/chat/embed.ts`](../../src/lib/chat/embed.ts), so
+> a different provider is a change there and nowhere else. Everything below is kept because the
+> reasoning still holds for whatever provider is chosen.
+
+The original answer was Gemini `text-embedding-004` 768 dimensions, which is exactly
 the column as built, so **no migration of the vector width** and no re-indexing later. Free tier, and the
 same key as the chat model — one provider, one secret, one quota. The cost is named rather than hidden:
 the text of the universities' official pages is sent to Google to be embedded. The alternative considered

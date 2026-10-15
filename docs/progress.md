@@ -158,9 +158,22 @@ What phase 3 starts from: `sources` holds **329 official pages / 3,690,705 chara
 - [x] **T2 — the chunker.** ✅ `src/lib/chat/chunk.ts`: ~800 characters with ~100 of overlap, cut on
       paragraph and sentence boundaries, never mid-word. Checked against the real corpus — 198 pages
       become **4,158 pieces**, median 837 characters, none tiny, none mid-word.
-- [ ] **T3–T10** — not started: `db:embed`, retrieval, the streaming route, feedback, the panel, the ten
-      evaluation questions, tuning the floor, and the wrap-up. **T3 needs the free Gemini key in `.env`**
-      (`GEMINI_API_KEY`), which is the one thing the phase cannot supply itself.
+- [~] **T3 — `db:embed`.** Written and dry-run verified (198 pages → 4,158 chunks → 42 batched
+      requests), but the index is **not filled**: the embedding provider Q1 chose cannot be used from
+      this machine. Google retired `text-embedding-004`, and `gemini-embedding-001` refuses inference
+      here — *“User location is not supported for the API use”* — while Mistral and Cohere do not answer
+      at all. Every other provider was probed and is reachable; the phase is built against **Hugging
+      Face** (`intfloat/multilingual-e5-base`, 768 dimensions, multilingual) behind one file,
+      `src/lib/chat/embed.ts`. **Waiting on a free `HF_TOKEN` in `.env`** to fill the index; the 701
+      vectors the retired Gemini model produced are cleared automatically on the next run, because two
+      models' vectors are not comparable.
+- [x] **T4 — retrieval.** ✅ `src/lib/chat/retrieve.ts`: pgvector cosine search **filtered to one
+      university**, top 6, with the similarity floor as its own pure function (`passesFloor`) so the
+      threshold is testable without a database and visible in the code rather than buried in a `WHERE`.
+- [ ] **T5–T10** — not started: the streaming route, feedback, the panel, the ten evaluation questions,
+      tuning the floor, and the wrap-up. **The chat provider needs the same decision Q1 did** — Google
+      is out for the same reason, Groq and OpenRouter are reachable and free, and Hugging Face would keep
+      it to one token.
 
 ## Phase 2 — task status (branch `phase-2-data`)
 
