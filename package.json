@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Uniroad \u2014 study-abroad platform (Next.js app, bilingual en/fa)",
+  "description": "Uniroad — study-abroad platform (Next.js app, bilingual en/fa)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

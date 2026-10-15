@@ -24,30 +24,20 @@
  * and a bounded retry on a rate-limit answer. The free tier's quota is the constraint, and this runs
  * once per corpus change rather than per request.
  */
-import { google } from "@ai-sdk/google";
-import { embedMany } from "ai";
 import { eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { chunkText } from "../src/lib/chat/chunk";
+import { EMBEDDING_DIMENSIONS } from "../src/lib/chat/dimensions";
+import { EMBEDDING_MODEL, embedPassages } from "../src/lib/chat/embed";
 import * as schema from "../src/lib/db/schema";
-
-/**
- * The model, from phase 3's Q1 answer: 768 dimensions, which is the column as built.
- *
- * If the provider reports that this id is gone, `gemini-embedding-001` is its successor and also
- * returns 768 by default — change it here and run `--refresh`, because the chunks already stored were
- * made by the old model.
- */
-export const EMBEDDING_MODEL = "text-embedding-004";
-
-/** The width the column was built with. Checked against what the model returns before anything is written. */
-export const EMBEDDING_DIMENSIONS = 768;
 
 /** Chunks per request: under the provider's per-request limit. */
 const BATCH = 100;
 /** A pause between batches — the free tier counts requests per minute and this run has no deadline. */
 const PAUSE_MS = 1200;
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const url = process.env.DIRECT_URL ?? process.env.DATABASE_URL;
 if (!url) {
@@ -63,30 +53,6 @@ const limit = limitArg === -1 ? null : Number(args[limitArg + 1]);
 if (limitArg !== -1 && (!Number.isInteger(limit) || (limit ?? 0) < 1)) {
   console.error("--limit needs a positive whole number, e.g. --limit 3");
   process.exit(1);
-}
-
-const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-/** One batch, with a bounded retry: a rate-limit answer is a wait, not a failure. */
-async function embedBatch(values: string[]): Promise<number[][]> {
-  for (let attempt = 1; attempt <= 4; attempt += 1) {
-    try {
-      const { embeddings } = await embedMany({
-        model: google.textEmbeddingModel(EMBEDDING_MODEL),
-        values,
-        maxParallelCalls: 1,
-      });
-      return embeddings;
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      const rateLimited = /429|rate|quota|RESOURCE_EXHAUSTED/i.test(message);
-      if (attempt === 4 || !rateLimited) throw error;
-      const wait = 5000 * attempt;
-      console.log(`    rate-limited; waiting ${wait / 1000}s (attempt ${attempt} of 4)`);
-      await sleep(wait);
-    }
-  }
-  throw new Error("unreachable: the retry loop always returns or throws");
 }
 
 async function main() {
@@ -120,6 +86,24 @@ async function main() {
     })
     .from(schema.sources)
     .orderBy(schema.sources.url);
+
+  // Vectors from **another** model are not comparable with this one's, so they are removed rather than
+  // left beside them: a search across two models' vectors returns confident nonsense. This is what the
+  // `embedding_model` column is for.
+  const strangers = await db
+    .select({ model: schema.docChunks.embeddingModel, count: sql<number>`count(*)::int` })
+    .from(schema.docChunks)
+    .where(sql`coalesce(${schema.docChunks.embeddingModel}, '') <> ${EMBEDDING_MODEL}`)
+    .groupBy(schema.docChunks.embeddingModel);
+  if (strangers.length > 0) {
+    for (const stranger of strangers) {
+      console.log(
+        `clearing ${stranger.count} chunks embedded by ${stranger.model ?? "an unrecorded model"} — ` +
+          `they are not comparable with ${EMBEDDING_MODEL}'s`,
+      );
+    }
+    await db.delete(schema.docChunks).where(sql`coalesce(${schema.docChunks.embeddingModel}, '') <> ${EMBEDDING_MODEL}`);
+  }
 
   // What this model has already embedded, so a re-run does the new pages and nothing else.
   const done = refresh
@@ -168,7 +152,7 @@ async function main() {
     for (let start = 0; start < item.chunks.length; start += BATCH) {
       const slice = item.chunks.slice(start, start + BATCH);
       if (batchesDone > 0) await sleep(PAUSE_MS);
-      embeddings.push(...(await embedBatch(slice.map((chunk) => chunk.content))));
+      embeddings.push(...(await embedPassages(slice.map((chunk) => chunk.content))));
       batchesDone += 1;
     }
 
