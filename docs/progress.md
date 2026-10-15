@@ -189,58 +189,71 @@ Spec: [`docs/specs/phase-2.md`](docs/specs/phase-2.md) — **approved 2026-10-14
       the empty state.
 - [ ] **T14 — phase wrap-up.** Waits for the scaled run.
 
-### The three-university checkpoint (what to review)
+### The thirty-university run — and where it falls short
 
-Before scaling, this is what the staged file holds and what the database says:
+The candidate list is now fifteen Dutch and fifteen German universities
+([`data/staged/candidates.json`](../data/staged/candidates.json)), and the whole pipeline has been run over
+them. **Coverage is uneven, and the honest table is this:**
 
-| university | photos | programmes | tuition rows (all from the university's own fees page) |
-|---|---|---|---|
-| Delft University of Technology | 2 | 72 (master) | statutory €2,694 · non-EU master's €25,633 · non-EU bachelor's €19,906 |
-| University of Amsterdam | 2 | 120 (bachelor + master) | statutory €2,771 · non-EU master's €21,300 · non-EU bachelor's €17,600 |
-| Eindhoven University of Technology | 2 | 28 (bachelor + master) | statutory €2,694 · non-EU master's €21,700 · non-EU bachelor's €18,600 · application fee €100 |
+| what | universities | rows |
+|---|---|---|
+| a programme list | **18 / 30** | 303 programmes |
+| a tuition figure (own or the level's) | 6 / 30 | 184 programmes priced |
+| any cost row | 6 / 30 | 16 rows |
+| an admission row | 5 / 30 | 5 rows |
+| a deadline | 6 / 30 | 6 rows |
+| a licence-clean photo | 28 / 30 | 51 photographs |
 
-**Every programme carries a tuition, and the row says whose figure it is.** 5 of UvA's 220 are the
-university's published fee for that programme; the rest are its published figure for that level, which
-is what a university that prices by level (or charges only a Semesterbeitrag) publishes. The claim is
-`tuition_scope` — `programme` or `university` — and the page prints it, in both languages, because a
-level-wide figure presented as a programme's own price would be a claim the university never made.
+Every row carries its source; nothing is `verified`; `doc_chunks` is empty; the import is idempotent at
+digest `eef4dbf1…`; the results page counts 30 and paginates (24 + 6).
 
-Six photographs, all licence-clean and credited; 58 programmes over both degree levels; 10 cost rows; no row
-anywhere without a `source_url`. Every tuition figure was checked against its source page by eye, and each is
-the **row** the page publishes for that cohort rather than the nearest number to a keyword: Delft's table has
-`BSc non-EU €19.906` and `MSc non-EU €25.633` on consecutive lines, and TU/e's carries €14,200 and €10,850 for
-transitional and external-student cohorts beside the institutional €21,700.
+**Twelve universities yield no programme list**, and the reasons are in `rejects.json` rather than papered
+over. They fall into three classes, each found by running against real sites:
 
-What the pipeline could **not** source is in `data/staged/rejects.json`, each entry with a reason:
+1. **A JavaScript catalogue.** TU Dresden's programme database ("SINS") is an interactive search app;
+   Utrecht, Groningen, Twente, the VU, Tilburg, RWTH, KIT, Freiburg, Göttingen, Bonn and Cologne publish
+   their lists the same way, or behind a route we have not found. §4 Q16's first step — the site's own
+   machine-readable route — was taken: UvA's `data-urlJSON` answered with 279 master's and 64 bachelor's
+   programmes and is read as data, and the `Sitemap:` lines every `robots.txt` announces are now read and
+   ranked too (that is how Heidelberg and Darmstadt found their lists at all). Where a site publishes
+   neither, the block is rejected with a reason.
+2. **A list we can read but cannot label.** Several Dutch lists read fine and do not say which language
+   they teach in, so their programmes are staged with no language rather than one we assume.
+3. **A page we are not allowed, or cannot, read.** TU/e publishes a `?filters=` variant per programme that
+   its own `robots.txt` disallows; Göttingen serves a PDF under an `…(html)` path, which is now rejected by
+   content type rather than stored as text.
 
-1. **No language requirement and no deadline on any of the three.** The pages that carry IELTS/TOEFL and the
-   application dates are not reachable within the fifteen-page budget, and the admission pages we do read never
-   state them. Both blocks are empty and the page says so (§4 Q16: reject the block, keep the rest).
-2. **UvA's programme list needed its data endpoint.** The page renders to 1,759 characters of navigation and
-   the sentence *“Voor de beste ervaring schakelt u JavaScript in”*, but the element behind it declares
-   `data-urlJSON`, and that endpoint answers with 279 master's and 64 bachelor's programmes — title, official
-   page, language of instruction and duration, all the university's own. Reading it turned UvA from 0
-   programmes into 120. An earlier run had staged three *menu items* from UvA (“Ontdek alle masters”); the title
-   filter now rejects those outright.
-3. **Programme descriptions are not staged.** A list endpoint carries a `lead` for each programme, but a
-   displayed field has to exist in Persian too, and manufacturing 118 translations is not this phase's work —
-   so the prose stays in the phase-3 corpus, where it is searched rather than shown.
-4. **Delft's summary is “Dutch university”** — Wikidata's own one-line description, stored as-is because
-   composing a better sentence would be inventing one.
+**What this means for the phase's acceptance criteria.** Criterion 4's "roughly 30 universities answer 200"
+holds — all thirty pages render. Criterion 7's "each with at least two programmes in our four fields" does
+**not** hold for twelve of them, and §4 Q16's own instruction for that case is to *replace* universities we
+cannot source. That is the decision this run hands back, with three ways forward:
 
-### Reproduce the three-university run
+- **Replace them.** Keep the pipeline as it is and swap the twelve for universities whose sites it can read.
+  Bounded work, but it means finding twelve more by hand and the number is a target rather than a criterion.
+- **Give the reader the entry page.** Add to the candidate list the URL each university publishes its
+  catalogue and fees at — the same kind of human-supplied knowledge the data criterion already requires.
+  Twelve known URLs, no new machinery, and by far the highest yield.
+- **Accept a smaller set.** Ship the eighteen that work, all rows complete, and say so.
+
+### Reproduce the thirty-university run
 
 ```bash
 docker compose up -d                                   # Postgres 18 + pgvector on 127.0.0.1:5433
 npm run db:migrate
-python3 -m pipeline.run --country NL --limit 3         # institutions → photos → pages → extract
+python3 -m pipeline.run --country NL --country DE      # institutions → photos → pages → extract
 npm run db:import                                      # twice: the digest must not change
 npm run db:verify -- --slug=delft-university-of-technology
 npm run dev                                            # /en and /fa
 ```
 
-Last full run, 2026-10-14: `typecheck` exit 0, `lint` exit 0, `test` **88 unit + 84 pipeline passing**,
-`build` exit 0, `db:import` idempotent at digest `94d22eb7…`.
+Last full run, 2026-10-15: `typecheck` exit 0, `lint` exit 0, `test` **89 unit + 104 pipeline passing**,
+`build` exit 0, `db:import` idempotent at digest `eef4dbf1…`.
+
+### The review sample (§4 Q17 — deterministic)
+
+The importer prints the same five every run, so the sample can be re-checked rather than trusted: Delft,
+Nyenrode, TU Dresden, Groningen and Wageningen. The first three were reviewed in full earlier; TU Dresden
+and Groningen are in the twelve with no programmes, which is itself what the sample is for.
 
 ### Known limitations at the checkpoint (measured, not assumed)
 
