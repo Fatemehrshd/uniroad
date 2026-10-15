@@ -145,15 +145,22 @@ when you are done (Ctrl+C in the terminal that started it). A production check i
 
 ## Phase 3 — task status (branch `phase-3-chat`)
 
-Spec: [`docs/specs/phase-3.md`](docs/specs/phase-3.md) — **draft, awaiting approval.** Nothing is built.
+Spec: [`docs/specs/phase-3.md`](docs/specs/phase-3.md) — **approved 2026-10-15, all 7 questions answered.**
+T1 done, T2 done (the chunker); the rest waits on the free key Q2 asks for.
 
 What phase 3 starts from: `sources` holds **329 official pages / 3,690,705 characters** collected in phase 2,
 `doc_chunks` is empty (the embedding model was left undecided — db-schema §6.1), the chat schemas and the
 `/api/chat` + `/api/chat/feedback` contract already exist, and the Ask AI tab is the design's placeholder.
-The phase needs **one** decision before code: which free embedding model and which chat model (the column is
-`vector(768)`; Gemini's `text-embedding-004` matches it as built, a local model would mean a migration).
-The spec lists seven questions with recommendations and a shortcut — answering *“recommendations”* accepts
-all seven.
+- [x] **T1 — record the decisions.** ✅ 2026-10-15: all seven answered as recommended — Gemini
+      `text-embedding-004` (768, the column as built, no migration) and Gemini for the chat on the same
+      key, a balanced similarity floor (≈0.35, top 6, tuned in T9), the rate limiter in memory, short
+      quotes always linked, links only under an answer, and every one of the 198 stored pages indexed.
+- [x] **T2 — the chunker.** ✅ `src/lib/chat/chunk.ts`: ~800 characters with ~100 of overlap, cut on
+      paragraph and sentence boundaries, never mid-word. Checked against the real corpus — 198 pages
+      become **4,158 pieces**, median 837 characters, none tiny, none mid-word.
+- [ ] **T3–T10** — not started: `db:embed`, retrieval, the streaming route, feedback, the panel, the ten
+      evaluation questions, tuning the floor, and the wrap-up. **T3 needs the free Gemini key in `.env`**
+      (`GEMINI_API_KEY`), which is the one thing the phase cannot supply itself.
 
 ## Phase 2 — task status (branch `phase-2-data`)
 

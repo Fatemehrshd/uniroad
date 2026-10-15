@@ -1,6 +1,7 @@
 # Phase 3 — the assistant: answers grounded in the stored official text
 
-**Status: draft, awaiting approval.** Branch `phase-3-chat` (from `phase-2-data`). Phase 2 is complete:
+**Status: approved 2026-10-15 — all seven questions answered (Q1–Q7).** Branch `phase-3-chat` (from
+`phase-2-data`). Phase 2 is complete:
 `19` universities with `303` programmes, `329` stored official pages (`3,690,705` characters) in `sources`,
 and `doc_chunks` deliberately empty because the embedding model was undecided (db-schema §6.1).
 
@@ -165,7 +166,9 @@ opening.
 
 ## 3. Tasks (checklist — one logical change and one commit each)
 
-- [ ] **T1 — Record the decisions.** This spec, with every question below answered and dated.
+- [x] **T1 — Record the decisions.** ✅ Done 2026-10-15: all seven answered, all as recommended —
+      Gemini for embeddings and chat on one free key, a balanced retrieval floor, the rate limiter in
+      memory, short quotes with links, links only in the panel, and the whole stored corpus indexed.
 - [ ] **T2 — The chunker.** `src/lib/chat/chunk.ts` + its unit tests, on a saved fixture page.
 - [ ] **T3 — `db:embed`.** The migration (model column, unique chunk index) and the ingest script.
       *Verified:* a second run changes no counts.
@@ -183,43 +186,45 @@ Each task ends with: how to run it, how to check it in Persian and English, and 
 
 ---
 
-## 4. Decisions — what I need from you
+## 4. Decisions — all seven answered on 2026-10-15
 
-**Q1 — The embedding model. (the blocking one)** The column is `vector(768)` as built (db-schema §6.1).
-Options, all free:
+Every one was taken as recommended, and the reasoning is kept beside the answer so a later phase can
+see *why* rather than only *what*.
 
-| option | dimension | key? | notes |
-|---|---|---|---|
-| **Google Gemini `text-embedding-004`** *(recommended)* | **768** | yes, free tier | Matches the column exactly, no migration, one key for embeddings and the chat (Q2). |
-| A local model (`Xenova/all-MiniLM-L6-v2` via `@xenova/transformers`) | 384 | **no** | Runs in Node; needs a migration to 384, a ~90 MB model download, and a slower ingest. Nothing leaves the machine. |
-| Something else you prefer | ? | ? | A migration follows whatever it is. |
+**Q1 — The embedding model. (ANSWERED: Gemini `text-embedding-004`)** 768 dimensions, which is exactly
+the column as built, so **no migration of the vector width** and no re-indexing later. Free tier, and the
+same key as the chat model — one provider, one secret, one quota. The cost is named rather than hidden:
+the text of the universities' official pages is sent to Google to be embedded. The alternative considered
+was a local `all-MiniLM-L6-v2` (384 dimensions, no key, nothing leaving the machine) and it was declined
+for this phase: it needs a migration now, a ~90 MB model download, a slower ingest for 4,158 chunks, and
+it is weaker on Persian and German — which is most of what this project reads.
 
-**Q2 — The chat model and its key.** The phase needs one model that can stream an answer in Persian and
-English. Free-tier options: **Google Gemini** *(recommended — the same free key as Q1, so the project holds
-one secret and one provider)*, Groq, or an OpenRouter free model. You said no external API for
-*translation* (phase 2 §4 Q11) — that stands; this is the assistant's own model, which the roadmap asked
-for. If you would rather hold **no key at all**, say so and the answer is a local model for both, with the
-ingest and the answer running on this machine — slower, and phase 5's Vercel deploy would then need another
-decision.
+**Q2 — The chat model. (ANSWERED: Gemini, the same key as Q1)** One provider for both jobs, so there is
+one secret to hold and one service that can fail at request time. You will create a free key and put it in
+`.env`; `.env.example` gains exactly one variable name and no value. (Phase 2 §4 Q11's *no external API*
+stands for **translation** — that decision was about prose we translate ourselves, and nothing here
+changes it.)
 
-**Q3 — One provider or two?** Recommended: one. Two providers means two keys, two quotas and two things to
-fail at request time, for no gain at this size.
+**Q3 — How strict the assistant is. (ANSWERED: balanced)** Similarity floor ≈ **0.35**, top **6** chunks,
+tuned in T9 against the ten evaluation questions. Balanced rather than strict on purpose: the corpus is
+English while questions may be Persian, so a high floor would refuse questions whose answer *is* in the
+pages, and refusing a knowable answer is its own kind of wrong answer.
 
-**Q4 — The similarity floor and how many chunks.** My proposal: top 6, floor 0.35, both tuned in T9 by the
-evaluation. If you would rather bias it towards refusing (fewer wrong answers, more "I don't know"), say
-so and I raise the floor.
+**Q4 — Where the rate limiter lives. (ANSWERED: in memory)** No extra service, no write per message. The
+limitation is recorded rather than glossed: on Vercel each instance counts separately, so the real ceiling
+is looser than 10/minute. A table would give a true limit and costs a write per message; phase 5 can take
+that decision with the deployment in front of it.
 
-**Q5 — Where the rate limiter lives.** Recommended: **in memory**, per instance, which is what the free
-tier allows without another service. The honest limitation: on Vercel each instance counts separately, so
-the real limit is looser than 10/minute. The alternative — a table — gives a true limit and costs a write
-per message.
+**Q5 — Quoting. (ANSWERED: short quotes, always linked)** The assistant may quote a sentence from the
+official page — what a person does — and never reproduces a page. The link travels with the quote, so a
+reader can see the sentence in its own context.
 
-**Q6 — Does the assistant ever quote a page verbatim?** Recommended: short extracts only, always with the
-link, never a full page. Official pages are copyrighted even when they are public.
+**Q6 — What is shown under an answer. (ANSWERED: links only)** The pages used, as hyperlinks; not their
+text. The design draws it that way, and the panel does not become a second copy of the university's site.
 
-**Q7 — May the answer show the retrieved snippets, or only their links?** Recommended: **links only**, as
-the design draws. The reader checks the page; the panel does not become a second copy of it.
-
+**Q7 — What is indexed. (ANSWERED: every stored page)** All **198** pages phase 2 stored — the ones we
+parse for data (§4 Q10 of phase 2) — not only the fees and admissions pages. It is what lets a question
+about insurance or language requirements be answered at all, and 4,158 chunks is a small index.
 If you would rather I simply pick the recommendations and move — Q1 Gemini, Q2 Gemini, Q3 one, Q4 as
 proposed, Q5 in memory, Q6 short extracts, Q7 links only — say *“recommendations”* and I will record that
 and start on T2.
