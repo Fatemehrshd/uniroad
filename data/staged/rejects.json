@@ -24,6 +24,12 @@
     "detail": "the page is not a programme list we recognise"
   },
   {
+    "label": "Delft University of Technology · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/ce/msc-civil-engineering/study-programme/track-hydraulic-engineering",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
     "label": "Eindhoven University of Technology · admission",
     "reason": "no_source",
     "url": "https://www.tue.nl/en/education/become-a-tue-student/admission-and-enrollment",
@@ -36,21 +42,531 @@
     "detail": "no application deadline stated on the pages we fetched"
   },
   {
-    "label": "Eindhoven University of Technology · programmes (bachelors)",
+    "label": "Erasmus University Rotterdam · admission",
+    "reason": "no_source",
+    "url": "http://www.eur.nl/",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "Erasmus University Rotterdam · costs",
+    "reason": "no_source",
+    "url": "http://www.eur.nl/",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "Erasmus University Rotterdam · deadlines",
+    "reason": "no_source",
+    "url": "http://www.eur.nl/",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "Erasmus University Rotterdam · programmes (bachelors)",
     "reason": "unparseable_page",
-    "url": "https://www.tue.nl/en/education/degree-programs",
+    "url": "http://www.eur.nl/onderwijs/bacheloropleidingen",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Erasmus University Rotterdam · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "http://www.eur.nl/onderwijs/masteropleidingen/pre-masters",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Erasmus University Rotterdam · programmes masters (3) language",
+    "reason": "ambiguous_value",
+    "url": "http://www.eur.nl/onderwijs/masteropleidingen",
+    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+  },
+  {
+    "label": "Heidelberg University · admission",
+    "reason": "no_source",
+    "url": "https://www.uni-heidelberg.de/de/veranstaltungen/qualitative-research-in-global-health-interventions-application-innovation-and-insight-2023-06-14",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "Heidelberg University · costs",
+    "reason": "no_source",
+    "url": "https://www.uni-heidelberg.de/en/newsroom/two-american-masters-students-receive-haus-scholarship",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "Heidelberg University · deadlines",
+    "reason": "no_source",
+    "url": "https://www.uni-heidelberg.de/de/veranstaltungen/qualitative-research-in-global-health-interventions-application-innovation-and-insight-2023-06-14",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "Heidelberg University · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.uni-heidelberg.de/en/study/management-of-studies/key-dates-deadlines",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Heidelberg University · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.uni-heidelberg.de/en/veranstaltungen/stark-im-studium-scrollen-swipen-studieren-selbstreflektion-zum-umgang-mit-social-media-2023-12-04",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Heidelberg University · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.uni-heidelberg.de/de/veranstaltungen/master-infotage-vorstellung-der-aktuellen-forschungsbereiche-und-des-masterstudiengangs-chemie-2023-09-05",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Karlsruhe Institute of Technology · admission",
+    "reason": "no_source",
+    "url": "https://www.kit.edu/karriere/bewerbungsprozess.php",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "Karlsruhe Institute of Technology · costs",
+    "reason": "no_source",
+    "url": "https://www.kit.edu/kit/veranstaltungskalender.php/event/62494",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "Karlsruhe Institute of Technology · deadlines",
+    "reason": "no_source",
+    "url": "https://www.kit.edu/karriere/bewerbungsprozess.php",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "Karlsruhe Institute of Technology · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.kit.edu/studieren/vor-dem-studium.php",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Karlsruhe Institute of Technology · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.kit.edu/study/prior-to-studies.php",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Karlsruhe Institute of Technology · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.kit.edu/studieren/im-studium.php",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Karlsruhe Institute of Technology · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.kit.edu/study/during-studies.php",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Leiden University · admission",
+    "reason": "no_source",
+    "url": "https://www.universiteitleiden.nl/nieuws/2020/04/een-bazooka-onder-voorwaarden",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "Leiden University · costs",
+    "reason": "no_source",
+    "url": "https://www.universiteitleiden.nl/beurzen/centraal/holland-scholarship---incoming",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "Leiden University · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.universiteitleiden.nl/in-de-media/2017/03/sleutelstad-ruth-prins-vertelt-over-nieuwe-bacheloropleiding-security-studies",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Leiden University · programmes bachelors (2) language",
+    "reason": "ambiguous_value",
+    "url": "https://www.universiteitleiden.nl/onderwijs/opleidingen/bachelor/engelse-taal-en-cultuur",
+    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+  },
+  {
+    "label": "Leiden University · programmes masters (3) language",
+    "reason": "ambiguous_value",
+    "url": "https://www.universiteitleiden.nl/nieuws/2021/03/past-deze-studie-bij-mij-eerste-opleidingen-beginnen-met-matchingmodules",
+    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+  },
+  {
+    "label": "Maastricht University · admission",
+    "reason": "no_source",
+    "url": "https://www.maastrichtuniversity.nl/study/admission-enrolment/visa-legal-residence/study-progress-requirements",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "Maastricht University · deadlines",
+    "reason": "no_source",
+    "url": "https://www.maastrichtuniversity.nl/study/admission-enrolment/visa-legal-residence/study-progress-requirements",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "Maastricht University · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.maastrichtuniversity.nl/education/bachelor/programmes",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Maastricht University · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.maastrichtuniversity.nl/education/bachelor/programmes?page=0",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Maastricht University · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.maastrichtuniversity.nl/fpn/mastersprogrammes",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Nyenrode Business University · admission",
+    "reason": "no_source",
+    "url": "https://www.nyenrode.nl/en/introduction-study-applications-nyenrode",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "Nyenrode Business University · costs",
+    "reason": "no_source",
+    "url": "https://www.nyenrode.nl/en/about-us/about-nyenrode/internationals/students/scholarships-financial-aid",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "Nyenrode Business University · deadlines",
+    "reason": "no_source",
+    "url": "https://www.nyenrode.nl/en/introduction-study-applications-nyenrode",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "Nyenrode Business University · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.nyenrode.nl/en/programs/bachelor/business-administration/information-for-parents-guardians-bsc-business-administration",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Nyenrode Business University · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.nyenrode.nl/nieuws/n/studenten-waarderen-voorbereiding-beroepspraktijk-masteropleidingen",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Nyenrode Business University · programmes masters (4) language",
+    "reason": "ambiguous_value",
+    "url": "https://www.nyenrode.nl/nieuws/n/praktijkgerichtheid-sterk-punt-masteropleidingen",
+    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+  },
+  {
+    "label": "Open University of the Netherlands · admission",
+    "reason": "no_source",
+    "url": "http://www.ou.nl/toelating",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "Open University of the Netherlands · costs",
+    "reason": "no_source",
+    "url": "https://www.ou.nl/-/promotie-christian-wulf",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "Open University of the Netherlands · deadlines",
+    "reason": "no_source",
+    "url": "http://www.ou.nl/toelating",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "Open University of the Netherlands · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.ou.nl/-/macs-2026-2027_master-computer-science-msc-",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Open University of the Netherlands · programmes bachelors (1) language",
+    "reason": "ambiguous_value",
+    "url": "https://www.ou.nl/-/bmob-2026-2027_bachelor-bedrijfskunde-bsc-",
+    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+  },
+  {
+    "label": "Open University of the Netherlands · programmes bachelors (1) language",
+    "reason": "ambiguous_value",
+    "url": "https://www.ou.nl/-/bti-2026-2027_bachelor-informatica-bsc-",
+    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+  },
+  {
+    "label": "Open University of the Netherlands · programmes masters (2) language",
+    "reason": "ambiguous_value",
+    "url": "https://www.ou.nl/-/maman-2026-2027_master-management-msc-",
+    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+  },
+  {
+    "label": "RWTH Aachen University · admission",
+    "reason": "no_source",
+    "url": "https://www.rwth-aachen.de/cms/root/studium/Vor-dem-Studium/~ege/Zugangsvoraussetzungen/lidx/1/",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "RWTH Aachen University · costs",
+    "reason": "no_source",
+    "url": "https://www.rwth-aachen.de/cms/root/studium/Im-Studium/~ehg/Stipendien-Foerderung/lidx/1/",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "RWTH Aachen University · deadlines",
+    "reason": "no_source",
+    "url": "https://www.rwth-aachen.de/cms/root/studium/Vor-dem-Studium/~ege/Zugangsvoraussetzungen/lidx/1/",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "RWTH Aachen University · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.rwth-aachen.de/cms/root/studium/Im-Studium/~ehb/Studienplatztausch/lidx/1/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "RWTH Aachen University · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.rwth-aachen.de/cms/root/studium/Vor-dem-Studium/Studiengaenge/~rrc/Lehramt/lidx/1/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "RWTH Aachen University · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.rwth-aachen.de/cms/root/studium/Vor-dem-Studium/~efv/Studiengaenge/lidx/1/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "RWTH Aachen University · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.rwth-aachen.de/cms/root/studium/vor-dem-studium/~efv/studiengaenge/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Radboud University · admission",
+    "reason": "no_source",
+    "url": "https://www.ru.nl/opleidingen/aanmelding-en-toelating/inschrijven/inschrijfprocedure",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "Radboud University · costs",
+    "reason": "no_source",
+    "url": "https://www.ru.nl/opleidingen/masters/financial-economics",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "Radboud University · deadlines",
+    "reason": "no_source",
+    "url": "https://www.ru.nl/opleidingen/aanmelding-en-toelating/inschrijven/inschrijfprocedure",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "Radboud University · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.ru.nl/english/education/bachelors-programmes/international-bachelors-students/admission-and-enrolment/selection-and-placement/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Radboud University · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.ru.nl/opleidingen/bachelors/american-studies",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Radboud University · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.ru.nl/en/education/masters/education-in-museums-and-heritage-double-degree-programme",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Radboud University · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.ru.nl/opleidingen/masters/education-in-museums-and-heritage-double-degree-programme",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "TU Dresden · admission",
+    "reason": "no_source",
+    "url": "https://tu-dresden.de/studium/vor_dem_studium/bewerbung",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "TU Dresden · costs",
+    "reason": "no_source",
+    "url": "https://tu-dresden.de/studium/rund_ums_studium/foerderung-und-finanzierung",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "TU Dresden · deadlines",
+    "reason": "no_source",
+    "url": "https://tu-dresden.de/studium/vor_dem_studium/bewerbung",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "TU Dresden · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://tu-dresden.de/studium/im-studium",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "TU Dresden · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://tu-dresden.de/studium/vor-dem-studium/studienangebot/sins",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "TU Dresden · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://tu-dresden.de/studium/vor-dem-studium/studienangebot",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "TU Dresden · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://tu-dresden.de/studium/vor-dem-studium/studienangebot/sins/sins_start?listView=1&stichworte=+",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Technical University of Darmstadt · admission",
+    "reason": "no_source",
+    "url": "https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/index.de.jsp",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "Technical University of Darmstadt · costs",
+    "reason": "no_source",
+    "url": "https://www.tu-darmstadt.de/studieren/studierende_tu/internationale_studierende_1/studienfinanzierung_und_stipendien_international/index.de.jsp",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "Technical University of Darmstadt · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.tu-darmstadt.de/studieren/studieninteressierte/studienangebot_studiengaenge/studiengang_176320.de.jsp",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Technical University of Darmstadt · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.tu-darmstadt.de/studieren/studieninteressierte/studienangebot_studiengaenge/studiengang_177536.de.jsp",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Technical University of Darmstadt · programmes bachelors (6) language",
+    "reason": "ambiguous_value",
+    "url": "https://www.tu-darmstadt.de/studieren/studieninteressierte/studienangebot_studiengaenge/studiengang_177792.de.jsp",
+    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+  },
+  {
+    "label": "Technical University of Darmstadt · programmes masters (5) language",
+    "reason": "ambiguous_value",
+    "url": "https://www.tu-darmstadt.de/studieren/studieninteressierte/studienangebot_studiengaenge/studiengang_173824.de.jsp",
+    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+  },
+  {
+    "label": "Technical University of Munich · costs",
+    "reason": "no_source",
+    "url": "https://www.tum.de/studium/studienfinanzierung/gebuehren/stipendien-und-erlasse",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "Technical University of Munich · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.tum.de/en/studies/degree-programs/key-skill-programs/project-weeks",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Technical University of Munich · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.tum.de/studium/studienangebot/key-skill-programs/projektwochen",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Technical University of Munich · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.tum.de/studium/studienangebot/key-skill-programs",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Technische Universität Berlin · costs",
+    "reason": "no_source",
+    "url": "https://www.tu.berlin/studieren/studienorganisation/finanzierung",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "Technische Universität Berlin · deadlines",
+    "reason": "no_source",
+    "url": "https://www.tu.berlin/studieren/bewerben-und-einschreiben/bewerbung-einschreibung-master",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "Technische Universität Berlin · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.tu.berlin/studieren/studienangebot/gesamtes-studienangebot",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Technische Universität Berlin · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.tu.berlin/studieren/studienangebot/weiterbildende-masterstudiengaenge",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Technische Universität Berlin · programmes bachelors (10) language",
+    "reason": "ambiguous_value",
+    "url": "https://www.tu.berlin/international/studierende/studium-im-ausland/dual-degree-programme",
+    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+  },
+  {
+    "label": "Technische Universität Berlin · programmes masters (2) language",
+    "reason": "ambiguous_value",
+    "url": "https://www.tu.berlin/studieren/studienangebot",
+    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+  },
+  {
+    "label": "Tilburg University · admission",
+    "reason": "no_source",
+    "url": "https://www.tilburguniversity.edu/education/bachelors-programs/application-and-admission/diploma-requirements",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "Tilburg University · costs",
+    "reason": "no_source",
+    "url": "https://www.tilburguniversity.edu/education/masters-programs/tuition-fees-scholarships",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "Tilburg University · deadlines",
+    "reason": "no_source",
+    "url": "https://www.tilburguniversity.edu/education/bachelors-programs/application-and-admission/diploma-requirements",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "Tilburg University · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.tilburguniversity.edu/education/bachelors-programs/human-resource-studies-people-management",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Tilburg University · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.tilburguniversity.edu/education/bachelors-programs/human-resource-studies-people-management/program-and-courses",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Tilburg University · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.tilburguniversity.edu/education/masters-programs/culture-studies",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Tilburg University · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.tilburguniversity.edu/education/masters-programs/human-resource-studies/career",
     "detail": "the page is not a programme list we recognise"
   },
   {
     "label": "University of Amsterdam · admission",
     "reason": "no_source",
-    "url": "https://www.uva.nl/onderwijs/inschrijven/master/inschrijven-master.html",
+    "url": "https://www.uva.nl/onderwijs/master/master.html",
     "detail": "no language requirement we could read on the pages we fetched"
   },
   {
     "label": "University of Amsterdam · deadlines",
     "reason": "no_source",
-    "url": "https://www.uva.nl/onderwijs/inschrijven/master/inschrijven-master.html",
+    "url": "https://www.uva.nl/onderwijs/master/master.html",
     "detail": "no application deadline stated on the pages we fetched"
   },
   {
@@ -62,7 +578,7 @@
   {
     "label": "University of Amsterdam · programmes (masters)",
     "reason": "unparseable_page",
-    "url": "https://www.uva.nl/onderwijs/master/master.html",
+    "url": "https://www.uva.nl/onderwijs/lerarenopleidingen/lerarenopleidingen.html",
     "detail": "the page is not a programme list we recognise"
   },
   {
@@ -76,5 +592,473 @@
     "reason": "ambiguous_value",
     "url": "https://www.uva.nl/onderwijs/master/masteropleidingen/masteropleidingen.html",
     "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+  },
+  {
+    "label": "University of Bonn · admission",
+    "reason": "no_source",
+    "url": "https://www.uni-bonn.de/de/studium/bewerbung-zulassung-und-einschreibung/bewerbung-zulassung-und-einschreibung",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Bonn · costs",
+    "reason": "no_source",
+    "url": "https://www.uni-bonn.de/de/studium/beratung-und-service/finanzierung-und-foerderung/finanzierung-und-foerderung",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Bonn · deadlines",
+    "reason": "no_source",
+    "url": "https://www.uni-bonn.de/de/studium/bewerbung-zulassung-und-einschreibung/bewerbung-zulassung-und-einschreibung",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "University of Bonn · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.uni-bonn.de/de/neues/freunde-fuers-leben-finden-und-exzellent-studieren",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Bonn · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.uni-bonn.de/de/studium/studienangebot/studienfelder/studienfelder",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Bonn · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.uni-bonn.de/de/studium",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Bonn · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.uni-bonn.de/de/studium/studienangebot/studienangebot",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Cologne · admission",
+    "reason": "no_source",
+    "url": "https://uni-koeln.de",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Cologne · costs",
+    "reason": "no_source",
+    "url": "https://uni-koeln.de",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Cologne · deadlines",
+    "reason": "no_source",
+    "url": "https://uni-koeln.de",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "University of Cologne · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://uni-koeln.de/studium-lehre/lehrende",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Cologne · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://uni-koeln.de/studium-lehre/service",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Cologne · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://uni-koeln.de/studium-lehre",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Cologne · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://uni-koeln.de/studium-lehre/international",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Erlangen–Nuremberg · admission",
+    "reason": "no_source",
+    "url": "https://www.fau.de/studium/bewerbung-und-zulassung/zugangsvoraussetzungen/",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Erlangen–Nuremberg · costs",
+    "reason": "no_source",
+    "url": "https://www.fau.de/2026/07/news/studium/einfuehrung-von-studiengebuehren-fuer-zukuenftige-internationale-studierende-aus-nicht-eu-staaten/",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Erlangen–Nuremberg · deadlines",
+    "reason": "no_source",
+    "url": "https://www.fau.de/studium/bewerbung-und-zulassung/zugangsvoraussetzungen/",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "University of Erlangen–Nuremberg · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.fau.de/studium/studienangebot/bachelor/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Erlangen–Nuremberg · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.fau.de/universitaet/universitaetsorganisation/rechtliche-grundlagen/pruefungsordnungen/rw/wiso/bachelorstudiengaenge/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Erlangen–Nuremberg · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.fau.de/veranstaltungen/online-informationsveranstaltung-zum-masterstudiengang-gerontologie-m-sc/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Freiburg · costs",
+    "reason": "no_source",
+    "url": "https://uni-freiburg.de/studium/im-studium/semesterbeitrag-studiengebuehren/",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Freiburg · deadlines",
+    "reason": "no_source",
+    "url": "https://uni-freiburg.de/studium/bewerben/team-bewerbung-und-zulassung/",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "University of Freiburg · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://uni-freiburg.de/erste-24-absolventinnen-des-bachelorstudiengangs-hebammenwissenschaft-feiern-ihren-abschluss/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Freiburg · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://uni-freiburg.de/studium/studienangebot/studiengang/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Freiburg · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://uni-freiburg.de/en/the-international-masters-degree-programme-european-forestry-is-set-to-receive-additional-funding/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Freiburg · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://uni-freiburg.de/internationaler-masterstudiengang-european-forestry-erhaelt-erneute-foerderung/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Groningen · admission",
+    "reason": "no_source",
+    "url": "https://www.rug.nl/about-ug/organization/rules-and-regulations/education/admissions-boards",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Groningen · costs",
+    "reason": "no_source",
+    "url": "https://www.rug.nl/education/application-enrolment-tuition-fees/",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Groningen · deadlines",
+    "reason": "no_source",
+    "url": "https://www.rug.nl/about-ug/organization/rules-and-regulations/education/admissions-boards",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "University of Groningen · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.rug.nl/about-ug/organization/quality-assurance/in-practice/enlight/enlight-2025/double-degree-programmes",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Groningen · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.rug.nl/education/phd-programmes/about/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Groningen · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.rug.nl/education/phd-programmes/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Groningen · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.rug.nl/education/phd-programmes/?lang=en",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Göttingen · admission",
+    "reason": "no_source",
+    "url": "https://www.uni-goettingen.de/de/46792.html",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Göttingen · costs",
+    "reason": "no_source",
+    "url": "https://www.uni-goettingen.de/de/40054.html",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Göttingen · deadlines",
+    "reason": "no_source",
+    "url": "https://www.uni-goettingen.de/de/46792.html",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "University of Göttingen · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "http://www.uni-goettingen.de/de/52828.html",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Göttingen · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "http://www.uni-goettingen.de/de/studium/13.html",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Göttingen · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.uni-goettingen.de/de/studienangebot/46526.html",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Göttingen · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.uni-goettingen.de/de/studium/13.html",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Hamburg · admission",
+    "reason": "no_source",
+    "url": "https://uni-hamburg.de/campuscenter/bewerbung.html",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Hamburg · costs",
+    "reason": "no_source",
+    "url": "https://www.uni-hamburg.de/newsroom/exzellenzstrategie/2026/1014-exu-zweite-foerderphase.html",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Hamburg · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.uni-hamburg.de/campuscenter/studienangebot.html",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Hamburg · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://uni-hamburg.de/campuscenter/studienangebot.html",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Hamburg · programmes bachelors (1) language",
+    "reason": "ambiguous_value",
+    "url": "https://www.uni-hamburg.de/campuscenter/studienangebot/juniorstudium.html",
+    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+  },
+  {
+    "label": "University of Hamburg · programmes masters (1) language",
+    "reason": "ambiguous_value",
+    "url": "https://uni-hamburg.de/campuscenter/studienangebot/juniorstudium.html",
+    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+  },
+  {
+    "label": "University of Mannheim · admission",
+    "reason": "no_source",
+    "url": "https://www.uni-mannheim.de/gess/apply/admission-requirements/",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Mannheim · costs",
+    "reason": "no_source",
+    "url": "https://www.uni-mannheim.de/studium/im-studium/studienorganisation/beitraege-und-gebuehren/zweitstudiengebuehren/",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Mannheim · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.uni-mannheim.de/en/academics/before-your-studies/applying/the-a-to-z-of-applying/bachelors-programs-language-requirements/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Mannheim · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.uni-mannheim.de/studium/vor-dem-studium/bewerbung/bewerbung-a-bis-z/sprachkenntnisse-bachelorstudiengaenge/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Mannheim · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.uni-mannheim.de/en/academics/before-your-studies/applying/the-a-to-z-of-applying/masters-programs-admission-criteria/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Stuttgart · admission",
+    "reason": "no_source",
+    "url": "https://www.uni-stuttgart.de/studium/bewerbung/bewerbung-zulassung-einschreibung/",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Stuttgart · costs",
+    "reason": "no_source",
+    "url": "https://www.uni-stuttgart.de/studium/neu-in-stuttgart/finanzen/",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Stuttgart · deadlines",
+    "reason": "no_source",
+    "url": "https://www.uni-stuttgart.de/studium/bewerbung/bewerbung-zulassung-einschreibung/",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "University of Stuttgart · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.uni-stuttgart.de/studium/bewerbung/international-degree/studienkolleg/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Stuttgart · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.uni-stuttgart.de/studium/studienangebot/Biologie-M.Ed.-Lehramt-externer-Studiengang/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Stuttgart · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.uni-stuttgart.de/studium/studienangebot/Biologie-B.A.-Lehramt-externer-Studiengang/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Stuttgart · programmes masters (60) language",
+    "reason": "ambiguous_value",
+    "url": "https://www.uni-stuttgart.de/studium/studienangebot/",
+    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+  },
+  {
+    "label": "University of Twente · admission",
+    "reason": "no_source",
+    "url": "https://www.utwente.nl/en/bms/elan/researchanddevelopment/projects/tell-traject/toelatingseisen/",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Twente · costs",
+    "reason": "no_source",
+    "url": "https://www.utwente.nl/en/education/scholarship-finder/",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "University of Twente · deadlines",
+    "reason": "no_source",
+    "url": "https://www.utwente.nl/en/bms/elan/researchanddevelopment/projects/tell-traject/toelatingseisen/",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "University of Twente · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.utwente.nl/en/education/bachelor/programmes/applied-physics/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Twente · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.utwente.nl/en/bms/cstm/education/phd-programmes/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "University of Twente · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.utwente.nl/en/education/master/programmes/european-studies/",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Utrecht University · admission",
+    "reason": "no_source",
+    "url": "https://www.uu.nl/masters/algemene-informatie/na-je-aanmelding",
+    "detail": "no language requirement we could read on the pages we fetched"
+  },
+  {
+    "label": "Utrecht University · deadlines",
+    "reason": "no_source",
+    "url": "https://www.uu.nl/masters/algemene-informatie/na-je-aanmelding",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "Utrecht University · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.uu.nl/masters",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Utrecht University · programmes bachelors (1) language",
+    "reason": "ambiguous_value",
+    "url": "http://www.uu.nl/bachelors/bacheloropleidingen",
+    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+  },
+  {
+    "label": "Utrecht University · programmes bachelors (1) language",
+    "reason": "ambiguous_value",
+    "url": "https://www.uu.nl/bachelors",
+    "detail": "the list does not say which language it is taught in; the programmes are staged with no language rather than a guess"
+  },
+  {
+    "label": "Vrije Universiteit Amsterdam · costs",
+    "reason": "no_source",
+    "url": "https://vu.nl/nl/onderwijs/meer-over/financien-tussenjaar",
+    "detail": "no fee figure we could read on the pages we fetched"
+  },
+  {
+    "label": "Vrije Universiteit Amsterdam · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://vu.nl/nl/onderwijs/campagne/ontdek-bacheloropleidingen-in-data-analytics-wiskunde-of-ai",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Vrije Universiteit Amsterdam · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://vu.nl/nl/onderwijs/meer-over/tarieven-collegegeld-bacheloropleidingen",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Vrije Universiteit Amsterdam · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://vu.nl/nl/onderwijs/meer-over/deeltijd-masteropleidingen",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Vrije Universiteit Amsterdam · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://vu.nl/nl/onderwijs/meer-over/tarieven-collegegeld-masteropleidingen",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Wageningen University & Research · deadlines",
+    "reason": "no_source",
+    "url": "https://www.wur.nl/en/education/bachelor/application-admission-bachelors/apply-bachelors-programme/language-requirements",
+    "detail": "no application deadline stated on the pages we fetched"
+  },
+  {
+    "label": "Wageningen University & Research · programmes (bachelors)",
+    "reason": "unparseable_page",
+    "url": "https://www.wur.nl/en/education/bachelor/programmes",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Wageningen University & Research · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.wur.nl/en/education/master/masters-management-economics-and-consumer-studies",
+    "detail": "the page is not a programme list we recognise"
+  },
+  {
+    "label": "Wageningen University & Research · programmes (masters)",
+    "reason": "unparseable_page",
+    "url": "https://www.wur.nl/en/education/master/programmes",
+    "detail": "the page is not a programme list we recognise"
   }
 ]
