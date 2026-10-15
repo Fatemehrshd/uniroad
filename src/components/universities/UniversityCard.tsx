@@ -109,6 +109,9 @@ export async function UniversityCard({
             <bdi dir="ltr">
               {formatAmount(program.tuition.amount, program.tuition.currency, locale)} {t("perYear")}
             </bdi>
+            {program.tuitionScope === "university" && (
+              <span className="font-normal text-muted"> · {t("tuitionUniversityWide")}</span>
+            )}
           </p>
         )}
 

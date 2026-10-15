@@ -59,6 +59,15 @@ export const stagedProgramSchema = z
     languages: z.array(z.string().length(2)),
     tuition_amount: z.number().nonnegative().nullable(),
     tuition_currency: z.string().length(3).nullable(),
+    /**
+     * What the tuition figure *is*: `programme` when the university publishes a fee for this
+     * programme, `university` when the figure is the university's published one for that level —
+     * which is the honest answer when a university charges by level (or, in Germany, only a
+     * Semesterbeitrag for every programme). Null when there is no figure at all.
+     */
+    tuition_scope: z.enum(["programme", "university"]).nullable(),
+    /** Why that figure was used, for the reviewer. Not imported: the scope is what the page shows. */
+    tuition_basis: z.string().max(300).nullable(),
     official_url: httpUrlSchema,
     description_en: z.string().max(2000).nullable(),
     source_url: httpUrlSchema,
@@ -66,6 +75,10 @@ export const stagedProgramSchema = z
   .refine(
     (program) => (program.tuition_amount === null) === (program.tuition_currency === null),
     { message: "tuition_amount and tuition_currency must both be set or both be null" },
+  )
+  .refine(
+    (program) => (program.tuition_amount === null) === (program.tuition_scope === null),
+    { message: "a tuition figure must say whether it is the programme's own or the university's" },
   );
 export type StagedProgram = z.infer<typeof stagedProgramSchema>;
 

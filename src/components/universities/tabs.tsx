@@ -129,6 +129,12 @@ export async function ProgramsTab({
                 </li>
               )}
             </ul>
+            {/* A figure the university publishes for the level rather than for this programme is
+                labelled as such: presenting it as this programme's own price would be a claim the
+                university did not make. */}
+            {program.tuition && program.tuitionScope === "university" && (
+              <p className="text-caption text-muted">{t("programs.tuitionUniversityWide")}</p>
+            )}
             {program.description && (
               <p className="text-body text-muted">{program.description}</p>
             )}

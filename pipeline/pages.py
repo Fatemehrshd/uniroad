@@ -19,6 +19,8 @@ fetched. A page we cannot read is a reject with a reason, never a silent gap.
 from __future__ import annotations
 
 import hashlib
+import html as html_module
+import json
 import re
 import urllib.parse
 from dataclasses import dataclass, field
@@ -87,7 +89,13 @@ MAX_PAGES_PER_UNIVERSITY = 15
 #: How many pages one role may claim. Fees is the exception: universities publish tuition in pieces —
 #: a statutory page, an institutional page, a per-programme table — and reading only the first one is
 #: how a single figure ends up standing in for all of them.
-ROLE_PAGE_LIMIT = {"fees": 3, "admission": 2, "language": 2}
+#: A programme role takes two pages on purpose: the overview links the full listing, and the listing
+#: is where a site's structured endpoint usually lives (UvA's "Ontdek alle masters" points at the page
+#: whose element declares `data-urlJSON`).
+ROLE_PAGE_LIMIT = {"masters": 2, "bachelors": 2, "fees": 3, "admission": 2, "language": 2}
+
+#: The roles whose pages may declare a structured list.
+PROGRAMME_ROLES = ("masters", "bachelors")
 
 #: Links worth walking into when a role is still unanswered — the site's own navigation, not guessed
 #: URLs. Delft publishes no fee page in its sitemap and links no `/studiekosten` from the pages we
@@ -107,6 +115,9 @@ class HtmlDocument:
     title: str
     text: str
     links: list[tuple[str, str]] = field(default_factory=list)  # (absolute url, anchor text)
+    #: The page as served. Kept so attributes the parser does not read — `data-urlJSON`, which is how
+    #: a JavaScript list says where its data lives — are still reachable after parsing.
+    markup: str = ""
 
 
 @dataclass
@@ -121,6 +132,8 @@ class Page:
     content_hash: str
     fetched_at: str
     html_file: str
+    #: The file holding this page's structured list, when the site publishes one (§4 Q16).
+    structured_file: str | None = None
 
     def source_row(self) -> dict[str, object]:
         """The shape task T9 turns into a `sources` row (and the phase-3 corpus)."""
@@ -134,6 +147,7 @@ class Page:
             "text": self.text,
             "content_hash": self.content_hash,
             "fetched_at": self.fetched_at,
+            "structured_file": self.structured_file,
         }
 
 
@@ -242,10 +256,91 @@ def parse_html(body: str, url: str) -> HtmlDocument:
         parser.close()
     except Exception:  # html.parser is lenient; a hostile page must not stop the run
         pass
-    return parser.document(url)
+    document = parser.document(url)
+    document.markup = body
+    return document
+
+
+_TAGS = re.compile(r"<[^>]*>")
+
+
+def strip_html(value: str) -> str:
+    """HTML fragments to plain text. The one implementation: `extmetadata` credits and a list
+    endpoint's `lead` both arrive with markup, and neither may reach the database as HTML."""
+    without_tags = _TAGS.sub(" ", value or "")
+    return re.sub(r"\s+", " ", html_module.unescape(without_tags)).strip()
+
+
+def structured_text(items: list[dict[str, Any]]) -> str:
+    """A list endpoint's own words as text, so the corpus holds more than a JavaScript shell.
+
+    UvA's master's page renders to 1,759 characters of navigation; the endpoint behind it carries a
+    title and a description for each of 279 programmes. Storing that text is what makes the page
+    worth searching in phase 3, and it is the university's own prose either way.
+    """
+    blocks: list[str] = []
+    for item in items:
+        title = strip_html(str(item.get("title") or ""))
+        lead = strip_html(str(item.get("lead") or ""))
+        curriculum = strip_html(str(item.get("curriculum") or ""))
+        head = " — ".join(part for part in (title, lead) if part)
+        block = f"{head}\n{curriculum}" if curriculum else head
+        if block.strip():
+            blocks.append(block)
+    return "\n\n".join(blocks)
 
 
 # --- fetching, caching, robots ----------------------------------------------------
+
+
+#: A page that renders its list with JavaScript usually ships the data for it in an attribute —
+#: UvA publishes `data-urlJSON` on the list element. This is §4 Q16's first step: look for the site's
+#: own machine-readable route before deciding a page cannot be read.
+_URL_JSON = re.compile(r"data-urlJSON=[\"']([^\"']+)[\"']", re.IGNORECASE)
+
+
+def json_endpoint(markup: str) -> str | None:
+    """The JSON endpoint a page declares for its list, or `None`. HTML entities are decoded."""
+    match = _URL_JSON.search(markup)
+    if not match:
+        return None
+    return html_module.unescape(match.group(1)).strip() or None
+
+
+def structured_path(endpoint: str) -> Path:
+    digest = hashlib.sha256(endpoint.encode("utf-8")).hexdigest()[:16]
+    return config.RAW_PAGES / f"{digest}.list.json"
+
+
+def fetch_structured(endpoint: str, *, refresh: bool = False) -> list[dict[str, Any]] | None:
+    """The items a site's own list endpoint returns, cached. `None` when it cannot be read.
+
+    Plain JSON over HTTPS, so the standard library reads it — no browser and no scraping. One
+    request, and every fact in it (title, official page, language of instruction, duration) is the
+    university's own statement rather than something inferred from markup.
+    """
+    path = structured_path(endpoint)
+    if path.is_file() and not refresh:
+        _stats["cache"] += 1
+        payload = store.read_json(path)
+        return list(payload.get("items") or [])
+
+    _stats["network"] += 1
+    try:
+        response = polite.request(endpoint, extra_headers={"Accept": "application/json"})
+    except polite.RequestFailed as error:
+        print(f"    list endpoint unreachable: {error.detail}")
+        return None
+
+    try:
+        payload = json.loads(response.text())
+    except ValueError:
+        print("    list endpoint did not return JSON")
+        return None
+
+    items = list(payload.get("items") or []) if isinstance(payload, dict) else []
+    store.write_json(path, {"endpoint": endpoint, "count": len(items), "items": items})
+    return items
 
 
 def _cache_paths(url: str) -> tuple[Path, Path]:
@@ -468,16 +563,30 @@ def _collect_for(
     candidates = rank_links(home, origin)
     pages: list[Page] = []
 
+    #: Every link any fetched page has offered, with its best score for each role. The pool is
+    #: re-ranked from scratch whenever it grows, so a listing page found two levels down can outrank
+    #: whatever the homepage happened to link — which is exactly how UvA's programme listing, and the
+    #: structured endpoint behind it, is reached.
+    scored: dict[str, dict[str, tuple[int, int, int]]] = {role: {} for role in ROLES}
+
     def broaden() -> bool:
-        """Merge the links of everything fetched so far into the candidate pool. True if new ones."""
+        """Re-rank the candidate pool from every page fetched so far. True if anything is new."""
         grew = False
         for document in list(fetched.values()):
             for role, links in rank_links(document, origin).items():
-                known = candidates.setdefault(role, [])
                 for link in links:
-                    if link not in known:
-                        known.append(link)
-                        grew = True
+                    path = urllib.parse.urlsplit(link).path
+                    key = (
+                        -keyword_hits(f"{path}", ROLE_KEYWORDS[role]),
+                        -english_marker(link),
+                        len(path),
+                    )
+                    known = scored[role].get(link)
+                    if known is None or key < known:
+                        scored[role][link] = key
+                        grew = True if known is None else grew
+        for role, links in scored.items():
+            candidates[role] = [link for link, _ in sorted(links.items(), key=lambda item: (item[1], item[0]))]
         return grew
 
     # Each role claims a *different* page. Without this, two roles whose keywords both appear on one
@@ -514,6 +623,21 @@ def _collect_for(
                 )
                 continue
 
+            # A page that renders its list with JavaScript usually declares where the data is. §4 Q16
+            # asks us to look for that route first, so we follow it before writing the page off — and
+            # its words join the page's text, which is otherwise a shell.
+            structured_file: str | None = None
+            text = page.text
+            if role in PROGRAMME_ROLES:
+                endpoint = json_endpoint(page.markup)
+                if endpoint:
+                    items = fetch_structured(endpoint, refresh=refresh)
+                    if items:
+                        structured_file = structured_path(endpoint).name
+                        extra = structured_text(items)
+                        if extra:
+                            text = f"{text}\n\n{extra}"
+
             meta = cached_meta(page.url) or {}
             pages.append(
                 Page(
@@ -521,7 +645,7 @@ def _collect_for(
                     role=role,
                     url=page.url,
                     title=page.title or page.url,
-                    text=page.text,
+                    text=text,
                     content_hash=str(
                         meta.get("content_hash") or content_hash(page.text)
                     ),
@@ -529,6 +653,7 @@ def _collect_for(
                         meta.get("fetched_at", datetime.now(timezone.utc).isoformat(timespec="seconds"))
                     ),
                     html_file=_cache_paths(page.url)[0].name,
+                    structured_file=structured_file,
                 )
             )
             fetched[page.url] = page
@@ -560,6 +685,8 @@ def _collect_for(
                 if hits:
                     ranked.append((-hits, len(path), link))
         return [link for _, _, link in sorted(set(ranked))][:limit]
+
+    broaden()
 
     def still_wanted() -> list[str]:
         """Roles that have not yet claimed all the pages they are allowed."""

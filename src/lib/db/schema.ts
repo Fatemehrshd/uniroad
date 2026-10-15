@@ -58,6 +58,14 @@ export const feedbackRatingEnum = pgEnum("feedback_rating", [
   "not_helpful",
 ]);
 
+/**
+ * What a programme's tuition figure is. `programme` = the university publishes a fee for this
+ * programme; `university` = the figure is its published one for this level (which is how a German
+ * university that charges only a Semesterbeitrag is recorded). An enum rather than free text, like
+ * every other fixed list here, so the database cannot hold a third answer.
+ */
+export const tuitionScopeEnum = pgEnum("tuition_scope", ["programme", "university"]);
+
 // --- shared pieces -------------------------------------------------------------
 
 /**
@@ -210,6 +218,12 @@ export const programs = pgTable(
     tuitionAmount: numeric("tuition_amount", { precision: 10, scale: 2 }),
     tuitionCurrency: char("tuition_currency", { length: 3 }),
     tuitionPeriod: costPeriodEnum("tuition_period"),
+    /**
+     * `programme` = the university publishes a fee for this programme; `university` = the figure is
+     * its published one for this level. The page says which, because a level-wide figure presented as
+     * a programme's own price is a claim the university never made.
+     */
+    tuitionScope: tuitionScopeEnum("tuition_scope"),
     /** The official program page — the link the user clicks. */
     officialUrl: text("official_url").notNull(),
     descriptionEn: text("description_en"),

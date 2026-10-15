@@ -275,6 +275,7 @@ async function loadCards(
         tuitionAmount: programs.tuitionAmount,
         tuitionCurrency: programs.tuitionCurrency,
         tuitionPeriod: programs.tuitionPeriod,
+        tuitionScope: programs.tuitionScope,
         fieldSlug: studyFields.slug,
         fieldNameEn: studyFields.nameEn,
         fieldNameFa: studyFields.nameFa,
@@ -391,6 +392,7 @@ type ProgramRow = {
   tuitionAmount: string | null;
   tuitionCurrency: string | null;
   tuitionPeriod: "year" | "semester" | "month" | "one_time" | null;
+  tuitionScope: "programme" | "university" | null;
   fieldSlug: string;
   fieldNameEn: string;
   fieldNameFa: string;
@@ -443,6 +445,7 @@ function chooseFeaturedProgram(
             period: chosen.tuitionPeriod ?? "year",
           }
         : null,
+    tuitionScope: chosen.tuitionScope ?? null,
   };
 }
 
@@ -517,6 +520,7 @@ export async function getUniversityDetail(
           tuitionAmount: programs.tuitionAmount,
           tuitionCurrency: programs.tuitionCurrency,
           tuitionPeriod: programs.tuitionPeriod,
+        tuitionScope: programs.tuitionScope,
           officialUrl: programs.officialUrl,
           descriptionEn: programs.descriptionEn,
           descriptionFa: programs.descriptionFa,
@@ -644,6 +648,7 @@ export async function getUniversityDetail(
               period: program.tuitionPeriod ?? "year",
             }
           : null,
+      tuitionScope: program.tuitionScope,
       officialUrl: program.officialUrl,
       description: pick(locale, program.descriptionEn, program.descriptionFa),
       trust: {

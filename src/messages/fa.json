@@ -126,7 +126,8 @@
     "deadline": "مهلت:",
     "duration": "{years, number} سال",
     "perYear": "/ سال",
-    "photoCredit": "عکس: {credit}"
+    "photoCredit": "عکس: {credit}",
+    "tuitionUniversityWide": "کلی دانشگاه"
   },
   "University": {
     "breadcrumbHome": "کشف دانشگاه‌ها",
@@ -171,7 +172,8 @@
       "empty": "هنوز جزئیات رشته‌ای برای این دانشگاه نداریم.",
       "duration": "{months, plural, one {# ماه} other {# ماه}}",
       "taughtIn": "آموزش به زبان {languages}",
-      "officialPage": "صفحهٔ رسمی رشته"
+      "officialPage": "صفحهٔ رسمی رشته",
+      "tuitionUniversityWide": "رقم کلی دانشگاه برای این مقطع — در صفحهٔ شهریه بررسی کنید"
     },
     "costs": {
       "title": "هزینه‌ها",

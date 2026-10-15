@@ -28,7 +28,18 @@ from pathlib import Path
 from typing import Any
 
 from . import config, naming, polite, report, store
+#: One implementation of HTML-to-text, in the module that owns HTML handling.
+from .pages import strip_html
 from .wikidata import Institution, load_institutions, select
+
+__all__ = [
+    "classify_licence",
+    "collect",
+    "permitted_label",
+    "read_registry",
+    "strip_html",
+    "write_registry",
+]
 
 API = "https://commons.wikimedia.org/w/api.php"
 #: How many photos one university may end up with. One is enough for the card and the hero; a
@@ -104,17 +115,6 @@ _LICENCE_CATEGORY = re.compile(
 )
 
 
-def strip_html(value: str) -> str:
-    """`extmetadata` values arrive as HTML fragments. We store text, never markup.
-
-    Attribution strings can contain links and entities (`Euku : &amp;`), and the licence requires
-    the credit to be correct, so this keeps the words and drops the tags rather than rendering
-    anything a Commons editor typed.
-    """
-    without_tags = re.sub(r"<[^>]*>", " ", value or "")
-    return re.sub(r"\s+", " ", html.unescape(without_tags)).strip()
-
-
 #: The four permitted families, in either spelling Commons uses — the short tag (`CC BY-SA 4.0`,
 #: what `LicenseShortName` holds), the wordier usage terms (`Creative Commons
 #: Attribution-ShareAlike 4.0`) and the category form (`CC-BY-SA-4.0`). Each captures the
@@ -134,11 +134,11 @@ def permitted_label(token: str) -> str | None:
     """The canonical display name for `token`, or `None` if it is not one of the four permitted
     families.
 
-    Detection and formatting are separate on purpose: this decides whether a string *is* a licence
-    we may use (`Copyrighted free use` is not, however licence-shaped it looks), and the name it
-    returns is the normalised form, so the same licence always reads the same way whatever
-    spelling Commons used. A jurisdiction-specific public-domain tag is stored as the meaning
-    (`Public domain`), because the tag is about where and why, not about what we may do.
+    Detection and formatting are separate on purpose: this decides whether a string *is* a licence we
+    may use (`Copyrighted free use` is not, however licence-shaped it looks), and the name it returns
+    is the normalised form, so the same licence reads the same way whatever spelling Commons used. A
+    jurisdiction-specific public-domain tag is stored as the meaning (`Public domain`), because the
+    tag is about where and why, not about what we may do.
     """
     cleaned = re.sub(r"[\s_]+", " ", token.strip())
 

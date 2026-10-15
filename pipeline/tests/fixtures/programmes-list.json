@@ -1,0 +1,39 @@
+{
+  "endpoint": "https://www.example.edu/_restapi/list-json?uuid=test",
+  "count": 5,
+  "items": [
+    {
+      "title": "Accountancy and Control",
+      "url": "https://www.example.edu/en/masters/accountancy.html?origin=tracking",
+      "programmeLanguage": ["english"],
+      "programmeType": ["masters"],
+      "programmeDuration": "12 maanden",
+      "lead": "<p>How can users rely on the information in financial reports?</p>"
+    },
+    {
+      "title": "Rechtsgeleerdheid",
+      "url": "https://www.example.edu/nl/bachelors/rechten.html",
+      "programmeLanguage": ["dutch"],
+      "programmeType": ["bachelors"],
+      "programmeDuration": "3 jaar"
+    },
+    {
+      "title": "Research Master in Physics",
+      "url": "https://www.example.edu/en/masters/physics.html",
+      "programmeLanguage": ["english"],
+      "programmeType": ["research-masters"],
+      "programmeDuration": "24 months"
+    },
+    {
+      "title": "A minor",
+      "url": "https://www.example.edu/en/minors/a-minor.html",
+      "programmeLanguage": ["english"],
+      "programmeType": ["minor"]
+    },
+    {
+      "title": "No page for this one",
+      "programmeLanguage": ["english"],
+      "programmeType": ["masters"]
+    }
+  ]
+}

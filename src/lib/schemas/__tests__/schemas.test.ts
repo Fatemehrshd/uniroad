@@ -111,6 +111,7 @@ describe("university card", () => {
         durationMonths: 24,
         languages: ["en"],
         tuition: { amount: 22000, currency: "EUR", period: "year" },
+        tuitionScope: "programme",
       },
       nextDeadline: {
         audience: "international",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-14T23:17:58+00:00",
+  "generated_at": "2026-10-15T08:02:03+00:00",
   "count": 3,
   "study_fields": [
     {
@@ -56,11 +56,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/ae/msc-aerospace-engineering",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Applied Geophysics",
@@ -71,11 +73,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/ag/msc-applied-geophysics",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Applied Mathematics",
@@ -86,11 +90,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/am/msc-applied-mathematics",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Applied Physics",
@@ -101,11 +107,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/ap/msc-applied-physics",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Architecture, Urbanism and Building Sciences",
@@ -116,11 +124,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/aubs/msc-architecture-urbanism-and-building-sciences",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc BioMedical Engineering",
@@ -131,11 +141,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/bme/msc-biomedical-engineering",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Chemical Engineering",
@@ -146,11 +158,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/cheme/msc-chemical-engineering",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Civil Engineering",
@@ -161,11 +175,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/ce/msc-civil-engineering",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Complex Systems Engineering and Management",
@@ -176,11 +192,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/cosem/msc-complex-systems-engineering-and-management",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Computer & Embedded Systems Engineering",
@@ -191,11 +209,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/cese/msc-computer-embedded-systems-engineering",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Computer Science",
@@ -206,11 +226,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/cs/msc-computer-science",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Construction Management and Engineering",
@@ -221,11 +243,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/cme/msc-construction-management-and-engineering",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Data Science and Artificial Intelligence Technology",
@@ -236,11 +260,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/dsait/msc-data-science-and-artificial-intelligence-technology",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Design for Interaction",
@@ -251,11 +277,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/dfi/msc-design-for-interaction",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Earth, Climate and Technology",
@@ -266,11 +294,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/ect/msc-earth-climate-and-technology",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Electrical Engineering",
@@ -281,11 +311,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/ee/msc-electrical-engineering",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Engineering and Policy Analysis",
@@ -296,11 +328,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/epa/msc-engineering-and-policy-analysis",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Environmental Engineering",
@@ -311,11 +345,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/enve/msc-environmental-engineering",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Geographical Information Management and Applications",
@@ -326,11 +362,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/sgim/msc-geographical-information-management-and-applications",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Geomatics for the Built Environment",
@@ -341,11 +379,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/gm/msc-geomatics",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Industrial Ecology",
@@ -356,11 +396,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/ie/msc-industrial-ecology",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Integrated Product Design",
@@ -371,11 +413,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/ipd/msc-integrated-product-design",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Life Science and Technology",
@@ -386,11 +430,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/lst/msc-life-science-and-technology",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Management of Technology",
@@ -401,11 +447,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/mot/msc-management-of-technology",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Marine Technology",
@@ -416,11 +464,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/mt/msc-marine-technology",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Materials Science & Engineering",
@@ -431,11 +481,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/mse/msc-materials-science-engineering",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Mechanical Engineering",
@@ -446,11 +498,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/me/msc-mechanical-engineering",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Metropolitan Analysis, Design and Engineering",
@@ -461,11 +515,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/made/msc-metropolitan-analysis-design-and-engineering",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Offshore & Dredging Engineering",
@@ -476,11 +532,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/ode/msc-offshore-dredging-engineering",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Quantum Information Science & Technology",
@@ -491,11 +549,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/qist/msc-quantum-information-science-technology",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Science Education and Communication",
@@ -506,11 +566,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/sec/msc-science-education-and-communication",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Strategic Product Design",
@@ -521,11 +583,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/spd/msc-strategic-product-design",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Sustainable Energy Technology",
@@ -536,11 +600,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/set/msc-sustainable-energy-technology",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Systems & Control",
@@ -551,11 +617,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/sc/msc-systems-control",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Technical Medicine",
@@ -566,11 +634,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/tm/msc-technical-medicine",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         },
         {
           "name_en": "MSc Transport, Infrastructure and Logistics",
@@ -581,11 +651,625 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/til/msc-transport-infrastructure-and-logistics",
           "description_en": null,
-          "source_url": "https://www.tudelft.nl/onderwijs/opleidingen/masters"
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Aerospace Engineering",
+          "degree_level": "master",
+          "field_slug": "mechanical-engineering",
+          "field_name_en": "Mechanical Engineering",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/ae/msc-aerospace-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Applied Geophysics",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/agp/msc-applied-geophysics",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Applied Mathematics",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/am/msc-applied-mathematics",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Applied Physics",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/ap/msc-applied-physics",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Architecture, Urbanism and Building Sciences",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/aubs/msc-architecture-urbanism-and-building-sciences",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc BioMedical Engineering",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/bme/msc-biomedical-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Chemical Engineering",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/cheme/msc-chemical-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Civil Engineering",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/cie/msc-civil-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Complex Systems Engineering and Management",
+          "degree_level": "master",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/cosem/msc-complex-systems-engineering-and-management",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Computer & Embedded Systems Engineering",
+          "degree_level": "master",
+          "field_slug": "computer-science",
+          "field_name_en": "Computer Science",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/cese/msc-computer-embedded-systems-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Computer Science",
+          "degree_level": "master",
+          "field_slug": "computer-science",
+          "field_name_en": "Computer Science",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/cs/msc-computer-science",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Construction Management and Engineering",
+          "degree_level": "master",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/cme/msc-construction-management-and-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Data Science and Artificial Intelligence Technology",
+          "degree_level": "master",
+          "field_slug": "data-science",
+          "field_name_en": "Data Science",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/dsait/msc-data-science-and-artificial-intelligence-technology",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Design for Interaction",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/dfi/msc-design-for-interaction",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Earth, Climate and Technology",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/ect/msc-earth-climate-and-technology",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Electrical Engineering",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/ee/msc-electrical-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Engineering and Policy Analysis",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/epa/msc-engineering-and-policy-analysis",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Environmental Engineering",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/env/msc-environmental-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Geographical Information Management and Applications",
+          "degree_level": "master",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/sgim/msc-geographical-information-management-and-applications",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Geomatics for the Built Environment",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/gm/msc-geomatics",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Industrial Ecology",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/ie/msc-industrial-ecology",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Integrated Product Design",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/ipd/msc-integrated-product-design",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Life Science and Technology",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/lst/msc-life-science-and-technology",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Management of Technology",
+          "degree_level": "master",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/mot/mot",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Marine Technology",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/mt/msc-marine-technology",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Materials Science & Engineering",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/mse/msc-materials-science-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Mechanical Engineering",
+          "degree_level": "master",
+          "field_slug": "mechanical-engineering",
+          "field_name_en": "Mechanical Engineering",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/me/msc-mechanical-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Metropolitan Analysis, Design and Engineering",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/made/msc-metropolitan-analysis-design-and-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Offshore & Dredging Engineering",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/ode/msc-offshore-dredging-engineering",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Quantum Information Science & Technology",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/qist/msc-quantum-information-science-technology",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Science Education and Communication",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/sec/msc-science-education-and-communication",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Strategic Product Design",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/spd/msc-strategic-product-design",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Sustainable Energy Technology",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/set/msc-sustainable-energy-technology",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Systems & Control",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/sc/msc-systems-control",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Technical Medicine",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/tm/msc-technical-medicine",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
+        },
+        {
+          "name_en": "MSc Transport, Infrastructure and Logistics",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 25633.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tudelft.nl/en/education/programmes/masters/til/msc-transport-infrastructure-and-logistics",
+          "description_en": null,
+          "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances"
         }
       ],
       "costs": [
@@ -661,7 +1345,2061 @@
           "height": 960
         }
       ],
-      "programs": [],
+      "programs": [
+        {
+          "name_en": "Accountancy (Accountancy and Control)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/accountancy-and-control-accountancy/accountancy-and-control-accountancy.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Accountancy and Control",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/accountancy-and-control/accountancy-and-control.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Actuarial Science and Risk Analytics",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/actuarial-science-and-risk-analytics/actuarial-science-and-risk-analytics.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Advanced Matter and Energy Physics (Physics and Astronomy)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/physics-and-astronomy-advanced-matter-and-energy-physics/physics-and-astronomy-advanced-matter-and-energy-physics-track---joint-degree-uva-vu.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Advanced Professional Programme Conservation and Restoration of Cultural Heritage",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/advanced-masters/conservation-and-restoration/advanced-professional-programme.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "AI for Health (Medical informatics)",
+          "degree_level": "master",
+          "field_slug": "computer-science",
+          "field_name_en": "Computer Science",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/medical-informatics-ai-for-health/medical-informatics-ai-for-health-track.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "American Studies (Geschiedenis)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/american-studies/american-studies.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Analytical Sciences (Chemistry)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/chemistry-analytical-sciences/analytical-sciences-chemistry.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Applied Anthropology (Cultural and Social Anthropology)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/applied-anthropology-cultural-and-social-anthropology/applied-anthropology-cultural-and-social-anthropology.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Arbeidsrecht",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/arbeidsrecht/arbeidsrecht.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Archaeology (Archeologie)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/archaeology/archaeology.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Archaeology and Heritage (Archeologie - research)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/research-masters/archaeology-and-heritage/archaeology-and-heritage.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Archival and Information Studies (Mediastudies)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 18,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/duale-masters/archival-and-information-studies/archival-and-information-studies-mediastudies.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Art and Performance Research Studies (Kunst- en cultuurwetenschappen - research)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/research-masters/art-and-performance-research-studies/art-and-performance-research-studies.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Artificial Intelligence",
+          "degree_level": "master",
+          "field_slug": "data-science",
+          "field_name_en": "Data Science",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/artificial-intelligence/artificial-intelligence.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Asset Management (Finance)",
+          "degree_level": "master",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/finance-asset-management/finance-asset-management.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Astronomy and Astrophysics (Physics and Astronomy)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/physics-and-astronomy-astronomy-and-astrophysics/physics-and-astronomy-astronomy-and-astrophysics-track---joint-degree-uva-vu.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Banking and Regulation (Finance)",
+          "degree_level": "master",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/finance-banking-and-regulation/finance-banking-and-regulation.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Behavioural Data Science (Psychology)",
+          "degree_level": "master",
+          "field_slug": "data-science",
+          "field_name_en": "Data Science",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/psychology-behavioural-data-science/behavioural-data-science.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Behavioural Economics and Game Theory (Economics)",
+          "degree_level": "master",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/economics-behavioural-economics-and-game-theory/economics-behavioural-economics-and-game-theory.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Big Data Engineering (Computer Science)",
+          "degree_level": "master",
+          "field_slug": "computer-science",
+          "field_name_en": "Computer Science",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/computer-science-big-data-engineering/big-data-engineering.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Bioinformatics and Systems Biology (joint degree UvA/VU)",
+          "degree_level": "master",
+          "field_slug": "computer-science",
+          "field_name_en": "Computer Science",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/bioinformatics-and-systems-biology/bioinformatics-and-systems-biology.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Biological Sciences",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/biological-sciences/biological-sciences.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Biomedical Sciences",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/biomedical-sciences/biomedical-sciences.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Biophysics and Biophotonics (Physics and Astronomy)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/physics-and-astronomy-biophysics-and-biophotonics/physics-and-astronomy-biophysics-and-biophotonics-track---joint-degree-uva-vu.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Boekwetenschap (Erfgoedstudies)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 18,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/duale-masters/boekwetenschap/boekwetenschap.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Brain & Cognition in Society (Psychology)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/psychology-brain-and-cognition-in-society/brain-and-cognition-in-society.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Brain and Cognitive Sciences",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/research-masters/brain-and-cognitive-sciences/brain-and-cognitive-sciences.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Business Administration (MSc)",
+          "degree_level": "master",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/business-administration/business-administration.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Business Analytics and Artificial Intelligence (Data Science and Business Analytics)",
+          "degree_level": "master",
+          "field_slug": "data-science",
+          "field_name_en": "Data Science",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/data-science-and-business-analytics-business-analytics/data-science-and-business-analytics-business-analytics.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Business Economics",
+          "degree_level": "master",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/business-economics/business-economics.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Business Information Technology Management",
+          "degree_level": "master",
+          "field_slug": "computer-science",
+          "field_name_en": "Computer Science",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/business-information-technology-management/business-information-technology-management.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Chemistry (joint degree UvA/VU)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/chemistry/chemistry.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Chemistry of Life (Chemistry)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 24,
+          "languages": [],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/chemistry-chemistry-of-life/chemistry-of-life-chemistry.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Child Development and Education (research)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/research-masters/child-development-and-education-research/child-development-and-education-research.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Classics and Ancient Civilizations",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/classics-and-ancient-civilizations/classics-and-ancient-civilizations.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Coaching & Vitality in Organisations (Psychology)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/psychology-coaching-and-vitality-in-organisations/psychology-coaching-vitality-in-organisations.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Commerciële rechtspraktijk (Privaatrecht)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/privaatrecht-commerciele-rechtspraktijk/commerciele-rechtspraktijk.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Communicatiewetenschap",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/communicatiewetenschap/communicatiewetenschap.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Communication and Information (Communicatie- en informatiewetenschappen)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 18,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/duale-masters/communication-and-information/communication-and-information.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Communication Science (research)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/research-masters/communication-science/communication-science-research-msc.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Comparative Cultural Analysis (Kunst- en cultuurwetenschappen)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/comparative-cultural-analysis-kunst--en-cultuurwetenschappen/comparative-cultural-analysis-kunst--en-cultuurwetenschappen.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Comparative Literature (Literatuurwetenschap)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/comparative-literature-literatuurwetenschap/comparative-literature-literatuurwetenschap.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Comparative Politics (Political Science)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/political-science-comparative-politics/comparative-politics.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Complex Systems and Policy",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/complex-systems-and-policy/complex-systems-and-policy.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Computational Science (joint degree UvA/VU)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/computational-science/computational-science.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Computer Science (joint degree UvA/VU)",
+          "degree_level": "master",
+          "field_slug": "computer-science",
+          "field_name_en": "Computer Science",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/computer-science/computer-science.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Computer Science: Software Engineering and Green IT",
+          "degree_level": "master",
+          "field_slug": "computer-science",
+          "field_name_en": "Computer Science",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/computer-science-software-engineering-and-green-it/software-engineering-and-green-it.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Computer Systems and Infrastructure (Computer Science)",
+          "degree_level": "master",
+          "field_slug": "computer-science",
+          "field_name_en": "Computer Science",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/computer-science-computer-systems-and-infrastructure/computer-systems-and-infrastructure-computer-science.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Conflict Resolution and Governance",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/conflict-resolution-and-governance/conflict-resolution-and-governance.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Conservation and Restoration of Cultural Heritage",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 26000.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "programme",
+          "tuition_basis": "published for this programme",
+          "official_url": "https://www.uva.nl/programmas/masters/conservation-and-restoration-of-cultural-heritage/conservation-and-restoration-of-cultural-heritage.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Consultancy & Organisational Development (Psychology)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/psychology-consultancy-organisational-development/psychology-consultancy-organisational-development.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Consumer Marketing (Business Administration)",
+          "degree_level": "master",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/business-administration-consumer-marketing/business-administration-consumer-marketing.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Control (Accountancy and Control)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/accountancy-and-control-control/accountancy-and-control-control.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Corporate Communication (Communication Science)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/communication-science-corporate-communication/corporate-communication.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Corporate Finance (Finance)",
+          "degree_level": "master",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/finance-corporate-finance/finance-corporate-finance.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Cultural Analysis (Kunst- en cultuurwetenschappen - research)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 24,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/research-masters/cultural-analysis/cultural-analysis.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Cultural and Social Anthropology",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/cultural-and-social-anthropology/cultural-and-social-anthropology.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Cultural Data & AI (Mediastudies)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/programmas/masters/cultural-data--ai-mediastudies/cultural-data-and-artificial-intelligence-mediastudies.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Cultural Psychology (Psychology)",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 12,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21300.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.uva.nl/shared-content/programmas/en/masters/psychology-cultural-psychology/psychology-cultural-psychology.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Actuarial Science",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "en",
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/actuarial-science/actuarial-science.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Arabische taal en cultuur",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/arabische-taal-en-cultuur/arabische-taal-en-cultuur.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Archeologie (joint degree)",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "en",
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/archeologie/archeologie.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Artificial Intelligence (Kunstmatige intelligentie)",
+          "degree_level": "bachelor",
+          "field_slug": "data-science",
+          "field_name_en": "Data Science",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/kunstmatige-intelligentie/kunstmatige-intelligentie.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Biologie",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/biologie/biologie.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Biomedische wetenschappen",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/bio-medische-wetenschappen/bio%E2%80%93medische-wetenschappen.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Business Administration",
+          "degree_level": "bachelor",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": 36,
+          "languages": [
+            "en",
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/business-administration-bedrijfskunde/business-administration-bedrijfskunde.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Business Analytics",
+          "degree_level": "bachelor",
+          "field_slug": "data-science",
+          "field_name_en": "Data Science",
+          "duration_months": 36,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/business-analytics/business-analytics.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Bèta-gamma (Natural and Social Sciences)",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/beta-gamma/beta-gamma.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Cognition, Language and Communication",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/cognition-language-and-communication/cognition-language-and-communication.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Communicatiewetenschap",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "en",
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/communicatiewetenschap/communicatiewetenschap.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Computational Social Science",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21240.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "programme",
+          "tuition_basis": "published for this programme",
+          "official_url": "https://www.uva.nl/programmas/bachelors/computational-social-science-data-en-sociale-wetenschap/computational-social-science-data-en-sociale-wetenschap.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Culturele antropologie en ontwikkelingssociologie",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "en",
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/culturele-antropologie-en-ontwikkelingssociologie/antropologie.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Duitslandstudies",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/duitslandstudies/duitslandstudies.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Econometrics and Data Science",
+          "degree_level": "bachelor",
+          "field_slug": "data-science",
+          "field_name_en": "Data Science",
+          "duration_months": 36,
+          "languages": [
+            "en",
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/econometrics-and-data-science/econometrics-and-data-science.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Economics and Business Economics",
+          "degree_level": "bachelor",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": 36,
+          "languages": [
+            "en",
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/economics-business-economics/economics-business-economics.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "English Language and Culture",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/english-language-and-culture/english-language-and-culture.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Europese studies",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "en",
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/europese-studies/europese-studies.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Filosofie",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/filosofie/filosofie.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Fiscaal Recht",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/fiscaal-recht/fiscaal-recht.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Fiscale Economie",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/fiscale-economie/fiscale-economie.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Franse taal en cultuur",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/franse-taal-en-cultuur/franse-taal-en-cultuur.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Future Planet Studies",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/future-planet-studies/future-planet-studies.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Geneeskunde",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 34500.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "programme",
+          "tuition_basis": "published for this programme",
+          "official_url": "https://www.uva.nl/programmas/bachelors/geneeskunde/geneeskunde.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Geschiedenis",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/geschiedenis/geschiedenis.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Global Arts, Culture and Politics",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "en",
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/global-arts-culture-and-politics/global-arts-culture-and-politics.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Griekse en Latijnse taal en cultuur (joint degree)",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/griekse-en-latijnse-taal-en-cultuur/griekse-en-latijnse-taal-en-cultuur.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Hebreeuwse taal en cultuur",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/hebreeuwse-taal-en-cultuur/hebreeuwse-taal-en-cultuur.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Informatica",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/informatica/informatica.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Information Science (Informatiekunde)",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/informatiekunde/informatiekunde.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Interdisciplinaire sociale wetenschap",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/interdisciplinaire-sociale-wetenschap/interdisciplinaire-sociale-wetenschap.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Italië studies",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/italiaanse-taal-en-cultuur/italie-studies.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Kunstgeschiedenis",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/kunstgeschiedenis/kunstgeschiedenis.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Liberal Arts and Sciences (Amsterdam University College)",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/liberal-arts-and-sciences/liberal-arts-and-sciences.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Linguistics (Taalwetenschap)",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/linguistics-taalwetenschap/linguistics.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Literary and Cultural Analysis (Literatuurwetenschap)",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/literary-and-cultural-analysis/lca.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Media and Information",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/media-and-information/media-and-information.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Media en cultuur",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "en",
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/media-en-cultuur/media-en-cultuur.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Medische informatiekunde",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 21700.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "programme",
+          "tuition_basis": "published for this programme",
+          "official_url": "https://www.uva.nl/programmas/bachelors/medische-informatiekunde/medische-informatiekunde.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Muziekwetenschap",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/muziekwetenschap/muziekwetenschap.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Natuur- en Sterrenkunde (joint degree)",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/natuur--en-sterrenkunde/natuur--en-sterrenkunde.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Nederlandse taal en cultuur",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/nederlandse-taal-en-cultuur/nederlandse-taal-en-cultuur.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Nieuwgriekse taal en cultuur",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/nieuwgriekse-taal-en-cultuur/nieuwgriekse-taal-en-cultuur.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Onderwijswetenschappen",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/onderwijswetenschappen/onderwijswetenschappen.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Oudheidwetenschappen (joint degree)",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "en",
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/oudheidwetenschappen/oudheidwetenschappen.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Pedagogische wetenschappen",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/pedagogische-wetenschappen/pedagogische-wetenschappen.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Politicologie",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "en",
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/politicologie/politicologie.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Politics, Psychology, Law and Economics (PPLE)",
+          "degree_level": "bachelor",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": 36,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 19200.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "programme",
+          "tuition_basis": "published for this programme",
+          "official_url": "https://www.uva.nl/programmas/bachelors/politics-psychology-law-and-economics/politics-psychology-law-and-economics.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Psychobiologie",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/psychobiologie/psychobiologie.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Psychologie",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "en",
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/psychologie/psychologie.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Rechtsgeleerdheid",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/rechtsgeleerdheid/rechtsgeleerdheid.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Religiewetenschappen",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/religiewetenschappen/religiewetenschappen.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Scandinavië studies",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/scandinavische-talen-en-culturen/scandinavie-studies.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Scheikunde (joint degree)",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/scheikunde/scheikunde.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Science, Technology & Innovation",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/science-technology-and-innovation/science-technology-and-innovation.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Sign Language Linguistics (Taalwetenschap)",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/sign-language-linguistics-taalwetenschap/sign-language-linguistics-taalwetenschap.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Slavische talen en culturen",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/slavische-talen-en-culturen/russische-en-slavische-studies.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Sociale geografie en Planologie",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "en",
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/sociale-geografie-en-planologie/sociale-geografie-en-planologie.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Sociologie",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "en",
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/sociologie/sociologie.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        },
+        {
+          "name_en": "Spaanse en Latijns-Amerikaanse studies",
+          "degree_level": "bachelor",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": 36,
+          "languages": [
+            "nl"
+          ],
+          "tuition_amount": 17600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
+          "official_url": "https://www.uva.nl/programmas/bachelors/spaanse-en-latijns-amerikaanse-studies/spaanse-en-latijns-amerikaanse-studies.html",
+          "description_en": null,
+          "source_url": "https://www.uva.nl/onderwijs/praktische-informatie/collegegeld/collegegeld.html"
+        }
+      ],
       "costs": [
         {
           "audience": "domestic",
@@ -745,11 +3483,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 21700.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tue.nl/en/education/graduate-school/master-architecture-building-and-planning",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/master-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Master Automotive Technology",
@@ -760,11 +3500,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 21700.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tue.nl/en/education/graduate-school/master-automotive-technology",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/master-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Master Chemical Engineering",
@@ -775,11 +3517,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 21700.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tue.nl/en/education/graduate-school/master-chemical-engineering",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/master-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Master Construction Management and Engineering",
@@ -790,11 +3534,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 21700.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tue.nl/en/education/graduate-school/master-construction-management-and-engineering",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/master-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Master Data Science and Artificial Intelligence",
@@ -805,11 +3551,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 21700.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tue.nl/en/education/graduate-school/master-data-science-and-artificial-intelligence",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/master-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Master Embedded Systems",
@@ -820,11 +3568,115 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 21700.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
           "official_url": "https://www.tue.nl/en/education/graduate-school/master-embedded-systems",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/master-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
+        },
+        {
+          "name_en": "Master Human-Technology Interaction Includes 4 tracks",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21700.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tue.nl/en/education/graduate-school/master-human-technology-interaction",
+          "description_en": null,
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
+        },
+        {
+          "name_en": "Master Industrial Design",
+          "degree_level": "master",
+          "field_slug": "mechanical-engineering",
+          "field_name_en": "Mechanical Engineering",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21700.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tue.nl/en/education/graduate-school/master-industrial-design",
+          "description_en": null,
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
+        },
+        {
+          "name_en": "Master Innovation Management Includes 5 tracks",
+          "degree_level": "master",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21700.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tue.nl/en/education/graduate-school/master-innovation-management",
+          "description_en": null,
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
+        },
+        {
+          "name_en": "Master Innovation Sciences",
+          "degree_level": "master",
+          "field_slug": "other",
+          "field_name_en": "Other fields of study",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21700.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tue.nl/en/education/graduate-school/master-innovation-sciences",
+          "description_en": null,
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
+        },
+        {
+          "name_en": "Master Operations Management and Logistics Includes 4 tracks",
+          "degree_level": "master",
+          "field_slug": "business-administration",
+          "field_name_en": "Business Administration",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21700.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tue.nl/en/education/graduate-school/master-operations-management-and-logistics",
+          "description_en": null,
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
+        },
+        {
+          "name_en": "Master Systems and Control",
+          "degree_level": "master",
+          "field_slug": "mechanical-engineering",
+          "field_name_en": "Mechanical Engineering",
+          "duration_months": null,
+          "languages": [
+            "en"
+          ],
+          "tuition_amount": 21700.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU master's programme — Tuition (non-EU master's), per year",
+          "official_url": "https://www.tue.nl/en/education/graduate-school/master-systems-and-control",
+          "description_en": null,
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Bachelor Applied Mathematics",
@@ -835,11 +3687,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 18600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
           "official_url": "https://www.tue.nl/en/education/bachelor-college/bachelor-applied-mathematics",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/bachelor-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Bachelor Applied Physics",
@@ -850,11 +3704,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 18600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
           "official_url": "https://www.tue.nl/en/education/bachelor-college/bachelor-applied-physics",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/bachelor-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Program with selection Bachelor Architecture, Urbanism and Building Sciences",
@@ -865,11 +3721,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 18600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
           "official_url": "https://www.tue.nl/en/education/bachelor-college/bachelor-architecture-urbanism-and-building-sciences",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/bachelor-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Bachelor Automotive Technology",
@@ -880,11 +3738,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 18600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
           "official_url": "https://www.tue.nl/en/education/bachelor-college/bachelor-automotive-technology",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/bachelor-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Bachelor Biomedical Engineering",
@@ -895,11 +3755,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 18600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
           "official_url": "https://www.tue.nl/en/education/bachelor-college/bachelor-biomedical-engineering",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/bachelor-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "track - Program with selection Bachelor Chemical Engineering and Chemistry",
@@ -910,11 +3772,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 18600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
           "official_url": "https://www.tue.nl/en/education/bachelor-college/bachelor-chemical-engineering-and-chemistry",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/bachelor-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Program with selection Bachelor Computer Science and Engineering",
@@ -925,11 +3789,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 18600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
           "official_url": "https://www.tue.nl/en/education/bachelor-college/bachelor-computer-science-and-engineering",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/bachelor-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Bachelor Data Science",
@@ -940,11 +3806,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 18600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
           "official_url": "https://www.tue.nl/en/education/bachelor-college/bachelor-data-science",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/bachelor-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Bachelor Electrical Engineering",
@@ -955,11 +3823,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 18600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
           "official_url": "https://www.tue.nl/en/education/bachelor-college/bachelor-electrical-engineering",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/bachelor-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Bachelor Industrial Design",
@@ -970,11 +3840,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 18600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
           "official_url": "https://www.tue.nl/en/education/bachelor-college/bachelor-industrial-design",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/bachelor-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Bachelor Industrial Engineering",
@@ -985,11 +3857,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 18600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
           "official_url": "https://www.tue.nl/en/education/bachelor-college/bachelor-industrial-engineering",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/bachelor-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Program with selection Bachelor Mechanical Engineering",
@@ -1000,11 +3874,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 18600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
           "official_url": "https://www.tue.nl/en/education/bachelor-college/bachelor-mechanical-engineering",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/bachelor-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Bachelor Medical Sciences and Technology",
@@ -1015,11 +3891,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 18600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
           "official_url": "https://www.tue.nl/en/education/bachelor-college/bachelor-medical-sciences-and-technology",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/bachelor-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Bachelor Psychology & Technology",
@@ -1030,11 +3908,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 18600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
           "official_url": "https://www.tue.nl/en/education/bachelor-college/bachelor-psychology-technology",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/bachelor-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Bilingual track Bachelor Scheikundige Technologie",
@@ -1045,11 +3925,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 18600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
           "official_url": "https://www.tue.nl/en/education/bachelor-college/bachelor-scheikundige-technologie",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/bachelor-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         },
         {
           "name_en": "Bachelor Sustainable Innovation",
@@ -1060,11 +3942,13 @@
           "languages": [
             "en"
           ],
-          "tuition_amount": null,
-          "tuition_currency": null,
+          "tuition_amount": 18600.0,
+          "tuition_currency": "EUR",
+          "tuition_scope": "university",
+          "tuition_basis": "university-wide figure for a non-EU bachelor's programme — Tuition (non-EU bachelor's), per year",
           "official_url": "https://www.tue.nl/en/education/bachelor-college/bachelor-sustainable-innovation",
           "description_en": null,
-          "source_url": "https://www.tue.nl/en/education/degree-programs/bachelor-programs"
+          "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee"
         }
       ],
       "costs": [

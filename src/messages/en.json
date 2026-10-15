@@ -126,7 +126,8 @@
     "deadline": "Deadline:",
     "duration": "{years, number} years",
     "perYear": "/ year",
-    "photoCredit": "Photo: {credit}"
+    "photoCredit": "Photo: {credit}",
+    "tuitionUniversityWide": "university-wide"
   },
   "University": {
     "breadcrumbHome": "Discover",
@@ -171,7 +172,8 @@
       "empty": "No program details for this university yet.",
       "duration": "{months, plural, one {# month} other {# months}}",
       "taughtIn": "Taught in {languages}",
-      "officialPage": "Official program page"
+      "officialPage": "Official program page",
+      "tuitionUniversityWide": "University-wide figure for this level — confirm it on the fees page"
     },
     "costs": {
       "title": "Costs",

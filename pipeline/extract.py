@@ -22,7 +22,7 @@ What comes from where:
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any
 
@@ -302,6 +302,76 @@ class Programme:
     name_en: str
     degree_level: str
     official_url: str
+    #: ISO 639-1 codes the source states, or empty when it states none.
+    languages: list[str] = field(default_factory=list)
+    duration_months: int | None = None
+
+
+#: How a site names the language of instruction, and how a site names the level. Both are the
+#: source's own vocabulary, so the mappings are the whole translation between them and us.
+STRUCTURED_LANGUAGES = {"english": "en", "dutch": "nl", "german": "de", "engels": "en", "nederlands": "nl"}
+_DURATION = re.compile(r"(\d+)\s*(maanden|maand|months|month|jaar|jaren|years|year|weken|weeks)", re.I)
+
+
+def parse_duration(value: str) -> int | None:
+    """`"12 maanden"` → 12, `"2 jaar"` → 24. `None` when the unit is one we do not know."""
+    match = _DURATION.search(value or "")
+    if not match:
+        return None
+    number = int(match.group(1))
+    unit = match.group(2).lower()
+    if unit.startswith(("jaar", "year")):
+        return number * 12
+    if unit.startswith(("week",)):
+        return None  # a duration in weeks is not a programme length we report in months
+    return number
+
+
+def structured_level(item: dict[str, Any]) -> str | None:
+    """The degree level a structured item declares: `masters` → `master`, `minor` → nothing."""
+    for value in item.get("programmeType") or []:
+        text = str(value).lower()
+        if "bachelor" in text:
+            return "bachelor"
+        if "master" in text:
+            return "master"
+    return None
+
+
+def programmes_from_structured(items: list[dict[str, Any]]) -> list[Programme]:
+    """Programme rows from a site's own list endpoint.
+
+    The strongest source this phase has: the university states each programme's title, its official
+    page, the language it is taught in and how long it lasts, so nothing here is inferred from markup.
+    An item without a title, an http URL or a level we recognise is skipped.
+    """
+    found: list[Programme] = []
+    seen: set[str] = set()
+
+    for item in items:
+        title = re.sub(r"\s+", " ", str(item.get("title") or "")).strip()
+        url = str(item.get("url") or "").split("?")[0].strip()  # the tracking query is not part of it
+        level = structured_level(item)
+        if not title or not url.startswith("https://") or level is None or url in seen:
+            continue
+        seen.add(url)
+
+        languages = [
+            STRUCTURED_LANGUAGES[str(code).lower()]
+            for code in (item.get("programmeLanguage") or [])
+            if str(code).lower() in STRUCTURED_LANGUAGES
+        ]
+        found.append(
+            Programme(
+                name_en=title,
+                degree_level=level,
+                official_url=url,
+                languages=sorted(set(languages)),
+                duration_months=parse_duration(str(item.get("programmeDuration") or "")),
+            )
+        )
+
+    return found[:MAX_PROGRAMMES_PER_UNIVERSITY]
 
 
 def meaningful_words(title: str) -> list[str]:
@@ -646,6 +716,35 @@ def programme_fee_core(name: str) -> str:
 #: How far back to look for the level word that belongs to a programme's name.
 LEVEL_BEFORE = 30
 
+#: The section a fee *table* belongs to. UvA's page carries several: the statutory fee, the
+#: institutional fee for a second Dutch degree, and the institutional fee for non-EU students — and
+#: the same programme appears in more than one with different figures. A programme's fee is therefore
+#: read only from the non-EU section, which is the one that prices the applicant this product serves;
+#: a programme the page does not price there gets no fee rather than another cohort's.
+_DOMESTIC_SECTION = re.compile(
+    r"(?:wettelijk\s+collegegeld|statutory\s+(?:tuition\s+)?fee|tweede\s+of\s+volgende|second\s+degree)",
+    re.IGNORECASE,
+)
+
+#: What may not stand between a programme's name and its figure, and what may not stand just before
+#: the name. UvA lists fees per faculty and per cohort, so the text between a name and the next
+#: number can contain the *next* section's heading: `Faculteit der Geneeskunde Instellingscollegegeld
+#: tweede of volgende Nederlandse studie Bachelor Master € 31.400` — reading €31,400 as Geneeskunde's
+#: fee published the second-Dutch-degree rate, and the name matched a faculty heading rather than a
+#: row. Both are guarded here.
+_FEE_BARRIER = re.compile(
+    r"(?:instellingscollegegeld|wettelijk\s+collegegeld|statutory|tweede\s+of\s+volgende|"
+    r"faculteit|faculty|second\s+degree|vooropleiding)",
+    re.IGNORECASE,
+)
+_HEADING_BEFORE = re.compile(
+    r"(?:faculteit|faculty|school|institute|department|afdeling)\s+(?:of\s+|der\s+|van\s+)?$",
+    re.IGNORECASE,
+)
+
+#: A programme's own figure sits right beside it; a longer reach crosses into another section.
+PROGRAMME_FEE_DISTANCE = 45
+
 
 def level_before(text: str, index: int) -> str | None:
     """The degree level written just before `index`, or `None` when none is.
@@ -661,6 +760,24 @@ def level_before(text: str, index: int) -> str | None:
     if _LEVEL_WORDS["bachelor"].search(window):
         return "bachelor"
     return None
+
+
+def _in_non_eu_section(text: str, index: int) -> bool:
+    """Whether `index` sits in the part of a fee page that prices non-EU students.
+
+    Whichever section heading is nearest above decides: `Instellingscollegegeld voor niet EER
+    studenten` means yes, `Wettelijk collegegeld` or `tweede of volgende Nederlandse studie` means no.
+    """
+    before = text[:index]
+    non_eu = None
+    for match in _AUDIENCE_PHRASE.finditer(before):
+        non_eu = match.start()
+    if non_eu is None:
+        return False
+    domestic = None
+    for match in _DOMESTIC_SECTION.finditer(before):
+        domestic = match.start()
+    return domestic is None or domestic < non_eu
 
 
 def find_programme_tuition(
@@ -684,16 +801,27 @@ def find_programme_tuition(
         if level is not None and level_before(text, match.start()) not in (None, level):
             continue
 
+        # …and a figure under another cohort's heading is not this programme's fee.
+        if not _in_non_eu_section(text, match.start()):
+            continue
+        # …and a name inside a faculty heading is not a programme row.
+        if _HEADING_BEFORE.search(text[max(0, match.start() - 30) : match.start()]):
+            continue
+
         start, end = _clause_bounds(text, match.start())
         for amount, currency, position in amounts_with_positions(text[start:end]):
             absolute = start + position
-            if absolute < match.end() or absolute - match.end() > MAX_ROW_DISTANCE:
+            if absolute < match.end() or absolute - match.end() > PROGRAMME_FEE_DISTANCE:
                 continue
             if amount < minimum:
                 continue
+            between = text[match.end() : absolute]
             # Refuse a figure that a condition sits in front of: the price of a degree is what the
             # university charges for it, not what one cohort pays under an exception.
-            if COHORT_CONDITION.search(text[match.end() : absolute]):
+            if COHORT_CONDITION.search(between):
+                continue
+            # …or that a section heading sits in front of.
+            if _FEE_BARRIER.search(between):
                 continue
             return amount, currency, _clause_text(text, match.start())
     return None
@@ -788,17 +916,21 @@ def build_university(
     for page in programme_pages:
         from .pages import parse_html
 
-        document = parse_html(str(page.get("html", "")), str(page["url"]))
-        # The page's own language, when it states one. Empty is a real answer: the programme's name
-        # and its official page are facts we read, and the language of instruction is a fact we may
-        # not have — so the programme is staged with no language rather than one we assumed.
-        languages = page_language(str(page["url"]), str(page.get("text", "")))
+        # A site that publishes its list as data is read as data. Otherwise the page's markup is
+        # read for links, and the page's own language — when it states one — labels them. Empty is a
+        # real answer: the name and the official page are facts we read, the language of instruction
+        # is a separate fact we may not have, and a programme is staged with no language rather than
+        # one we assumed.
+        languages: list[str] = []
+        items = structured_items(page)
+        if items:
+            found = programmes_from_structured(items)
+        else:
+            document = parse_html(str(page.get("html", "")), str(page["url"]))
+            languages = page_language(str(page["url"]), str(page.get("text", "")))
+            found = find_programmes(document, institution.website_url)
 
-        found = [
-            programme
-            for programme in find_programmes(document, institution.website_url)
-            if programme.official_url not in seen_urls
-        ]
+        found = [programme for programme in found if programme.official_url not in seen_urls]
         for programme in found:
             field_slug = classify_field(programme.name_en)
             seen_urls.add(programme.official_url)
@@ -828,11 +960,21 @@ def build_university(
                     "degree_level": programme.degree_level,
                     "field_slug": field_slug,
                     "field_name_en": FIELD_NAMES[field_slug],
-                    "duration_months": None,
-                    "languages": languages,
+                    "duration_months": programme.duration_months,
+                    # The programme's own language when the source states it, else the page's.
+                    "languages": programme.languages or languages,
                     "tuition_amount": tuition_amount,
                     "tuition_currency": tuition_currency,
+                    # What the figure is: the programme's own published fee, or the university's
+                    # figure for its level. The scope travels to the page so a reader is told which,
+                    # and `tuition_basis` records the reason for whoever reviews the staging.
+                    "tuition_scope": "programme" if tuition_amount else None,
+                    "tuition_basis": "published for this programme" if tuition_amount else None,
                     "official_url": programme.official_url,
+                    # Left empty on purpose: a list endpoint's `lead` is real prose, but a displayed
+                    # field has to exist in both languages and translating 118 of them is not this
+                    # phase's work. The words are not thrown away — they are in the corpus, which is
+                    # where phase 3 looks.
                     "description_en": None,
                     "source_url": tuition_source if tuition_amount else str(page["url"]),
                 }
@@ -949,6 +1091,45 @@ def build_university(
                 )
                 break
 
+    # --- a programme's tuition ------------------------------------------------------
+    # A university that does not price a programme on its own still publishes what it charges for
+    # that level — and a German university charges only a Semesterbeitrag whatever the programme.
+    # The review's rule: search for the programme's own figure first, and if there is none, use the
+    # university's published one **and say so**, so the claim carries its reason and its page.
+    level_rows = {
+        cost["label_en"]: cost
+        for cost in costs
+        if cost["category"] == "tuition"
+    }
+    for program in programs:
+        if program["tuition_amount"] is not None:
+            continue
+
+        level_label = (
+            "Tuition (non-EU master's), per year"
+            if program["degree_level"] == "master"
+            else "Tuition (non-EU bachelor's), per year"
+        )
+        row = level_rows.get(level_label)
+        basis = f"university-wide figure for a non-EU {program['degree_level']}'s programme"
+        if row is None:
+            # No non-EU figure published — a university that charges everyone the same (a German
+            # Semesterbeitrag, or the statutory fee) has only this one, and it is the general tuition.
+            row = level_rows.get("Tuition (statutory), per year")
+            basis = "university-wide figure every student pays"
+        if row is None:
+            continue
+
+        program["tuition_amount"] = row["amount"]
+        program["tuition_currency"] = row["currency"]
+        program["source_url"] = row["source_url"]
+        program["tuition_scope"] = "university"
+        program["tuition_basis"] = f"{basis} — {row['label_en']}"
+        record.note(
+            f"{program['name_en']}: no published fee of its own; used the "
+            f"{basis} ({row['amount']:g} {row['currency']}) from {row['source_url']}"
+        )
+
     if costs:
         record.found(f"costs ({len(costs)})", str(costs[0]["source_url"]))
     else:
@@ -1059,6 +1240,22 @@ def staged_page(page: dict[str, Any]) -> dict[str, Any]:
     html_path, _ = _cache_paths(str(page["url"]))
     body = html_path.read_text(encoding="utf-8", errors="replace") if html_path.is_file() else ""
     return {**page, "html": body}
+
+
+def structured_items(page: dict[str, Any]) -> list[dict[str, Any]]:
+    """The items behind a page, when the site published its list as data (§4 Q16).
+
+    UvA's master's overview renders to a JavaScript shell but declares `data-urlJSON`; the endpoint
+    behind it answers with 279 programmes, each carrying its own title, page, language and duration.
+    Reading that instead of the markup is both more accurate and the site's own intended route.
+    """
+    name = page.get("structured_file")
+    if not name:
+        return []
+    path = config.RAW_PAGES / str(name)
+    if not path.is_file():
+        return []
+    return list(store.read_json(path).get("items") or [])
 
 
 def load_pages_for(qid: str) -> list[dict[str, Any]]:

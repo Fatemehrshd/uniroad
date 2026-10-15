@@ -83,6 +83,12 @@ export const programSchema = z.object({
    */
   languages: z.array(z.string().length(2)),
   tuition: tuitionSchema.nullable(), // null = not published, never invented
+  /**
+   * Whether `tuition` is the programme's own published fee or the university's published figure for
+   * that level. The page prints the difference, because presenting a level-wide figure as the price
+   * of this programme would be a claim the university did not make.
+   */
+  tuitionScope: z.enum(["programme", "university"]).nullable(),
   officialUrl: httpUrlSchema, // the official program page
   description: z.string().max(2000).nullable(),
   trust: trustSchema,
@@ -141,6 +147,8 @@ export const cardProgramSchema = z.object({
   durationMonths: z.int().positive().nullable(),
   languages: z.array(z.string().length(2)),
   tuition: tuitionSchema.nullable(),
+  /** Whether that figure is the programme's own or the university's for this level. */
+  tuitionScope: z.enum(["programme", "university"]).nullable(),
 });
 export type CardProgram = z.infer<typeof cardProgramSchema>;
 

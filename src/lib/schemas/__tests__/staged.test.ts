@@ -122,6 +122,16 @@ describe("rules the file itself has to keep", () => {
     expect(stagedUniversitySchema.safeParse(university).success).toBe(false);
   });
 
+  it("refuses a tuition figure that does not say whose it is", () => {
+    // A figure is either the programme's own published fee or the university's for its level; a
+    // number that claims neither would reach the page as if the university had priced the programme.
+    const university = firstUniversity();
+    const programs = university.programs as Record<string, unknown>[];
+    if (programs.length === 0) return;
+    programs[0] = { ...programs[0], tuition_amount: 21700, tuition_currency: "EUR", tuition_scope: null };
+    expect(stagedUniversitySchema.safeParse(university).success).toBe(false);
+  });
+
   it("refuses a wikidata id that is not a QID", () => {
     const broken = { ...firstUniversity(), wikidata_id: "delft" };
     expect(stagedUniversitySchema.safeParse(broken).success).toBe(false);

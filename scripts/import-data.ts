@@ -341,6 +341,7 @@ async function main() {
           tuitionAmount: program.tuition_amount === null ? null : program.tuition_amount.toFixed(2),
           tuitionCurrency: program.tuition_currency,
           tuitionPeriod: program.tuition_amount === null ? null : "year",
+          tuitionScope: program.tuition_scope,
           officialUrl: program.official_url,
           descriptionEn: program.description_en,
           descriptionFa: program.description_en ? persian.translations[sha256(program.description_en)]! : null,

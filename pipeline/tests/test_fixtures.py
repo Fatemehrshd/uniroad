@@ -182,5 +182,67 @@ class ProgrammeFees(unittest.TestCase):
         self.assertIsNone(extract.find_programme_tuition("Master Computational Science € 23.600", "MSc Computer Science"))
 
 
+class StructuredLists(unittest.TestCase):
+    """A university that publishes its catalogue as data — UvA does, behind its JavaScript list.
+
+    §4 Q16's first step: the site's own machine-readable route, read before deciding a page cannot be
+    read. It is also the better source, because the language of instruction and the duration come from
+    the university rather than from markup.
+    """
+
+    def setUp(self) -> None:
+        import json
+
+        payload = json.loads((FIXTURES / "programmes-list.json").read_text(encoding="utf-8"))
+        self.programmes = extract.programmes_from_structured(payload["items"])
+
+    def test_each_item_becomes_a_programme_with_the_universitys_own_facts(self) -> None:
+        by_name = {programme.name_en: programme for programme in self.programmes}
+        accountancy = by_name["Accountancy and Control"]
+        self.assertEqual(accountancy.degree_level, "master")
+        self.assertEqual(accountancy.languages, ["en"])
+        self.assertEqual(accountancy.duration_months, 12)
+        self.assertEqual(accountancy.official_url, "https://www.example.edu/en/masters/accountancy.html")
+
+    def test_the_tracking_query_is_not_part_of_the_official_page(self) -> None:
+        for programme in self.programmes:
+            self.assertNotIn("origin=", programme.official_url)
+
+    def test_a_doctoral_or_non_degree_item_is_skipped(self) -> None:
+        # `minor` is not a degree programme, and an item with no page cannot be opened or checked.
+        names = [programme.name_en for programme in self.programmes]
+        self.assertNotIn("A minor", names)
+        self.assertNotIn("No page for this one", names)
+
+    def test_every_master_variant_is_a_masters_programme(self) -> None:
+        levels = {programme.name_en: programme.degree_level for programme in self.programmes}
+        self.assertEqual(levels["Research Master in Physics"], "master")
+        self.assertEqual(levels["Rechtsgeleerdheid"], "bachelor")
+
+    def test_durations_are_read_in_both_languages_and_units(self) -> None:
+        self.assertEqual(extract.parse_duration("12 maanden"), 12)
+        self.assertEqual(extract.parse_duration("3 jaar"), 36)
+        self.assertEqual(extract.parse_duration("24 months"), 24)
+        self.assertEqual(extract.parse_duration("unknown"), None)
+
+    def test_a_non_degree_type_yields_no_level(self) -> None:
+        self.assertIsNone(extract.structured_level({"programmeType": ["minor"]}))
+        self.assertEqual(extract.structured_level({"programmeType": ["dual-masters"]}), "master")
+
+
+class PageJSONRoute(unittest.TestCase):
+    def test_the_endpoint_a_page_declares_is_found_and_decoded(self) -> None:
+        markup = (
+            '<div id="root" data-urlJSON=" https://www.uva.nl/_restapi/list-json?uuid=x&amp;mount=y" '
+            'data-view="listview"></div>'
+        )
+        self.assertEqual(
+            pages.json_endpoint(markup), "https://www.uva.nl/_restapi/list-json?uuid=x&mount=y"
+        )
+
+    def test_a_page_without_one_returns_nothing_rather_than_a_guess(self) -> None:
+        self.assertIsNone(pages.json_endpoint("<div id=\"root\"></div>"))
+
+
 if __name__ == "__main__":
     unittest.main()
