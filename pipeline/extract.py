@@ -231,13 +231,17 @@ FIELD_KEYWORDS: dict[str, tuple[str, ...]] = {
 OTHER_FIELD_SLUG = "other"
 OTHER_FIELD_NAME = "Other fields of study"
 
-#: Language tests seen on admissions pages, with the scale their score is written on.
-LANGUAGE_TESTS = {
-    "ielts": "IELTS",
-    "toefl ibt": "TOEFL iBT",
-    "toefl": "TOEFL",
-    "cambridge": "Cambridge English",
-    "c1 advanced": "Cambridge C1 Advanced",
+#: Language tests we can read a score for, with the range that score may plausibly fall in.
+#:
+#: The range is not decoration. A bare number near a test's name is often not its score — Cambridge
+#: publishes "Cambridge English 1.0" as a *version*, and reading it as a requirement put
+#: "Cambridge English 1.0 overall" on a university page. Cambridge is therefore not read at all: its
+#: scale (160–210, or a grade letter) is one we cannot separate from the versions and levels around
+#: it, and a requirement we cannot read is better absent than wrong.
+LANGUAGE_TESTS: dict[str, tuple[str, float, float]] = {
+    "ielts": ("IELTS", 4.0, 9.0),
+    "toefl ibt": ("TOEFL iBT", 40.0, 120.0),
+    "toefl": ("TOEFL", 40.0, 120.0),
 }
 _SCORE_AFTER_TEST = re.compile(
     rf"\b({'|'.join(sorted(LANGUAGE_TESTS, key=len, reverse=True))})\b[^\d]{{0,60}}?(\d{{1,3}}(?:\.\d)?)",
@@ -288,11 +292,11 @@ def find_language_test(text: str) -> tuple[str, float] | None:
     match = _SCORE_AFTER_TEST.search(text)
     if not match:
         return None
-    test = LANGUAGE_TESTS[match.group(1).lower()]
+    name, low, high = LANGUAGE_TESTS[match.group(1).lower()]
     score = parse_amount(match.group(2))
-    if score is None or not 0 < score <= 120:
+    if score is None or not low <= score <= high:
         return None
-    return test, score
+    return name, score
 
 # --- programmes from a programme list ---------------------------------------------
 

@@ -102,11 +102,11 @@ function translatableStrings(staged: StagedFile): { hash: string; text: string; 
         entries.push({ text: cost.notes_en, where: `${university.slug} · cost ${cost.category}` });
       }
     }
-    for (const rule of university.admission) {
-      if (rule.description_en) {
-        entries.push({ text: rule.description_en, where: `${university.slug} · admission ${rule.title_en}` });
-      }
-    }
+    // Admission rows are deliberately absent: what the pipeline stages there is a test's name and a
+    // score — an enum label and a number — which §4 Q5 says are *copied* between languages, never
+    // translated. The importer copies them, so asking for a translation would be asking for work it
+    // then throws away, and a translated sentence could restate a score. (A future phase that stages
+    // admission *prose* from a university's own words will need this list to grow back.)
   }
 
   const unique = new Map<string, { hash: string; text: string; where: string }>();
@@ -251,7 +251,7 @@ async function main() {
           nameEn: university.name_en,
           nameFa: persianName.name_fa,
           countryId,
-          cityEn: university.city_en ?? persianName.city_fa,
+          cityEn: university.city_en,
           cityFa: persianName.city_fa,
           websiteUrl: university.website_url,
           institutionType: university.institution_type,
@@ -275,7 +275,7 @@ async function main() {
             nameEn: university.name_en,
             nameFa: persianName.name_fa,
             countryId,
-            cityEn: university.city_en ?? persianName.city_fa,
+            cityEn: university.city_en,
             cityFa: persianName.city_fa,
             websiteUrl: university.website_url,
             institutionType: university.institution_type,

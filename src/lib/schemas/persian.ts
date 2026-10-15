@@ -19,7 +19,8 @@ import { slugSchema } from "./common";
 
 export const persianNameSchema = z.object({
   name_fa: z.string().min(2).max(200),
-  city_fa: z.string().min(2).max(120),
+  /** Written by hand, and absent when the source states no city — never filled with a guess. */
+  city_fa: z.string().min(2).max(120).nullable().default(null),
 });
 export type PersianName = z.infer<typeof persianNameSchema>;
 

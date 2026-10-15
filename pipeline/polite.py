@@ -120,7 +120,10 @@ def request(
         except urllib.error.HTTPError as error:
             _last_request_by_host[_host(url)] = time.monotonic()
             retry_after = _retry_after(error)
-            if error.code in (429, 503) and attempt < total_attempts:
+            # 429 and 503 are the polite-status answers; 500/502/504 are the gateway saying "not
+            # now", which a Wikidata or university site answers intermittently and which a retry
+            # clears. Anything else (403, 404, 410) is an answer, not a flake.
+            if error.code in (429, 500, 502, 503, 504) and attempt < total_attempts:
                 print(f"    {_host(url)} answered {error.code}; waiting {retry_after:g}s")
                 time.sleep(retry_after)
                 last_error = RequestFailed(url, error.code, str(error.reason))

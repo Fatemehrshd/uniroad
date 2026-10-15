@@ -149,8 +149,13 @@ export const universities = pgTable(
     countryId: uuid("country_id")
       .notNull()
       .references(() => countries.id),
-    cityEn: text("city_en").notNull(),
-    cityFa: text("city_fa").notNull(),
+    /**
+     * Where the university is. Nullable because Wikidata does not always say: Wageningen has
+     * coordinates and no `P131`, and inventing its city would break the phase's first rule. The card
+     * and the page already render without it.
+     */
+    cityEn: text("city_en"),
+    cityFa: text("city_fa"),
     websiteUrl: text("website_url").notNull(),
     /** public / private — null when the official source does not say. */
     institutionType: text("institution_type"),

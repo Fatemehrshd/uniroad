@@ -51,7 +51,8 @@ SELECT ?item ?itemLabel ?nameEn ?website ?country WHERE {
 #: `VALUES ?item { … }` keeps this bounded to the universities being staged, which is what makes the
 #: statement-level student path (needed for its date qualifier) affordable at all.
 DETAIL_QUERY = """\
-SELECT ?item ?coords ?inception ?students ?studentsTime ?image ?city ?cityLabel WHERE {
+SELECT ?item ?coords ?inception ?students ?studentsTime ?image ?city ?cityLabel
+       ?cityPlace ?cityPlaceLabel WHERE {
   VALUES ?item { %(items)s }
   OPTIONAL { ?item wdt:P625 ?coords }
   OPTIONAL { ?item wdt:P571 ?inception }
@@ -62,6 +63,14 @@ SELECT ?item ?coords ?inception ?students ?studentsTime ?image ?city ?cityLabel 
   }
   OPTIONAL { ?item wdt:P18 ?image }
   OPTIONAL { ?item wdt:P131 ?city }
+  # `P131` is "located in the administrative territorial entity", which for Bonn is both the city and
+  # the state of North Rhine-Westphalia, and for TU Berlin both Berlin and its borough — and the
+  # borough is a settlement too, so "a settlement" does not separate them. A **city** does, so the
+  # city is selected separately and preferred below, with any P131 value as the fallback.
+  #
+  # Bound as its own variable rather than a `BIND` marker: the Query Service answers a `BIND` inside
+  # an `OPTIONAL` with 502 (measured, three times).
+  OPTIONAL { ?item wdt:P131 ?cityPlace . ?cityPlace wdt:P31/wdt:P279* wd:Q515 }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en,de,nl". }
 }
 """
@@ -229,6 +238,26 @@ def _unique(rows: list[dict[str, dict[str, str]]], key: str) -> list[str]:
     return sorted({row[key]["value"] for row in rows if row.get(key, {}).get("value")})
 
 
+def _city_of(rows: list[dict[str, dict[str, str]]]) -> tuple[str | None, str | None]:
+    """The institution's city as `(qid, label)`: a human settlement when there is one.
+
+    Bonn is in both Bonn and North Rhine-Westphalia, TU Berlin in both Berlin and its borough. The
+    city is the one a reader means; any administrative entity is the honest fallback when Wikidata
+    names no city (and `None` when it names no location at all, which is Wageningen's case).
+    """
+    cities = _unique(rows, "cityPlace")
+    if cities:
+        chosen = cities[0]
+        return _qid(chosen), _label_for(rows, "cityPlace", chosen)
+
+    places = _unique(rows, "city")
+    if places:
+        chosen = places[0]
+        return _qid(chosen), _label_for(rows, "city", chosen)
+
+    return None, None
+
+
 def _label_for(rows: list[dict[str, dict[str, str]]], uri_key: str, uri: str) -> str | None:
     """The `?<uri_key>Label` that belongs to `uri` (the label service returns them side by side)."""
     for row in rows:
@@ -240,9 +269,14 @@ def _label_for(rows: list[dict[str, dict[str, str]]], uri_key: str, uri: str) ->
 
 
 def _resolve_students(rows: list[dict[str, dict[str, str]]]) -> tuple[int | None, str | None]:
-    """The newest student count, or the largest undated one — noted, because the choice was made."""
-    dated: list[tuple[str, int]] = []
-    undated: list[int] = []
+    """The **largest** published student count, with the date of that statement in the note.
+
+    Largest, not newest, and that is a measured decision: Heidelberg's most recent `P2196`
+    statement reads 1,107 — a single faculty's figure — where its total the same year was 26,411.
+    Publishing "newest" would have put 1,107 on a university of 26,000 on the card. A university's
+    student count is its total, and of several published figures the total is the largest.
+    """
+    published: list[tuple[int, str]] = []
     for row in rows:
         raw = row.get("students", {}).get("value")
         if raw is None:
@@ -251,23 +285,15 @@ def _resolve_students(rows: list[dict[str, dict[str, str]]]) -> tuple[int | None
             count = int(float(raw))
         except ValueError:
             continue
-        when = row.get("studentsTime", {}).get("value")
-        if when:
-            dated.append((when, count))
-        else:
-            undated.append(count)
+        published.append((count, str(row.get("studentsTime", {}).get("value", ""))[:10]))
 
-    if dated:
-        newest = max(dated, key=lambda item: item[0])
-        return newest[1], f"{len(dated)} dated student counts; kept the newest ({newest[0][:10]})"
-    if undated:
-        note = (
-            "no date on the student count"
-            if len(undated) == 1
-            else f"{len(undated)} undated student counts; kept the largest"
-        )
-        return max(undated), note
-    return None, None
+    if not published:
+        return None, None
+
+    count, when = max(published, key=lambda item: item[0])
+    if len(published) == 1:
+        return count, f"one student count on Wikidata ({when})" if when else "no date on the student count"
+    return count, f"{len(published)} student counts on Wikidata; kept the largest ({count}, {when or 'undated'})"
 
 
 def parse_identity(payload: dict[str, Any], country_by_qid: dict[str, str]) -> list[Institution]:
@@ -346,14 +372,15 @@ def apply_details(institutions: list[Institution], payload: dict[str, Any]) -> i
         if images:
             institution.commons_image = _file_name(images[0])
 
-        city_qids = _unique(rows, "city")
-        if city_qids:
+        city_qid, city_name = _city_of(rows)
+        if city_qid:
             # Stored as a bare QID (`Q690`), like `qid` — the full entity URI is a SPARQL detail.
-            institution.city_qid = _qid(city_qids[0])
-            institution.city_name = _label_for(rows, "city", city_qids[0])
-            if len(city_qids) > 1:
+            institution.city_qid = city_qid
+            institution.city_name = city_name
+            if len(_unique(rows, "city")) > 1:
                 institution.notes.append(
-                    f"{len(city_qids)} administrative locations on Wikidata; kept the first"
+                    f"{len(_unique(rows, 'city'))} administrative locations on Wikidata; "
+                    f"kept {city_name or city_qid}"
                 )
 
         filled += 1

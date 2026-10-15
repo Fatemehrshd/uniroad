@@ -102,6 +102,19 @@ def parse(text: str) -> list[Group]:
     return groups
 
 
+def sitemaps(text: str) -> list[str]:
+    """The `Sitemap:` URLs a `robots.txt` announces — the site's own index of its pages."""
+    found: list[str] = []
+    for raw in text.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        key, _, value = line.partition(":")
+        if key.strip().lower() == "sitemap" and value.strip():
+            found.append(value.strip())
+    return found
+
+
 class RobotsPolicy:
     """The answer to one question: may we fetch this URL?"""
 

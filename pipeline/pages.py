@@ -45,50 +45,81 @@ ROLES = ("masters", "bachelors", "fees", "admission", "language", "deadlines", "
 ROLE_KEYWORDS: dict[str, tuple[str, ...]] = {
     # The two programme lists. The generic words sit in both, so a single combined list is still
     # found; the level-specific word is what makes one page the master's list and another the
-    # bachelor's.
+    # bachelor's. The vocabulary is English, Dutch **and German**, because a site names its own
+    # section and the first crawl — written with English and Dutch only — reached barely half of
+    # these thirty: `studienangebot`, `studiengaenge` and `zulassung` were not words it knew.
     "masters": (
-        "master", "masters", "msc", "ma", "graduate", "postgraduate",
-        "masteropleiding", "masterstudiengang", "programme", "program", "programmes", "programs",
-        "opleiding", "studie", "studium", "studiengang", "degree", "education", "courses",
+        "master", "masters", "msc", "graduate", "postgraduate", "masteropleiding", "masteropleidingen",
+        "masterstudiengang", "masterstudiengaenge", "masterstudiengänge", "programme", "program",
+        "programmes", "programs", "opleiding", "opleidingen", "studie", "studies", "studium",
+        "studiengang", "studiengaenge", "studiengänge", "studienangebot", "studienfaecher",
+        "studienfächer", "degree", "education", "courses",
     ),
     "bachelors": (
-        "bachelor", "bachelors", "bsc", "undergraduate", "bacheloropleiding", "bachelorstudiengang",
-        "programme", "program", "programmes", "programs", "opleiding", "studie", "studium",
-        "studiengang", "degree", "education", "courses",
+        "bachelor", "bachelors", "bsc", "undergraduate", "bacheloropleiding", "bacheloropleidingen",
+        "bachelorstudiengang", "bachelorstudiengaenge", "bachelorstudiengänge", "programme",
+        "program", "programmes", "programs", "opleiding", "opleidingen", "studie", "studies",
+        "studium", "studiengang", "studiengaenge", "studiengänge", "studienangebot", "degree",
+        "education", "courses",
     ),
     "fees": (
-        "tuition", "fee", "fees", "cost", "costs", "collegegeld", "studiekosten", "gebuehr",
-        "gebühren", "beitrag", "financ", "scholarship",
+        "tuition", "fee", "fees", "cost", "costs", "collegegeld", "studiekosten", "instellingstarief",
+        "gebuehr", "gebuehren", "gebühr", "gebühren", "studiengebuehren", "studiengebühren",
+        "semesterbeitrag", "sozialbeitrag", "hochschulbeitrag", "studienkosten", "beitrag", "beitraege",
+        "beiträge", "financ", "finanz", "scholarship", "stipendien",
     ),
     "admission": (
-        "admission", "admissions", "toelating", "apply", "application", "requirement",
-        "requirements", "bewerbung", "zulassung", "enrol", "inschrijv", "eligib",
+        "admission", "admissions", "toelating", "toelatingseisen", "aanmelding", "inschrijving",
+        "inschrijven", "apply", "application", "requirement", "requirements", "voorwaarden",
+        "bewerbung", "bewerben", "zulassung", "zugangsvoraussetzungen", "zulassungsvoraussetzungen",
+        "voraussetzungen", "einschreibung", "immatrikulation", "enrol", "eligib",
     ),
-    # A page of its own on most sites, and worth looking for: the language requirement is the one
-    # admission fact that is standardised enough to read reliably (IELTS 6.5, TOEFL iBT 90).
     "language": (
         "english language", "language requirement", "language requirements", "language proficiency",
-        "english proficiency", "ielts", "toefl", "taalvaardigheid", "sprachkenntnisse",
+        "english proficiency", "ielts", "toefl", "taalvaardigheid", "taaleis", "taalvoorwaarden",
+        "sprachkenntnisse", "sprachvoraussetzungen", "sprachnachweis", "englischkenntnisse",
+        "dsh", "testdaf",
     ),
     "deadlines": (
-        "deadline", "deadlines", "dates", "intake", "frist", "termin", "application-date",
+        "deadline", "deadlines", "dates", "intake", "frist", "fristen", "termin", "termine",
+        "application-date", "bewerbungsfristen", "aanmelddeadline", "aanmelddeadlines",
     ),
-    "insurance": ("insurance", "versicherung", "verzekering", "health-cover"),
+    "insurance": (
+        "insurance", "versicherung", "krankenversicherung", "verzekering", "health-cover",
+    ),
 }
+
+#: What a page we can parse is served as. Checked because a URL is not a promise: Göttingen's
+#: `…/pruefungsordnung…(pdf)…/186456.html` serves a PDF under an `.html` path, and its bytes went into
+#: the corpus as text until this check existed.
+HTML_CONTENT_TYPES = ("text/html", "application/xhtml+xml")
 
 #: Kinds of file we cannot read. A fees page behind a PDF is a page we must reject, not skip
 #: silently — the reason has to reach `rejects.json` so a human can decide what to do about it.
+#: Advisory, not a list. A programme role that lands on a consultation page — Bonn's top three
+#: candidates were all *studienberatung*, Groningen's a prospective-student guide — reads no
+#: programmes from it, so these sections are excluded from the two programme roles. They are not
+#: excluded from `fees` or `admission`, where a student-services page is often exactly right.
+PROGRAMME_ROLE_EXCLUDES = (
+    "beratung", "orientation", "orientierung", "kennenzulernen", "kennenlern", "sekretariat",
+    "karriere", "career", "alumni", "news", "presse", "veranstaltung", "evenement", "nieuws",
+    "vacature", "studiekeuze", "voorlichting", "proefstuderen", "open-dag", "meeloop", "about-us",
+    "over-ons", "personen",
+)
+
 UNREADABLE_SUFFIXES = (".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".zip")
 
-#: How many pages one university may cost us. Bounded on purpose — politeness is a budget, not a wish
-#: — but fifteen rather than eight, because the facts this phase needs (tuition, the language
-#: requirement, deadlines) sit one or two levels below the homepage on most of these sites, and at
-#: eight we were giving up while the answer was still reachable.
 MAX_PAGES_PER_UNIVERSITY = 15
 
 #: How many pages one role may claim. Fees is the exception: universities publish tuition in pieces —
 #: a statutory page, an institutional page, a per-programme table — and reading only the first one is
 #: how a single figure ends up standing in for all of them.
+#: How many candidates one role may try before it gives up on that page. Needed because a site can
+#: offer dozens of links that its own `robots.txt` disallows — TU/e publishes a `?filters=` variant
+#: per programme — and without a cap every one of them became a line in `rejects.json`, burying the
+#: rejects that matter under hundreds that do not.
+MAX_CANDIDATES_PER_ROLE = 4
+
 #: A programme role takes two pages on purpose: the overview links the full listing, and the listing
 #: is where a site's structured endpoint usually lives (UvA's "Ontdek alle masters" points at the page
 #: whose element declares `data-urlJSON`).
@@ -218,6 +249,59 @@ class _TextExtractor(HTMLParser):
     def document(self, url: str) -> HtmlDocument:
         text = _squeeze("".join(self.chunks), keep_newlines=True)
         return HtmlDocument(url=url, title=_squeeze(self.title), text=text, links=self.links)
+
+
+#: The sitemaps each host announced on its `robots.txt`, remembered for the site being read.
+_sitemaps: dict[str, list[str]] = {}
+
+#: At most this many sitemap files are read per host, and this many URLs kept from them. A site's
+#: own index of its pages is the machine-readable route §4 Q16 asks for — and for a university whose
+#: programme list is not linked from its homepage, it is the only route that finds it.
+MAX_SITEMAPS = 3
+MAX_SITEMAP_URLS = 4000
+
+
+def _locs(markup: str) -> list[str]:
+    return [match.strip() for match in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", markup, re.IGNORECASE)]
+
+
+def sitemap_urls(origin: str, *, refresh: bool = False) -> list[str]:
+    """Every URL the host publishes in its sitemaps, bounded. Empty when it publishes none."""
+    announced = _sitemaps.get(origin) or []
+    if not announced:
+        return []
+
+    found: list[str] = []
+    queue = list(announced)
+    read = 0
+    while queue and read < MAX_SITEMAPS:
+        sitemap = queue.pop(0)
+        html_path, meta_path = _cache_paths(sitemap)
+        read += 1
+        try:
+            if html_path.is_file() and not refresh:
+                _stats["cache"] += 1
+                body = html_path.read_text(encoding="utf-8", errors="replace")
+            else:
+                _stats["network"] += 1
+                response = polite.request(sitemap, extra_headers={"Accept": "application/xml,text/xml"})
+                body = response.text()
+                store.ensure_dir(config.RAW_PAGES)
+                html_path.write_text(body, encoding="utf-8")
+        except polite.RequestFailed:
+            continue
+
+        locs = _locs(body)
+        if "<sitemapindex" in body[:2000].lower():
+            # An index of sitemaps: read the first few, which is where page lists live.
+            queue.extend(locs[: MAX_SITEMAPS - read + 1])
+        else:
+            found.extend(locs)
+
+        if len(found) >= MAX_SITEMAP_URLS:
+            break
+
+    return found[:MAX_SITEMAP_URLS]
 
 
 def _squeeze(value: str, *, keep_newlines: bool = False) -> str:
@@ -387,6 +471,14 @@ def fetch(url: str, *, refresh: bool = False) -> tuple[HtmlDocument | None, str 
         store.write_json(meta_path, {"url": url, "status": response.status, "reason": "page_unreachable"})
         return None, "page_unreachable"
 
+    content_type = str(response.headers.get("Content-Type", "")).lower()
+    if content_type and not any(kind in content_type for kind in HTML_CONTENT_TYPES):
+        store.write_json(
+            meta_path, {"url": url, "status": response.status, "reason": "unparseable_page",
+                        "detail": f"served as {content_type.split(';')[0]}"}
+        )
+        return None, "unparseable_page"
+
     body = response.text()
     document = parse_html(body, response.url)
 
@@ -444,6 +536,7 @@ def _robots(origin: str, *, refresh: bool = False) -> robots.RobotsPolicy | None
         _stats["cache"] += 1
 
     meta = store.read_json(meta_path)
+    _sitemaps[origin] = robots.sitemaps(str(meta.get("text", "")))
     return robots.RobotsPolicy(str(meta.get("text", "")), config.user_agent())
 
 
@@ -488,8 +581,11 @@ def rank_links(document: HtmlDocument, origin: str) -> dict[str, list[str]]:
 
         path = urllib.parse.urlsplit(link).path
         haystack = f"{path} {anchor}"
+        excluded = keyword_hits(haystack, PROGRAMME_ROLE_EXCLUDES) > 0
 
         for role, keywords in ROLE_KEYWORDS.items():
+            if excluded and role in PROGRAMME_ROLES:
+                continue
             hits = keyword_hits(haystack, keywords)
             if hits:
                 # English variants win a tie. Sites publish the same page in both languages, and the
@@ -569,9 +665,26 @@ def _collect_for(
     #: structured endpoint behind it, is reached.
     scored: dict[str, dict[str, tuple[int, int, int]]] = {role: {} for role in ROLES}
 
+    def score_links() -> bool:
+        """Re-rank the pool from the site's own sitemap and from every page fetched so far."""
+        grew = False
+        for link in sitemap_urls(origin):
+            if link in taken or link in fetched or not _same_site(link, origin) or not _readable(link):
+                continue
+            path = urllib.parse.urlsplit(link).path
+            for role in ROLES:
+                hits = keyword_hits(path, ROLE_KEYWORDS[role])
+                if hits:
+                    known = scored[role].get(link)
+                    key = (-hits, -english_marker(link), len(path))
+                    if known is None or key < known:
+                        scored[role][link] = key
+                        grew = True
+        return grew
+
     def broaden() -> bool:
         """Re-rank the candidate pool from every page fetched so far. True if anything is new."""
-        grew = False
+        grew = score_links()
         for document in list(fetched.values()):
             for role, links in rank_links(document, origin).items():
                 for link in links:
@@ -594,6 +707,7 @@ def _collect_for(
     # URL, and the page that actually carries the second shape is never read.
     taken: set[str] = set()
     found_roles: set[str] = set()
+    tried: dict[str, int] = {role: 0 for role in ROLES}
 
     def attempt(role: str) -> bool:
         """Fetch the best remaining candidate for `role`. False when there is none to fetch."""
@@ -604,9 +718,10 @@ def _collect_for(
         for link in candidates.get(role, []):
             if link in taken:
                 continue
-            if budget <= 0:
+            if budget <= 0 or tried[role] >= MAX_CANDIDATES_PER_ROLE:
                 return False
             taken.add(link)
+            tried[role] += 1
             if not allowed(link):
                 reporter.reject(
                     f"{institution.name_en} · {role}",
