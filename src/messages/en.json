@@ -57,7 +57,7 @@
     "notVerified": "Last verified: Not yet verified",
     "verifiedOn": "Last verified: {date}",
     "bannerTitle": "A clearer shortlist, not a final answer.",
-    "bannerBody": "These sample profiles show how Uniroad works. Always check fees, eligibility, and dates with the university before applying."
+    "bannerBody": "Every profile links the official page it was read from. Always check fees, eligibility and dates with the university before you apply."
   },
   "Home": {
     "eyebrow": "YOUR NEXT CHAPTER",
@@ -65,7 +65,7 @@
     "lead": "Explore universities, compare programs, and build your shortlist.",
     "featured": {
       "title": "A new perspective starts here.",
-      "caption": "{name} · {country} · Illustrative campus photo"
+      "caption": "{name} · {country} · Campus photo"
     },
     "places": {
       "title": "A few places to begin",
@@ -105,8 +105,7 @@
     "sortBestMatch": "Best match",
     "sortNameAsc": "Name (A–Z)",
     "sortTuitionAsc": "Lowest tuition first",
-    "sampleNote": "Sample results · Fees and deadlines have not been verified.",
-    "noLive": "Sample results · No live availability",
+    "noLive": "Collected from the universities' own pages · not yet verified",
     "removeFilter": "Remove filter {label}",
     "activeCount": "Filters · {count, number} active",
     "showCount": "Show {count, plural, one {# university} other {# universities}}",
@@ -115,7 +114,7 @@
   "Results": {
     "title": "Your next chapter, narrowed down.",
     "count": "{count, plural, one {# university} other {# universities}}",
-    "showingAll": "Showing all {count, number} sample universities",
+    "showingAll": "Showing all {count, number} universities",
     "backToTop": "Back to top"
   },
   "Card": {
@@ -192,12 +191,12 @@
     "insurance": {
       "title": "Insurance",
       "empty": "No insurance details for this university yet.",
-      "intro": "International students usually need health cover for the whole stay. Figures below are sample values.",
+      "intro": "International students usually need health cover for the whole stay. The figures below are what the university publishes, with the page they came from.",
       "document": "Proof of insurance is part of the enrolment checklist."
     },
     "admission": {
       "title": "Plan your application",
-      "lead": "A sample checklist to help you get organized.",
+      "lead": "What the university's own pages state, and where they state it.",
       "domestic": "Domestic",
       "international": "International",
       "academic": "Academic & language requirements",
@@ -207,7 +206,7 @@
       "recommended": "Recommended",
       "gpa": "GPA · Sample threshold {value, number}",
       "deadline": "Deadline",
-      "deadlineWarning": "Do not rely on this sample date.",
+      "deadlineWarning": "Confirm this date on the university's official page before you plan around it.",
       "eligibilityNote": "Eligibility depends on your qualification and program. The university makes the final decision.",
       "officialRequirements": "Go to the official requirements",
       "documentsNote": "Translations or certified copies may be needed. Confirm the exact list for your program.",
