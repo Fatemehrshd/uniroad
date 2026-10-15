@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Uniroad — study-abroad platform (Next.js app, bilingual en/fa)",
+  "description": "Uniroad \u2014 study-abroad platform (Next.js app, bilingual en/fa)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -19,9 +19,12 @@
     "db:seed": "node --env-file=.env --import tsx scripts/seed.ts",
     "db:import": "node --env-file=.env --import tsx scripts/import-data.ts",
     "db:verify": "node --env-file=.env --import tsx scripts/verify-record.ts",
+    "db:embed": "node --env-file=.env --import tsx scripts/embed.ts",
     "photos:fetch": "node scripts/fetch-commons-photos.mjs"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.96",
+    "ai": "^7.0.141",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",

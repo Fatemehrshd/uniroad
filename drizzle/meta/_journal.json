@@ -36,6 +36,13 @@
       "when": 1792054770557,
       "tag": "0004_regular_stone_men",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1792084777374,
+      "tag": "0005_reflective_quasimodo",
+      "breakpoints": true
     }
   ]
 }

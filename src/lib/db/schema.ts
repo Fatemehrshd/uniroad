@@ -397,6 +397,14 @@ export const docChunks = pgTable(
     content: text("content").notNull(),
     tokenCount: integer("token_count"),
     embedding: vector("embedding", { dimensions: 768 }),
+    /**
+     * Which model produced `embedding`.
+     *
+     * A vector is only comparable with vectors from the same model, so this is what makes "the model
+     * changed, re-embed" a query rather than a guess — searching an index holding two models' vectors
+     * returns confident nonsense. Nullable because a chunk may exist before it is embedded.
+     */
+    embeddingModel: text("embedding_model"),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
       .defaultNow(),
@@ -405,6 +413,9 @@ export const docChunks = pgTable(
     index("doc_chunks_university_id_idx").on(table.universityId),
     index("doc_chunks_embedding_hnsw_idx")
       .using("hnsw", table.embedding.op("vector_cosine_ops")),
+    // One row per position in a source, so re-embedding a page replaces its chunks instead of
+    // piling a second copy beside them.
+    uniqueIndex("doc_chunks_source_chunk_idx").on(table.sourceId, table.chunkIndex),
   ],
 );
 
