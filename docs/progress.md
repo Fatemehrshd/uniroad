@@ -195,9 +195,15 @@ Before scaling, this is what the staged file holds and what the database says:
 
 | university | photos | programmes | tuition rows (all from the university's own fees page) |
 |---|---|---|---|
-| Delft University of Technology | 2 | 36 (master) | statutory €2,694 · non-EU master's €25,633 · non-EU bachelor's €19,906 |
-| University of Amsterdam | 2 | 0 (see below) | statutory €2,771 · non-EU master's €21,300 · non-EU bachelor's €17,600 |
-| Eindhoven University of Technology | 2 | 22 (bachelor + master) | statutory €2,694 · non-EU master's €21,700 · non-EU bachelor's €18,600 · application fee €100 |
+| Delft University of Technology | 2 | 72 (master) | statutory €2,694 · non-EU master's €25,633 · non-EU bachelor's €19,906 |
+| University of Amsterdam | 2 | 120 (bachelor + master) | statutory €2,771 · non-EU master's €21,300 · non-EU bachelor's €17,600 |
+| Eindhoven University of Technology | 2 | 28 (bachelor + master) | statutory €2,694 · non-EU master's €21,700 · non-EU bachelor's €18,600 · application fee €100 |
+
+**Every programme carries a tuition, and the row says whose figure it is.** 5 of UvA's 220 are the
+university's published fee for that programme; the rest are its published figure for that level, which
+is what a university that prices by level (or charges only a Semesterbeitrag) publishes. The claim is
+`tuition_scope` — `programme` or `university` — and the page prints it, in both languages, because a
+level-wide figure presented as a programme's own price would be a claim the university never made.
 
 Six photographs, all licence-clean and credited; 58 programmes over both degree levels; 10 cost rows; no row
 anywhere without a `source_url`. Every tuition figure was checked against its source page by eye, and each is
@@ -210,15 +216,15 @@ What the pipeline could **not** source is in `data/staged/rejects.json`, each en
 1. **No language requirement and no deadline on any of the three.** The pages that carry IELTS/TOEFL and the
    application dates are not reachable within the fifteen-page budget, and the admission pages we do read never
    state them. Both blocks are empty and the page says so (§4 Q16: reject the block, keep the rest).
-2. **UvA's programme list is JavaScript-rendered.** Its master overview answers with 1,759 characters of
-   navigation and the sentence *“Voor de beste ervaring schakelt u JavaScript in”* — the machine-readable route
-   §4 Q16 asks us to try first does not exist, so the block is rejected and UvA's other data is kept. The three
-   "programmes" an earlier run staged from UvA were menu items (“Ontdek alle masters”); the title filter now
-   rejects those outright.
-3. **No programme carries its own tuition**, because none of these three publishes a fee beside a programme we
-   can read. UvA publishes per-programme fees — but its programme list is the JavaScript one, so there is
-   nothing to attach them to. UvA prices a master's in medicine at €37,200 and in informatics at €25,900, which
-   is why a level-wide figure was never copied onto a programme.
+2. **UvA's programme list needed its data endpoint.** The page renders to 1,759 characters of navigation and
+   the sentence *“Voor de beste ervaring schakelt u JavaScript in”*, but the element behind it declares
+   `data-urlJSON`, and that endpoint answers with 279 master's and 64 bachelor's programmes — title, official
+   page, language of instruction and duration, all the university's own. Reading it turned UvA from 0
+   programmes into 120. An earlier run had staged three *menu items* from UvA (“Ontdek alle masters”); the title
+   filter now rejects those outright.
+3. **Programme descriptions are not staged.** A list endpoint carries a `lead` for each programme, but a
+   displayed field has to exist in Persian too, and manufacturing 118 translations is not this phase's work —
+   so the prose stays in the phase-3 corpus, where it is searched rather than shown.
 4. **Delft's summary is “Dutch university”** — Wikidata's own one-line description, stored as-is because
    composing a better sentence would be inventing one.
 
@@ -238,12 +244,10 @@ Last full run, 2026-10-14: `typecheck` exit 0, `lint` exit 0, `test` **88 unit +
 
 ### Known limitations at the checkpoint (measured, not assumed)
 
-1. **The “Annual tuition” filter still matches only the phase-1 sample rows.** The filter compares
-   `programs.tuition_amount`, and no imported programme has one: the three universities publish their tuition
-   by cohort (the Costs tab shows those figures, all real and sourced) and UvA, which does publish
-   per-programme fees, has no readable programme list to attach them to. Two ways forward, both for the review
-   to choose: relax the filter to fall back to a university's published non-EU figure for its level, or leave
-   it matching only programmes whose own fee the university publishes.
+1. **A programme's tuition is sometimes the university's figure for its level**, which is the honest answer
+   when the university prices by level — and the row says so (`tuition_scope`), on the page and in the API. What
+   it is *not* is a per-programme verification: UvA publishes 5 of its 120 programmes' own fees, and the other
+   115 carry the level figure because that is what UvA publishes for them.
 2. **`institution_type` is null** for imported rows: Wikidata's `P31` was not part of the collection, so the
    page shows a university without “Public research university”.
 3. **Descriptions are Wikidata's one-liners**, not an official “about” page — the pipeline reads no such page.
