@@ -1,6 +1,6 @@
 # Uniroad — progress log
 
-Updated: 2026-10-14 · Current phase: **Phase 2 — data pipeline (spec approved, not built)** · Branch: `phase-2-data`
+Updated: 2026-10-15 · Current phase: **Phase 3 — the assistant (spec written, awaiting approval)** · Branch: `phase-3-chat`
 
 ## Local database (changed 2026-10-13)
 
@@ -142,6 +142,18 @@ when you are done (Ctrl+C in the terminal that started it). A production check i
 4. `cacheComponents` + `partialPrefetching` **require `allowedDevOrigins`** when the dev server is reached as
    `127.0.0.1`; without it Next blocks `/_next/hmr` and the RSC resume, which showed up as a blank 404 page in
    dev while production was fine. Both spellings are allowed in [`next.config.ts`](next.config.ts).
+
+## Phase 3 — task status (branch `phase-3-chat`)
+
+Spec: [`docs/specs/phase-3.md`](docs/specs/phase-3.md) — **draft, awaiting approval.** Nothing is built.
+
+What phase 3 starts from: `sources` holds **329 official pages / 3,690,705 characters** collected in phase 2,
+`doc_chunks` is empty (the embedding model was left undecided — db-schema §6.1), the chat schemas and the
+`/api/chat` + `/api/chat/feedback` contract already exist, and the Ask AI tab is the design's placeholder.
+The phase needs **one** decision before code: which free embedding model and which chat model (the column is
+`vector(768)`; Gemini's `text-embedding-004` matches it as built, a local model would mean a migration).
+The spec lists seven questions with recommendations and a shortcut — answering *“recommendations”* accepts
+all seven.
 
 ## Phase 2 — task status (branch `phase-2-data`)
 
