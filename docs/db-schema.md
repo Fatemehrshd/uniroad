@@ -280,3 +280,27 @@ And one matching child row in `programs`:
 
 **Still open:** the embedding model/vector size (§6.1) and the photo credit for AI-generated illustrations
 (phase 1 sample data uses Wikimedia Commons photos with author + licence, approved 2026-10-10).
+
+---
+
+## 7. What phase 2 actually added (2026-10-14)
+
+The schema was approved before the pipeline existed, and building it changed five things. Each one is
+here with the reason it was forced, because a column nobody can explain is a column nobody dares
+touch.
+
+| Change | Migration | Why the real data forced it |
+|---|---|---|
+| `universities.wikidata_id text unique` (nullable) | `0001` | Provenance and re-run dedupe: the same institution matched twice must stay one row. Planned in the phase-2 design. |
+| `text_translated boolean` + `translated_from_hash text` on `universities`, `programs`, `university_costs`, `admission_requirements` | `0002` | The flag lets the page say "machine-translated" beside `Source ↗`, and the hash is the hash of the English the Persian was made from — so a changed source page **invalidates** the translation instead of leaving stale Persian behind. Planned in the phase-2 design. |
+| `programs.tuition_scope` — a `tuition_scope` pgEnum of `programme` \| `university` | `0003` | **Not planned.** Every programme needed a tuition, and most universities publish it per level rather than per programme. A figure that is the level's must not be presented as the programme's own price, so the row says which it is and the page prints it. An enum, like every other fixed list here, so the database cannot hold a third answer. |
+| `universities.city_en` / `city_fa` become **nullable** (were `NOT NULL`) | `0004` | **Not planned.** Wageningen University & Research has coordinates on Wikidata and no `P131` at all, so its city has no source. The phase's first rule is that a fact without a source is `null` rather than invented, and a `NOT NULL` column would have forced either a guess or dropping a real university. |
+| `sources` rows written; `doc_chunks` still empty | — | Phase 3's corpus, collected while the pipeline is already on the page (§4 Q10). The embedding model is still undecided, so `doc_chunks` stays empty exactly as §6.1 says. |
+
+Two things the phase deliberately did **not** change:
+
+- **No column for a programme's translation basis.** `tuition_basis` exists in `data/staged/` so a
+  reviewer can read why a figure was used; the page shows the machine-readable `tuition_scope` instead,
+  which is what a reader in either language needs.
+- **No `sources`/`doc_chunks` shape change.** `doc_chunks.embedding` remains `vector(768)`, and the
+  model that will fill it is still phase 3's decision (§6.1).
