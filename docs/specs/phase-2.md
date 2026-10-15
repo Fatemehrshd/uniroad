@@ -260,9 +260,16 @@ the only data in this phase whose source is a ranking table rather than a univer
       to `verified = true` with today's date, and the UI's “Last verified” line changes from
       “Not yet verified” to the date.
       ✅ Done 2026-10-14. `scripts/verify-record.ts` + `npm run db:verify`; the page's “Last verified” line changes and a record with no source is refused.
-- [~] **T11 — Three universities, then scale.** ✅ The three-university half is done and verified
-      (§1 acceptance criteria 1–5, 7, 9, 10, plus the interim note in [`progress.md`](docs/progress.md)).
-      **Awaiting your review before scaling to ~30** — the roadmap's own instruction for this phase.
+- [~] **T11 — Three universities, then scale.** ✅ Both halves ran. The three-university run is verified in
+      full. The scale-up reached **30 universities** (15 NL + 15 DE, `data/staged/candidates.json`) and is
+      reported honestly rather than as a count: **18 of the 30 yielded a programme list** (303 programmes),
+      6 yielded a cost row, 28 a photo, and the twelve that did not are in `rejects.json` with a reason each.
+      §1's criterion 7 ("each with at least two programmes in our four fields") therefore does **not** hold for
+      those twelve, and §4 Q16's rule for that case — *replace* the ones we cannot source — is the decision
+      [`progress.md`](docs/progress.md) hands back, with three options costed.
+      ✅ Done 2026-10-15. Verified: every non-null value has a source, the import is idempotent
+      (`eef4dbf1…`), nothing is `verified`, and all thirty pages render in both locales with a second results
+      page.
 - [x] **T12 — The Persian prose, written once and stored statically.** Translate the free-text `_fa` fields
       during development — numbers, dates, currencies and enum labels are copied, never translated — commit the
       result as static content in `data/staged/`, and store the source text's content hash beside it. No
@@ -276,9 +283,12 @@ the only data in this phase whose source is a ranking table rather than a univer
       honest empty state. *Verified:* with the imported data the filter renders two options in `/en` and `/fa`,
       and a hand-typed `?degree=phd` shows the empty state rather than an error.
       ✅ Done 2026-10-14. The degree control lists the levels that have programmes; two options in both locales, and `?degree=phd` answers the empty state.
-- [ ] **T14 — Phase wrap-up.** Update [`progress.md`](docs/progress.md) (what ran, the digest, the hand-check
-      list, the known limitations), the spec's task ticks and `db-schema.md` if a column was added.
-      *Verified:* `typecheck` 0, `lint` 0, `test` all pass, `build` 0, dev server serves `/en` and `/fa`.
+- [x] **T14 — Phase wrap-up.** ✅ Done 2026-10-15. [`progress.md`](docs/progress.md) carries the coverage
+      table, the reproduce commands, the review sample and the limitations with their causes;
+      [`db-schema.md`](docs/db-schema.md) §7 records the five schema changes the phase made and the two it
+      deliberately did not; this task list is ticked with what was run.
+      *Verified:* `typecheck` 0, `lint` 0, `test` **89 unit + 104 pipeline** passing, `build` 0, and the dev
+      server serves `/en` and `/fa` for all thirty universities.
 
 Each task ends with: how to run it, how to check it in Persian and English, and how to check it on mobile.
 
