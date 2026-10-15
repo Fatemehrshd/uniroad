@@ -429,6 +429,23 @@ async function main() {
       }
     }
 
+    // --- sources no longer in the corpus -------------------------------------------
+    // Same rule as the universities above: the corpus file is the whole truth about which pages the
+    // project holds. A page that dropped out of the corpus — because its university left the set —
+    // must not stay behind, or phase 3 would index pages the product does not show, with no
+    // university to attach them to. `doc_chunks` cascades from `sources`, so the chunks go with them.
+    if (corpus) {
+      const corpusUrls = new Set(corpus.sources.map((source) => source.url));
+      // `tx`, not `db`: this script runs with a pool of one connection, so a query on the outer
+      // handle inside the transaction waits for the connection the transaction is holding — forever.
+      const orphans = (await tx.select().from(schema.sources)).filter((row) => !corpusUrls.has(row.url));
+      if (orphans.length > 0) {
+        console.log(`removing ${orphans.length} stored pages no longer in the corpus:`);
+        for (const orphan of orphans) console.log(`  · ${orphan.url.slice(0, 96)}`);
+        await tx.delete(schema.sources).where(inArray(schema.sources.id, orphans.map((row) => row.id)));
+      }
+    }
+
     // --- the corpus for phase 3 ----------------------------------------------------
     // §4 Q10: the text of exactly the pages we parse for data. Keyed by URL, so re-importing after a
     // re-fetch updates the text and its hash in place rather than adding a second row for one page.
