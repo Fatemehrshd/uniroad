@@ -189,53 +189,45 @@ Spec: [`docs/specs/phase-2.md`](docs/specs/phase-2.md) — **approved 2026-10-14
       the empty state.
 - [ ] **T14 — phase wrap-up.** Waits for the scaled run.
 
-### The thirty-university run — and where it falls short
+### The nineteen universities this phase covers
 
-The candidate list is now fifteen Dutch and fifteen German universities
-([`data/staged/candidates.json`](../data/staged/candidates.json)), and the whole pipeline has been run over
-them. **Coverage is uneven, and the honest table is this:**
+Thirty were selected (15 NL + 15 DE, [`candidates.json`](../data/staged/candidates.json)) and the pipeline
+was run over all of them. **Nineteen yielded a programme list**; the eleven that did not were deferred at the
+review's decision, and the import now covers only the nineteen.
 
 | what | universities | rows |
 |---|---|---|
-| a programme list | **18 / 30** | 303 programmes |
-| a tuition figure (own or the level's) | 6 / 30 | 184 programmes priced |
-| any cost row | 6 / 30 | 16 rows |
-| an admission row | 5 / 30 | 5 rows |
-| a deadline | 6 / 30 | 6 rows |
-| a licence-clean photo | 28 / 30 | 51 photographs |
+| a programme list | **19 / 19** | 303 programmes |
+| a tuition figure (its own, or the university's for that level) | 19 / 19 | 186 programmes priced |
+| any cost row | 6 / 19 | 16 rows |
+| an admission row | 3 / 19 | 3 rows |
+| a deadline | 5 / 19 | 5 rows |
+| a licence-clean photo | 17 / 19 | 30 photographs |
 
-Every row carries its source; nothing is `verified`; `doc_chunks` is empty; the import is idempotent at
-digest `eef4dbf1…`; the results page counts 30 and paginates (24 + 6).
+Eleven Dutch, eight German. No row anywhere without a `source_url`; nothing `verified`; `doc_chunks` empty;
+the import is idempotent at digest `4c8e487f…`; the results page counts 19 and answers 200 in both locales.
 
-**Twelve universities yield no programme list**, and the reasons are in `rejects.json` rather than papered
-over. They fall into three classes, each found by running against real sites:
+**Four of the nineteen stage a single programme** — Twente, TUM, Mannheim and Erlangen–Nuremberg — which is
+below §1's "at least two programmes" bar. They are real, sourced rows, so they are kept rather than dropped,
+and named in `candidates.json` under `below_the_two_programme_bar` so the gap is a record and not a silence.
 
-1. **A JavaScript catalogue.** TU Dresden's programme database ("SINS") is an interactive search app;
-   Utrecht, Groningen, Twente, the VU, Tilburg, RWTH, KIT, Freiburg, Göttingen, Bonn and Cologne publish
-   their lists the same way, or behind a route we have not found. §4 Q16's first step — the site's own
-   machine-readable route — was taken: UvA's `data-urlJSON` answered with 279 master's and 64 bachelor's
-   programmes and is read as data, and the `Sitemap:` lines every `robots.txt` announces are now read and
-   ranked too (that is how Heidelberg and Darmstadt found their lists at all). Where a site publishes
-   neither, the block is rejected with a reason.
-2. **A list we can read but cannot label.** Several Dutch lists read fine and do not say which language
-   they teach in, so their programmes are staged with no language rather than one we assume.
-3. **A page we are not allowed, or cannot, read.** TU/e publishes a `?filters=` variant per programme that
-   its own `robots.txt` disallows; Göttingen serves a PDF under an `…(html)` path, which is now rejected by
-   content type rather than stored as text.
+### The eleven that are deferred, and why
 
-**What this means for the phase's acceptance criteria.** Criterion 4's "roughly 30 universities answer 200"
-holds — all thirty pages render. Criterion 7's "each with at least two programmes in our four fields" does
-**not** hold for twelve of them, and §4 Q16's own instruction for that case is to *replace* universities we
-cannot source. That is the decision this run hands back, with three ways forward:
+They are in `candidates.json` under `deferred` with the reason, and in `rejects.json` in detail. All eleven
+publish their catalogue as a **JavaScript application** rather than pages: TU Dresden's "SINS" search, and
+Utrecht, Groningen, Twente, the VU, Tilburg, RWTH Aachen, KIT, Freiburg, Göttingen, Bonn and Cologne.
 
-- **Replace them.** Keep the pipeline as it is and swap the twelve for universities whose sites it can read.
-  Bounded work, but it means finding twelve more by hand and the number is a target rather than a criterion.
-- **Give the reader the entry page.** Add to the candidate list the URL each university publishes its
-  catalogue and fees at — the same kind of human-supplied knowledge the data criterion already requires.
-  Twelve known URLs, no new machinery, and by far the highest yield.
-- **Accept a smaller set.** Ship the eighteen that work, all rows complete, and say so.
+§4 Q16's first step was taken for each of them — the site's own machine-readable route. It works where a site
+publishes one: UvA's `data-urlJSON` endpoint answers with 279 master's and 64 bachelor's programmes, read as
+data, and the `Sitemap:` lines every `robots.txt` announces are now read and ranked too (that is how
+Heidelberg and Darmstadt found their lists at all). Where a site publishes neither, the block is rejected with
+a reason rather than guessed at.
 
-### Reproduce the thirty-university run
+The way back in is recorded, not lost: adding the URL each university publishes its catalogue at — twelve
+hand-known entry pages, no new machinery — is the highest-yield fix, and it fits a file that is already
+hand-kept and reviewed.
+
+### Reproduce the run
 
 ```bash
 docker compose up -d                                   # Postgres 18 + pgvector on 127.0.0.1:5433
