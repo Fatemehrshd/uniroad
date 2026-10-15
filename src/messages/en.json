@@ -126,7 +126,9 @@
     "duration": "{years, number} years",
     "perYear": "/ year",
     "photoCredit": "Photo: {credit}",
-    "tuitionUniversityWide": "university-wide"
+    "tuitionUniversityWide": "university-wide",
+    "tuitionSourceTitle": "Open the page this tuition figure was read from",
+    "deadlineSourceTitle": "Open the page this deadline was read from"
   },
   "University": {
     "breadcrumbHome": "Discover",
@@ -138,9 +140,9 @@
       "private": "Private university"
     },
     "facts": {
-      "founded": "Founded {year, number}",
+      "founded": "Founded {year}",
       "students": "Students {count, number}",
-      "qsRank": "QS rank #{rank, number}",
+      "qsRank": "QS rank #{rank} · {year}",
       "website": "Website {host}"
     },
     "tabs": {

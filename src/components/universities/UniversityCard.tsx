@@ -106,9 +106,19 @@ export async function UniversityCard({
         {program?.tuition && (
           <p className="text-body-sm font-semibold text-ink">
             {t("tuition")}{" "}
-            <bdi dir="ltr">
-              {formatAmount(program.tuition.amount, program.tuition.currency, locale)} {t("perYear")}
-            </bdi>
+            {/* The figure is a fact with a page behind it — its own programme page, or the fees
+                page when the university publishes tuition by level — so it is the link. */}
+            <a
+              href={program.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={t("tuitionSourceTitle")}
+              className="rounded-xs underline-offset-2 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <bdi dir="ltr">
+                {formatAmount(program.tuition.amount, program.tuition.currency, locale)} {t("perYear")}
+              </bdi>
+            </a>
             {program.tuitionScope === "university" && (
               <span className="font-normal text-muted"> · {t("tuitionUniversityWide")}</span>
             )}
@@ -119,6 +129,8 @@ export async function UniversityCard({
           <DeadlineChip
             label={t("deadline")}
             value={formatDate(university.nextDeadline.closesOn, locale)}
+            href={university.nextDeadline.sourceUrl}
+            title={t("deadlineSourceTitle")}
           />
         )}
 

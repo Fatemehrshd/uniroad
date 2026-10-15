@@ -126,7 +126,9 @@
     "duration": "{years, number} سال",
     "perYear": "/ سال",
     "photoCredit": "عکس: {credit}",
-    "tuitionUniversityWide": "کلی دانشگاه"
+    "tuitionUniversityWide": "کلی دانشگاه",
+    "tuitionSourceTitle": "صفحه‌ای که این رقم شهریه از آن خوانده شده را باز کن",
+    "deadlineSourceTitle": "صفحه‌ای که این مهلت از آن خوانده شده را باز کن"
   },
   "University": {
     "breadcrumbHome": "کشف دانشگاه‌ها",
@@ -138,9 +140,9 @@
       "private": "دانشگاه خصوصی"
     },
     "facts": {
-      "founded": "تأسیس {year, number}",
+      "founded": "تأسیس {year}",
       "students": "دانشجویان {count, number}",
-      "qsRank": "رتبهٔ QS {rank, number}",
+      "qsRank": "رتبهٔ QS {rank} · {year}",
       "website": "وب‌سایت {host}"
     },
     "tabs": {

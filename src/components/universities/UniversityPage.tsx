@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { TrustLine } from "@/components/trust/TrustLine";
 import { buttonVariants } from "@/components/ui/button";
+import { formatPlainNumber } from "@/lib/format";
 import { TabList, type TabItem } from "@/components/ui/tabs";
 import { Link } from "@/i18n/navigation";
 import type { Locale, UniversityDetail } from "@/lib/schemas";
@@ -44,17 +45,25 @@ export async function UniversityHero({
       ? t(`institutionType.${university.institutionType}`)
       : university.institutionType;
 
-  const facts: string[] = [];
+  // Each fact is a value and, where it has one, the page it was read from: the ranking comes from a
+  // ranking table rather than the university's site, so it is the one strip item with its own link.
+  const facts: { text: string; href?: string }[] = [];
   if (university.foundedYear !== null) {
-    facts.push(t("facts.founded", { year: university.foundedYear }));
+    facts.push({ text: t("facts.founded", { year: formatPlainNumber(university.foundedYear, locale) }) });
   }
   if (university.studentCount !== null) {
-    facts.push(t("facts.students", { count: university.studentCount }));
+    facts.push({ text: t("facts.students", { count: university.studentCount }) });
   }
   if (university.bestRanking) {
-    facts.push(t("facts.qsRank", { rank: university.bestRanking.rank }));
+    facts.push({
+      text: t("facts.qsRank", {
+        rank: formatPlainNumber(university.bestRanking.rank, locale),
+        year: formatPlainNumber(university.bestRanking.year, locale),
+      }),
+      href: university.bestRanking.sourceUrl,
+    });
   }
-  facts.push(t("facts.website", { host }));
+  facts.push({ text: t("facts.website", { host }), href: university.websiteUrl });
 
   return (
     <div className="flex flex-col gap-5">
@@ -133,8 +142,19 @@ export async function UniversityHero({
 
       <ul className="flex flex-wrap gap-x-8 gap-y-3 border-y border-border py-4 text-body-lg text-ink">
         {facts.map((fact) => (
-          <li key={fact}>
-            <bdi>{fact}</bdi>
+          <li key={fact.text}>
+            {fact.href ? (
+              <a
+                href={fact.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-xs underline-offset-4 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <bdi>{fact.text}</bdi>
+              </a>
+            ) : (
+              <bdi>{fact.text}</bdi>
+            )}
           </li>
         ))}
       </ul>

@@ -1,5 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { SourceLink } from "@/components/trust/SourceLink";
 import { TrustLine } from "@/components/trust/TrustLine";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -286,6 +287,8 @@ export async function AdmissionTab({
                   term: formatTermLabel(deadline.termLabel, locale),
                 })}
               </p>
+              {/* The date is a collected fact, so its page travels with it. */}
+              <SourceLink href={deadline.sourceUrl} />
             </li>
           ))}
         </ul>

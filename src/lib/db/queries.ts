@@ -276,6 +276,7 @@ async function loadCards(
         tuitionCurrency: programs.tuitionCurrency,
         tuitionPeriod: programs.tuitionPeriod,
         tuitionScope: programs.tuitionScope,
+        sourceUrl: programs.sourceUrl,
         fieldSlug: studyFields.slug,
         fieldNameEn: studyFields.nameEn,
         fieldNameFa: studyFields.nameFa,
@@ -296,6 +297,7 @@ async function loadCards(
         termLabel: programDeadlines.termLabel,
         closesOn: dateOnly(programDeadlines.closesOn).as("closes_on"),
         isSample: programDeadlines.isSample,
+        sourceUrl: programDeadlines.sourceUrl,
       })
       .from(programDeadlines)
       .where(inArray(programDeadlines.universityId, ids)),
@@ -393,6 +395,7 @@ type ProgramRow = {
   tuitionCurrency: string | null;
   tuitionPeriod: "year" | "semester" | "month" | "one_time" | null;
   tuitionScope: "programme" | "university" | null;
+  sourceUrl: string;
   fieldSlug: string;
   fieldNameEn: string;
   fieldNameFa: string;
@@ -446,6 +449,7 @@ function chooseFeaturedProgram(
           }
         : null,
     tuitionScope: chosen.tuitionScope ?? null,
+    sourceUrl: chosen.sourceUrl,
   };
 }
 
@@ -520,11 +524,11 @@ export async function getUniversityDetail(
           tuitionAmount: programs.tuitionAmount,
           tuitionCurrency: programs.tuitionCurrency,
           tuitionPeriod: programs.tuitionPeriod,
-        tuitionScope: programs.tuitionScope,
+          tuitionScope: programs.tuitionScope,
+          sourceUrl: programs.sourceUrl,
           officialUrl: programs.officialUrl,
           descriptionEn: programs.descriptionEn,
           descriptionFa: programs.descriptionFa,
-          sourceUrl: programs.sourceUrl,
           verified: programs.verified,
           isSample: programs.isSample,
           textTranslated: programs.textTranslated,
@@ -563,6 +567,7 @@ export async function getUniversityDetail(
           termLabel: programDeadlines.termLabel,
           closesOn: dateOnly(programDeadlines.closesOn).as("closes_on"),
           isSample: programDeadlines.isSample,
+          sourceUrl: programDeadlines.sourceUrl,
         })
         .from(programDeadlines)
         .where(eq(programDeadlines.universityId, row.id))

@@ -149,6 +149,8 @@ export const cardProgramSchema = z.object({
   tuition: tuitionSchema.nullable(),
   /** Whether that figure is the programme's own or the university's for this level. */
   tuitionScope: z.enum(["programme", "university"]).nullable(),
+  /** The page the tuition figure was read from — its own programme page, or the fees page. */
+  sourceUrl: httpUrlSchema,
 });
 export type CardProgram = z.infer<typeof cardProgramSchema>;
 
@@ -158,6 +160,8 @@ export const universityDeadlineSchema = z.object({
   termLabel: z.string().min(1).max(80),
   closesOn: z.iso.date().nullable(),
   isSample: z.boolean(),
+  /** The admissions page the date was read on. A date with no page behind it is not shown. */
+  sourceUrl: httpUrlSchema,
 });
 export type UniversityDeadline = z.infer<typeof universityDeadlineSchema>;
 

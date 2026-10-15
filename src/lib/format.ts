@@ -54,6 +54,16 @@ export function formatNumber(value: number, locale: Locale = "en"): string {
   return NUMBER_FORMATS[locale].format(value);
 }
 
+/**
+ * A number that must never be grouped: a year, or a rank.
+ *
+ * The design writes `تأسیس ۱۸۴۲` and `Founded 1842` — a year is a name, not a quantity — while the
+ * students beside it are grouped (`۲۷٬۰۰۰`). One locale's digits, none of its separators.
+ */
+export function formatPlainNumber(value: number, locale: Locale = "en"): string {
+  return PLAIN_NUMBER_FORMATS[locale].format(value);
+}
+
 /** `(22000, "EUR", "fa")` → `"€22,000"` / `"€۲۲٬۰۰۰"`. Unknown currencies keep their ISO code. */
 export function formatAmount(amount: number, currency: string, locale: Locale = "en"): string {
   const symbol = CURRENCY_SYMBOLS[currency.toUpperCase()] ?? `${currency.toUpperCase()} `;
