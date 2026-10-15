@@ -47,10 +47,6 @@
       "name_fa": "دانشگاه اوترخت",
       "city_fa": "اوترخت"
     },
-    "university-of-groningen": {
-      "name_fa": "دانشگاه خرونینگن",
-      "city_fa": "خرونینگن"
-    },
     "university-of-twente": {
       "name_fa": "دانشگاه تونته",
       "city_fa": "انسخده"
@@ -58,18 +54,6 @@
     "maastricht-university": {
       "name_fa": "دانشگاه ماستریخت",
       "city_fa": "ماستریخت"
-    },
-    "radboud-university": {
-      "name_fa": "دانشگاه رابود",
-      "city_fa": "نایمخن"
-    },
-    "vrije-universiteit-amsterdam": {
-      "name_fa": "دانشگاه وی‌یو آمستردام",
-      "city_fa": "آمستردام"
-    },
-    "tilburg-university": {
-      "name_fa": "دانشگاه تیلبورگ",
-      "city_fa": "تیلبورگ"
     },
     "wageningen-university-research": {
       "name_fa": "دانشگاه واگنینگن",
@@ -91,10 +75,6 @@
       "name_fa": "دانشگاه فنی مونیخ",
       "city_fa": "مونیخ"
     },
-    "rwth-aachen-university": {
-      "name_fa": "دانشگاه فنی آخن",
-      "city_fa": "آخن"
-    },
     "heidelberg-university": {
       "name_fa": "دانشگاه هایدلبرگ",
       "city_fa": "هایدلبرگ"
@@ -102,14 +82,6 @@
     "technische-universitat-berlin": {
       "name_fa": "دانشگاه فنی برلین",
       "city_fa": "برلین"
-    },
-    "tu-dresden": {
-      "name_fa": "دانشگاه فنی درسدن",
-      "city_fa": "درسدن"
-    },
-    "karlsruhe-institute-of-technology": {
-      "name_fa": "مؤسسهٔ فناوری کارلسروهه",
-      "city_fa": "کارلسروهه"
     },
     "technical-university-of-darmstadt": {
       "name_fa": "دانشگاه فنی دارمشتات",
@@ -119,25 +91,9 @@
       "name_fa": "دانشگاه اشتوتگارت",
       "city_fa": "اشتوتگارت"
     },
-    "university-of-freiburg": {
-      "name_fa": "دانشگاه فرایبورگ",
-      "city_fa": "فرایبورگ"
-    },
-    "university-of-gottingen": {
-      "name_fa": "دانشگاه گوتینگن",
-      "city_fa": "گوتینگن"
-    },
-    "university-of-bonn": {
-      "name_fa": "دانشگاه بن",
-      "city_fa": "بن"
-    },
     "university-of-hamburg": {
       "name_fa": "دانشگاه هامبورگ",
       "city_fa": "هامبورگ"
-    },
-    "university-of-cologne": {
-      "name_fa": "دانشگاه کلن",
-      "city_fa": "کلن"
     },
     "university-of-mannheim": {
       "name_fa": "دانشگاه مانهایم",
@@ -156,22 +112,13 @@
     "65ac6847e66691e3d33411cd692824ea062d8c6f736eb29f8f93f77dee64f12b": "دانشگاهی در هلند",
     "06dd753d3316de6eeb5220dd1e7886b3b1551b9106f12c4c6b6070d95267e95a": "دانشگاهی در انسخده، هلند",
     "e674e01113952e0dd0f835c5a80f47a358d5e490986beca2d3e7ef6b4df559d6": "دانشگاه دولتی در ماستریخت",
-    "d89056f931005e45a11963f78f29db362d4ca6a0fbf75269bacd1817865085f0": "دانشگاه پژوهشی دولتی در نایمخن، هلند",
-    "0999efc4d9a9348cff4a2b7a57768c6970c747eaec1fe1d35dbd9a0f99648215": "دانشگاهی در آمستردام، هلند",
-    "3dbbc2be20f30fc6b30d53f90cc3267401d6fcf9ec06f486e05b00cdf799cddb": "دانشگاه دولتی در هلند",
     "edd4c00382a24028c145086ca735bc0442078f7a873334bb5b1d2ef703717895": "دانشگاه پژوهشی دولتی در هلند",
     "adba6c0ec8a8d89efb03de642427a09302fa4f7474989ecf33fd545a30d2ff5b": "دانشگاه",
     "317be2ed06e45adb0c4bd16afb6cf274fc305bd274eeabeaf04de0bb00fc8a3e": "دانشگاه پژوهشی دولتی در آلمان",
-    "4abf969a4df641532fe5fbe08901f2dfee3ce8b63684b07ece1be870c426c6f0": "دانشگاهی در آخن، آلمان",
     "0fb53c70112504129f5d57fecb535ee05232582d91f5cadb2827397ce4e8f4f7": "دانشگاه پژوهشی دولتی در هایدلبرگ، بادن-وورتمبرگ، آلمان",
     "ec4518af563739e01469b9764e6201cfca1e487bb07bcd5a88ceb744cdaabc84": "دانشگاه پژوهشی دولتی در برلین، آلمان",
-    "0e211f84c07e638dff9f951dc179b7e8397546e3a0163507c526afee5358ffc5": "مؤسسهٔ آموزش عالی در شهر درسدن، زاکسن، آلمان، تأسیس 1828",
-    "ed48d3fb58646e979b6c2d4ea934d200a6aef5257a99212cc17ed80227de5867": "دانشگاه فنی و مرکز پژوهشی در کارلسروهه، آلمان",
     "53ea245fb64573b3385a4dbd13ee08ce777f6d66c43303b9d603d0c50902e936": "دانشگاه آلمانی، از 1877",
     "d66860684a502b75238dc470d23d92526878aaf9d8be3eb95018fcf7d9a427b7": "دانشگاه دولتی آلمانی",
-    "8d999f5684306588cb3703c669db709e2782a615f946f9c7f1a2b5f25faa4484": "دانشگاهی در فرایبورگ ایم برایسگاو، آلمان",
-    "a1b8a8644a0c4d6ef92777a9ee55224c94919f7861bf4d438265c6a9829534a4": "دانشگاهی در شهر گوتینگن، آلمان",
-    "188a694e59162483cd3963c7f82c142fccf8d1ce43dccdd510aaeb53942b12c9": "دانشگاه پژوهشی دولتی در بن، آلمان",
     "4191fbf3dbc310427217fbe2ca95de6ac69d862494ec2b91ee4781d239f964f2": "دانشگاهی در هامبورگ، آلمان",
     "37023a6f0d92124e92cfdb4078e9dd83f2674e5190038d86ee64c607f13ce633": "دانشگاهی در آلمان",
     "d9eeceed03730d790fe6ed50e497f94f603a7a4ce9e9b5aa4c3917349b484783": "دانشگاه پژوهشی دولتی در شهرهای ارلانگن و نورنبرگ در بایرن، آلمان، از 1961"

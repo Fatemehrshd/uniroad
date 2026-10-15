@@ -1,36 +1,104 @@
 {
-  "note": "The universities this phase covers, in the order they are staged. Reviewed before the import runs (phase-2 spec §4 Q2). Fifteen Dutch and fifteen German universities, spread across cities and institution types — research universities, two technical universities, a distance university and a private business school — and chosen by one data criterion rather than by any ranking table.",
-  "criterion": "Has an official website on Wikidata (P856) and publishes English-taught bachelor's or master's programmes in computer science, data science, mechanical engineering or business administration. The five phase-1 universities stay in the set. Whether a university can actually be sourced is settled by the run itself: one whose own pages yield no programmes is reported in rejects and replaced (§4 Q16), never papered over.",
+  "note": "The universities this phase covers, in the order they are staged (phase-2 spec §4 Q2). Fifteen Dutch and fifteen German universities were selected by the data criterion — an official website and English-taught programmes in our four fields — and this file now holds the nineteen whose own pages actually yielded a programme list. The eleven below yielded none and are deferred rather than dropped: their reason is in data/staged/rejects.json, and Q16's rule (replace a university we cannot source) is a decision recorded in docs/progress.md, not taken silently here.",
+  "criterion": "Has an official website on Wikidata (P856) and publishes English-taught bachelor's or master's programmes in computer science, data science, mechanical engineering or business administration. Whether a university can be sourced is settled by the run, and eleven failed it: their catalogues are JavaScript search applications (TU Dresden's SINS, Utrecht, Groningen, Twente, the VU, Tilburg, RWTH, KIT, Freiburg, Göttingen, Bonn, Cologne) rather than pages a stdlib parser can read.",
   "qids": [
     "Q752663",
     "Q214341",
     "Q280824",
     "Q156598",
     "Q221653",
-    "Q850730",
     "Q1547084",
     "Q1137652",
-    "Q632004",
-    "Q1065414",
-    "Q595668",
     "Q422208",
     "Q633529",
     "Q1407397",
     "Q1516779",
     "Q157808",
-    "Q273263",
     "Q151510",
     "Q51985",
-    "Q158158",
-    "Q309988",
     "Q310695",
     "Q122453",
-    "Q153987",
-    "Q152838",
-    "Q152171",
     "Q156725",
-    "Q54096",
     "Q317070",
     "Q40025"
+  ],
+  "deferred": [
+    {
+      "qid": "Q850730",
+      "name_en": "University of Groningen",
+      "reason": "no programme list reachable"
+    },
+    {
+      "qid": "Q632004",
+      "name_en": "Radboud University",
+      "reason": "no programme list reachable"
+    },
+    {
+      "qid": "Q1065414",
+      "name_en": "Vrije Universiteit Amsterdam",
+      "reason": "no programme list reachable"
+    },
+    {
+      "qid": "Q595668",
+      "name_en": "Tilburg University",
+      "reason": "no programme list reachable"
+    },
+    {
+      "qid": "Q273263",
+      "name_en": "RWTH Aachen University",
+      "reason": "no programme list reachable"
+    },
+    {
+      "qid": "Q158158",
+      "name_en": "TU Dresden",
+      "reason": "no programme list reachable"
+    },
+    {
+      "qid": "Q309988",
+      "name_en": "Karlsruhe Institute of Technology",
+      "reason": "no programme list reachable"
+    },
+    {
+      "qid": "Q153987",
+      "name_en": "University of Freiburg",
+      "reason": "no programme list reachable"
+    },
+    {
+      "qid": "Q152838",
+      "name_en": "University of Göttingen",
+      "reason": "no programme list reachable"
+    },
+    {
+      "qid": "Q152171",
+      "name_en": "University of Bonn",
+      "reason": "no programme list reachable"
+    },
+    {
+      "qid": "Q54096",
+      "name_en": "University of Cologne",
+      "reason": "no programme list reachable"
+    }
+  ],
+  "below_the_two_programme_bar": [
+    {
+      "qid": "Q1547084",
+      "name_en": "University of Twente",
+      "programmes": 1
+    },
+    {
+      "qid": "Q157808",
+      "name_en": "Technical University of Munich",
+      "programmes": 1
+    },
+    {
+      "qid": "Q317070",
+      "name_en": "University of Mannheim",
+      "programmes": 1
+    },
+    {
+      "qid": "Q40025",
+      "name_en": "University of Erlangen–Nuremberg",
+      "programmes": 1
+    }
   ]
 }

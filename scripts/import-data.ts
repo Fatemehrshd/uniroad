@@ -465,6 +465,31 @@ async function main() {
     return { counts, importedIds };
   });
 
+  // --- universities no longer staged ---------------------------------------------
+  // The staged file is the whole truth about imported rows: a university the review removed must not
+  // stay in the database, or the product keeps showing a profile somebody decided against. Only rows
+  // *this importer wrote* are touched (`wikidata_id` is set), so hand-made or seeded rows are safe.
+  const stagedSlugs = new Set(staged.universities.map((university) => university.slug));
+  const stale = (await db.select().from(schema.universities)).filter(
+    (university) => university.wikidataId !== null && !stagedSlugs.has(university.slug),
+  );
+  if (stale.length > 0) {
+    console.log(`removing ${stale.length} universities no longer in the staged file:`);
+    for (const university of stale) console.log(`  · ${university.slug} (${university.wikidataId})`);
+    for (const university of stale) {
+      // The child tables that do not cascade are deleted first, explicitly, so the order is visible
+      // rather than depending on a foreign key's behaviour.
+      await db.delete(schema.programDeadlines).where(eq(schema.programDeadlines.universityId, university.id));
+      await db.delete(schema.admissionRequirements).where(eq(schema.admissionRequirements.universityId, university.id));
+      await db.delete(schema.universityCosts).where(eq(schema.universityCosts.universityId, university.id));
+      await db.delete(schema.rankings).where(eq(schema.rankings.universityId, university.id));
+      await db.delete(schema.programs).where(eq(schema.programs.universityId, university.id));
+      await db.delete(schema.universityImages).where(eq(schema.universityImages.universityId, university.id));
+      await db.delete(schema.docChunks).where(eq(schema.docChunks.universityId, university.id));
+      await db.delete(schema.universities).where(eq(schema.universities.id, university.id));
+    }
+  }
+
   // --- the digest: the idempotency check -----------------------------------------
   const ids = counts.importedIds;
   const [universities, programs, images, costs, admission, deadlines, rankingRows] = await Promise.all([
