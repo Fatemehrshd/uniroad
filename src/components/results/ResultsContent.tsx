@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { CompareSelectionBar } from "@/components/compare/CompareSelectionBar";
 import { ActiveFilterChips } from "@/components/filters/ActiveFilterChips";
 import { FilterPanel } from "@/components/filters/FilterPanel";
 import { SortSelect } from "@/components/filters/SortSelect";
@@ -135,6 +136,10 @@ export async function ResultsContent({
             </a>
           </div>
         </div>
+
+        {/* The compare bar the design draws: it appears when something is selected, and it is the way
+            to the compare table. Nothing about it is server-side — the selection is in the browser. */}
+        <CompareSelectionBar locale={locale} />
       </div>
     </div>
   );

@@ -136,6 +136,33 @@
     "emptyBody": "Save a university from the results page and it waits for you here, in this browser.",
     "browse": "Browse universities"
   },
+  "Compare": {
+    "title": "See your options side by side.",
+    "lead": "Compare up to three universities, row by row, with the page each figure came from.",
+    "placesFilled": "{count} of {limit} places filled",
+    "clearAll": "Clear all",
+    "remove": "Remove",
+    "viewUniversity": "View university",
+    "note": "Collected from the universities' own pages · not yet verified",
+    "missing": "Not in our data yet",
+    "selected": "{count, plural, one {# university selected} other {# universities selected}}",
+    "addOneMore": "Add one more if you like.",
+    "compare": "Compare",
+    "join": " · ",
+    "emptyTitle": "Nothing to compare yet.",
+    "emptyBody": "Add up to three universities from the results page and they line up here, side by side.",
+    "browse": "Browse universities",
+    "row": {
+      "program": "Program",
+      "degreeDuration": "Degree / duration",
+      "language": "Language",
+      "tuition": "Annual tuition",
+      "deadline": "Deadline",
+      "applicationFee": "Application fee",
+      "testOverall": "{test} overall",
+      "testOverallGeneric": "English test overall"
+    }
+  },
   "Card": {
     "save": "Save",
     "saved": "Saved",
