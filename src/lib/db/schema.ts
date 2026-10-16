@@ -374,12 +374,16 @@ export const sources = pgTable("sources", {
 });
 
 /**
- * The RAG pieces the chatbot searches. Empty until phase 3.
+ * The RAG pieces the chatbot searches.
  *
- * `embedding` is nullable on purpose: the schema proposal lists it without a null
- * note, but a chunk that has not been embedded yet (or is being re-embedded after a
- * model change — see the open question about 768 vs 384 dimensions) is a normal
- * intermediate state, and `NOT NULL` would force a migration later.
+ * `embedding` is nullable on purpose: a chunk that has not been embedded yet (or is being re-embedded
+ * after a model change) is a normal intermediate state, and `NOT NULL` would force a migration later.
+ *
+ * The width is **1024**, migrated from 768 by `0006`. 768 came from Gemini's `text-embedding-004`,
+ * which never ran on this machine; the provider the phase actually uses, Voyage, has no 768-wide model
+ * and refuses to truncate to one, so the column follows the model. `EMBEDDING_DIMENSIONS` in
+ * `src/lib/chat/dimensions.ts` is the same number, and the ingest refuses to write a vector whose
+ * width disagrees with it.
  */
 export const docChunks = pgTable(
   "doc_chunks",
@@ -396,7 +400,7 @@ export const docChunks = pgTable(
     chunkIndex: integer("chunk_index").notNull(),
     content: text("content").notNull(),
     tokenCount: integer("token_count"),
-    embedding: vector("embedding", { dimensions: 768 }),
+    embedding: vector("embedding", { dimensions: 1024 }),
     /**
      * Which model produced `embedding`.
      *
@@ -405,6 +409,15 @@ export const docChunks = pgTable(
      * returns confident nonsense. Nullable because a chunk may exist before it is embedded.
      */
     embeddingModel: text("embedding_model"),
+    /**
+     * `sources.content_hash` at the moment this chunk was embedded.
+     *
+     * Without it, "already embedded" could only mean "some chunks of this page were made by this
+     * model" — and a page whose text the importer had since replaced was skipped, leaving the index
+     * serving vectors of text that is no longer stored. The pair `(source_id, chunk_index)` makes a
+     * chunk unique, not current; this column is what makes it current.
+     */
+    sourceHash: text("source_hash"),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
       .defaultNow(),
