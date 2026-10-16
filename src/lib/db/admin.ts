@@ -1,5 +1,6 @@
 import { asc, eq, inArray, sql } from "drizzle-orm";
 import { localIsoDate } from "@/lib/format";
+import type { AdminUniversityRecord, AdminUniversityUpdate } from "@/lib/schemas";
 import { getDb } from "./index";
 import {
   admissionRequirements,
@@ -107,27 +108,6 @@ export async function verifyUniversityProfile(slug: string): Promise<VerifyResul
   return { ok: true, lastVerified: today, counts };
 }
 
-/** The one university row the editor loads, with both languages' text as stored. */
-export type AdminUniversityRecord = {
-  slug: string;
-  nameEn: string;
-  nameFa: string;
-  cityEn: string | null;
-  cityFa: string | null;
-  websiteUrl: string;
-  institutionType: string | null;
-  foundedYear: number | null;
-  studentCount: number | null;
-  summaryEn: string | null;
-  summaryFa: string | null;
-  descriptionEn: string | null;
-  descriptionFa: string | null;
-  sourceUrl: string;
-  verified: boolean;
-  lastVerified: string | null;
-  countryName: string;
-};
-
 export async function getUniversityForAdmin(slug: string): Promise<AdminUniversityRecord | null> {
   const db = getDb();
 
@@ -168,23 +148,7 @@ export async function getUniversityForAdmin(slug: string): Promise<AdminUniversi
  */
 export async function updateUniversityProfile(
   slug: string,
-  values: {
-    nameEn: string;
-    nameFa: string;
-    cityEn: string | null;
-    cityFa: string | null;
-    websiteUrl: string;
-    institutionType: string | null;
-    foundedYear: number | null;
-    studentCount: number | null;
-    summaryEn: string | null;
-    summaryFa: string | null;
-    descriptionEn: string | null;
-    descriptionFa: string | null;
-    sourceUrl: string;
-    verified: boolean;
-    lastVerified: string | null;
-  },
+  values: AdminUniversityUpdate,
 ): Promise<boolean> {
   const db = getDb();
 

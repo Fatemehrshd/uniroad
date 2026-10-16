@@ -181,11 +181,38 @@
       "verified": "Verified",
       "notVerified": "Not yet verified",
       "noSource": "No source — cannot be verified",
+      "edit": "Edit",
       "count": "{count, plural, one {# university} other {# universities}}"
     },
     "verify": {
       "action": "Verify",
       "done": "Verified. The page now reads “Last verified” under each block."
+    },
+    "edit": {
+      "back": "Back to the list",
+      "save": "Save profile",
+      "saving": "Saving…",
+      "saved": "Saved. The public page shows the stored values now.",
+      "invalid": "Some fields are not valid. Check that the two URLs are full http(s) addresses and that the years and student counts are numbers.",
+      "verifiedOn": "A person verified this profile on {date}.",
+      "notVerified": "This profile is not verified yet. Use Verify on the list when you have checked it against its source."
+    },
+    "fields": {
+      "nameEn": "Name (English)",
+      "nameFa": "Name (Persian)",
+      "cityEn": "City (English)",
+      "cityFa": "City (Persian)",
+      "websiteUrl": "Official website",
+      "sourceUrl": "Source page",
+      "sourceHint": "Required. Verifying a profile with no source is refused.",
+      "institutionType": "Institution type",
+      "institutionUnknown": "Not stated",
+      "foundedYear": "Founded year",
+      "studentCount": "Students",
+      "summaryEn": "Card summary (English)",
+      "summaryFa": "Card summary (Persian)",
+      "descriptionEn": "Overview (English)",
+      "descriptionFa": "Overview (Persian)"
     }
   },
   "Card": {

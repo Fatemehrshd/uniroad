@@ -7,6 +7,7 @@ import { AdminVerifyButton } from "@/components/admin/AdminVerifyButton";
 import { Badge } from "@/components/ui/badge";
 import { adminToken, isAdminRequest } from "@/lib/admin/session";
 import { listUniversitiesForAdmin } from "@/lib/db/queries";
+import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
 /**
@@ -85,6 +86,13 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/admin">
               {!row.hasSource && (
                 <span className="text-caption text-danger-ink">{t("list.noSource")}</span>
               )}
+
+              <Link
+                href={`/admin/${row.slug}`}
+                className="rounded-xs text-label text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                {t("list.edit")}
+              </Link>
 
               <AdminVerifyButton slug={row.slug} disabled={!row.hasSource} />
             </li>

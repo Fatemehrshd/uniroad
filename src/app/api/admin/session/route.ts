@@ -7,7 +7,7 @@ import {
   sessionValue,
 } from "@/lib/admin/session";
 import { apiErrorResponse, handleRouteError } from "@/lib/api";
-import { adminSessionResponseSchema, adminSignInSchema } from "@/lib/schemas";
+import { adminOkResponseSchema, adminSignInSchema } from "@/lib/schemas";
 
 /**
  * `POST /api/admin/session` — sign in with the token, `DELETE` — sign out.
@@ -30,7 +30,7 @@ export async function POST(request: Request) {
       return apiErrorResponse("UNAUTHORIZED", "That admin token was not right.");
     }
 
-    const response = NextResponse.json(adminSessionResponseSchema.parse({ ok: true }));
+    const response = NextResponse.json(adminOkResponseSchema.parse({ ok: true }));
     response.cookies.set({
       name: ADMIN_COOKIE,
       value: sessionValue(body.token),
@@ -49,7 +49,7 @@ export async function DELETE() {
     return apiErrorResponse("NOT_FOUND", "The admin panel is not configured.");
   }
 
-  const response = NextResponse.json(adminSessionResponseSchema.parse({ ok: true }));
+  const response = NextResponse.json(adminOkResponseSchema.parse({ ok: true }));
   response.cookies.set({
     name: ADMIN_COOKIE,
     value: "",

@@ -213,10 +213,15 @@ no password hashing for a single operator, and a cookie that carries an HMAC of 
 token. Unset means closed: a build with no `ADMIN_TOKEN` must not expose writes, so the routes answer `404`.
 
 **Q8 — The panel edits the university profile, and the phase says so.** Names, city, website, institution
-type, founded year, student count, summary, description, source and the verified state are editable.
-Programme-, cost- and admission-level editing is deliberately deferred; the limitations section in
-`progress.md` names it, because a panel that looks like it edits everything but does not is worse than one
-that edits a clear subset.
+type, founded year, student count, summary, description and the source page are editable. Programme-,
+cost- and admission-level editing is deliberately deferred; the limitations section in `progress.md` names
+it, because a panel that looks like it edits everything but does not is worse than one that edits a clear
+subset.
+
+**Q8b — The editor does not write the verified flag.** Turning a row into "a person checked this" is its own
+act with a cascade over the whole profile — the Verify button, which is the same function `npm run db:verify`
+calls. A form that could set the flag alone would happily produce a page whose hero says verified while every
+block under it says not, so the flag is not a form field.
 
 **Q9 — Verify is one action over the whole profile**, the same one `npm run db:verify` performs, because
 "three profiles in full" is how the review works (§4 Q17 of phase 2). The panel does not offer a
