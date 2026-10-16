@@ -127,13 +127,23 @@ export async function UniversityHero({
             {institutionType && ` · ${institutionType}`}
           </p>
         </div>
-        {/* Save / Add to compare stay inert in phase 1 (phase-4 features), exactly as drawn. */}
+        {/* Save / Add to compare stay inert (phase-4 features), exactly as drawn — and they *say* so:
+            they look like buttons, so a reader using a screen reader is told they do nothing rather
+            than finding a control that cannot be reached or activated. */}
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-2 text-label text-primary">
+          <span
+            aria-disabled="true"
+            title={t("comingLater")}
+            className="inline-flex cursor-default items-center gap-1.5 rounded-md border border-border px-3 py-2 text-label text-primary"
+          >
             <Bookmark aria-hidden="true" className="size-3.5" />
             {t("saved")}
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-2 text-label text-primary">
+          <span
+            aria-disabled="true"
+            title={t("comingLater")}
+            className="inline-flex cursor-default items-center gap-1.5 rounded-md border border-border px-3 py-2 text-label text-primary"
+          >
             <Scale aria-hidden="true" className="size-3.5" />
             {t("addToCompare")}
           </span>

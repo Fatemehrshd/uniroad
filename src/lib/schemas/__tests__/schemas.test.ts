@@ -112,6 +112,9 @@ describe("university card", () => {
         languages: ["en"],
         tuition: { amount: 22000, currency: "EUR", period: "year" },
         tuitionScope: "programme",
+        // Every datum links the page it came from (phase 1), so a programme without one is not a card
+        // we can render. This fixture had drifted behind that rule, which is why this test was red.
+        sourceUrl: "https://example.org/programs/msc-computer-science",
       },
       nextDeadline: {
         audience: "international",
@@ -119,6 +122,7 @@ describe("university card", () => {
         closesOn: "2027-01-15",
         isSample: true,
         textTranslated: false,
+        sourceUrl: "https://example.org/admission/deadlines",
       },
     };
 
@@ -127,6 +131,26 @@ describe("university card", () => {
       universityCardSchema.safeParse({
         ...withProgram,
         nextDeadline: { ...withProgram.nextDeadline, closesOn: "15/01/2027" },
+      }).success,
+    ).toBe(false);
+  });
+
+  it("refuses a programme with no page behind it", () => {
+    // The same rule from the other side: the source link is required, not decoration.
+    expect(
+      universityCardSchema.safeParse({
+        ...card,
+        featuredProgram: {
+          id: UNIVERSITY_ID,
+          name: "MSc Computer Science",
+          degreeLevel: "master",
+          fieldSlug: "computer-science",
+          fieldName: "Computer Science",
+          durationMonths: 24,
+          languages: ["en"],
+          tuition: null,
+          tuitionScope: null,
+        },
       }).success,
     ).toBe(false);
   });

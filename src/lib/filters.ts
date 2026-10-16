@@ -1,5 +1,11 @@
 import type { DegreeLevel, Locale, TuitionBand, UniversitySearchQuery } from "@/lib/schemas";
-import { sortSchema, tuitionBandSchema, universitySearchQuerySchema } from "@/lib/schemas";
+import {
+  degreeLevelSchema,
+  slugSchema,
+  sortSchema,
+  tuitionBandSchema,
+  universitySearchQuerySchema,
+} from "@/lib/schemas";
 import { bandToRange } from "./format";
 
 /* ------------------------------------------------------------------ *
@@ -70,15 +76,56 @@ export function readFilters(
   const page = Number(firstValue(searchParams.page) ?? 1);
 
   return {
-    q: firstValue(searchParams.q),
-    countries: listValue(searchParams.country).map((code) => code.toUpperCase()),
-    fields: listValue(searchParams.field),
-    degrees: listValue(searchParams.degree) as DegreeLevel[],
+    q: readQuery(firstValue(searchParams.q)),
+    countries: keep(listValue(searchParams.country).map((code) => code.toUpperCase()), isCountryCode, MAX_ACTIVE.countries),
+    fields: keep(listValue(searchParams.field), isSlug, MAX_ACTIVE.fields),
+    degrees: keep(listValue(searchParams.degree), isDegree, MAX_ACTIVE.degrees) as DegreeLevel[],
     tuition: oneOf(firstValue(searchParams.tuition), TUITION_BANDS, "any"),
-    language: firstValue(searchParams.language)?.toLowerCase(),
+    language: readLanguage(firstValue(searchParams.language)),
     sort: oneOf(firstValue(searchParams.sort), SORT_OPTIONS, "best_match"),
-    page: Number.isFinite(page) && page >= 1 ? Math.floor(page) : 1,
+    page: Number.isInteger(page) && page >= 1 && page <= MAX_PAGE ? page : 1,
   };
+}
+
+/**
+ * The same limits `universitySearchQuerySchema` enforces, applied here by **dropping** what does not
+ * fit rather than by rejecting the whole URL.
+ *
+ * Everything in the query string is hand-editable, and a shared or crawled link is not a bug in the
+ * reader's typing: `?q=a`, `?degree=diploma`, `?country=USA`, `?language=english`, `?page=9999` all
+ * used to reach the search schema, throw a `ZodError` inside a server component, and render the
+ * full-page "Something went wrong" screen with no way back except editing the URL. An unusable value
+ * is a filter that was not applied — which is what the filter row already says.
+ */
+const MAX_ACTIVE = { countries: 10, fields: 10, degrees: 3 };
+const MAX_PAGE = 1000;
+
+function keep<T>(values: T[], ok: (value: T) => boolean, max: number): T[] {
+  return values.filter(ok).slice(0, max);
+}
+
+function isCountryCode(value: string): boolean {
+  return /^[A-Z]{2}$/.test(value);
+}
+
+function isSlug(value: string): boolean {
+  return slugSchema.safeParse(value).success;
+}
+
+function isDegree(value: string): value is DegreeLevel {
+  return (degreeLevelSchema.options as readonly string[]).includes(value);
+}
+
+/** Free text the schema accepts: 2–80 characters once trimmed. */
+function readQuery(value: string | undefined): string | undefined {
+  const trimmed = value?.trim();
+  return trimmed !== undefined && trimmed.length >= 2 && trimmed.length <= 80 ? trimmed : undefined;
+}
+
+/** An ISO 639-1 code, or nothing. */
+function readLanguage(value: string | undefined): string | undefined {
+  const lower = value?.trim().toLowerCase();
+  return lower !== undefined && /^[a-z]{2}$/.test(lower) ? lower : undefined;
 }
 
 /** Filters → query object. Unset filters are omitted so URLs stay short and shareable. */

@@ -239,3 +239,46 @@ describe("chips", () => {
     expect(buildFilterChips(EMPTY_FILTERS, labels)).toEqual([]);
   });
 });
+
+/* ------------------------------------------------------------------ *
+ * The query string is hand-editable, and a shared or crawled link is not the reader's mistake.
+ *
+ * Everything `universitySearchQuerySchema` would reject used to travel from the URL into the search
+ * query, throw a `ZodError` inside a server component, and render the full-page "Something went
+ * wrong" screen — reachable from a search engine, unfixable from the UI. Each of these was one such
+ * URL, and each must degrade to "that filter was not applied" instead.
+ * ------------------------------------------------------------------ */
+describe("a filter value the contract would refuse", () => {
+  it("is dropped rather than thrown at the reader", () => {
+    const cases: Record<string, string>[] = [
+      { q: "a" }, // shorter than the schema's 2 characters
+      { q: "x".repeat(81) }, // longer than its 80
+      { degree: "diploma" },
+      { country: "USA" }, // not a two-letter code
+      { language: "english" }, // not ISO 639-1
+      { field: "Not-A-Slug" },
+      { page: "9999" }, // past the schema's ceiling
+      { page: "-3" },
+    ];
+
+    for (const params of cases) {
+      const filters = readFilters(params);
+      // The point is not which value was dropped but that the page can still be built from this state.
+      expect(() => filtersToSearchQuery(filters, "en")).not.toThrow();
+    }
+  });
+
+  it("keeps the values around it, so one bad parameter does not clear the search", () => {
+    const filters = readFilters({ q: "delft", country: "USA,nl", degree: "diploma,master" });
+
+    expect(filters.q).toBe("delft");
+    expect(filters.countries).toEqual(["NL"]);
+    expect(filters.degrees).toEqual(["master"]);
+  });
+
+  it("caps how many values one URL can turn into", () => {
+    const many = Array.from({ length: 50 }, () => "NL").join(",");
+    expect(readFilters({ country: many }).countries).toHaveLength(10);
+    expect(() => filtersToSearchQuery(readFilters({ country: many }), "en")).not.toThrow();
+  });
+});

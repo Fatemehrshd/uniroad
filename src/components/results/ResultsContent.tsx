@@ -1,4 +1,4 @@
-import { ArrowUp } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { ActiveFilterChips } from "@/components/filters/ActiveFilterChips";
 import { FilterPanel } from "@/components/filters/FilterPanel";
@@ -8,9 +8,10 @@ import { UniversityCard } from "@/components/universities/UniversityCard";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { getFilterOptions, searchUniversities } from "@/lib/db/queries";
-import { filtersToSearchQuery } from "@/lib/filters";
+import { filtersToSearchQuery, filtersToSearchString } from "@/lib/filters";
 import type { SearchFilters } from "@/lib/filters";
 import type { Locale } from "@/lib/schemas";
+import { cn } from "@/lib/utils";
 
 /**
  * The results list. Every filter, the sort order and the page come from the URL, so a
@@ -92,15 +93,47 @@ export async function ResultsContent({
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
           <p className="text-label text-muted">
-            {t("showingAll", { count: results.total })}
+            {results.page === 1 && !results.hasMore
+              ? // The design's copy was written against a three-university sample, where "Showing all 3"
+                // was true. At nineteen rows, twelve a page, it was not: seven universities could not be
+                // reached from the UI at all while the page said it was showing all of them. The sentence
+                // survives for the one case it is accurate in — everything on a single page — and the
+                // last page is a range too, because "showing all 19" while showing rows 13–19 is the
+                // same lie in a different place.
+                t("showingAll", { count: results.total })
+              : t("showingRange", {
+                  from: (results.page - 1) * results.pageSize + 1,
+                  to: (results.page - 1) * results.pageSize + results.items.length,
+                  total: results.total,
+                })}
           </p>
-          <a
-            href="#top"
-            className="inline-flex items-center gap-1.5 rounded-xs text-label text-primary underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            {t("backToTop")}
-            <ArrowUp aria-hidden="true" className="size-3.5" />
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            {results.page > 1 && (
+              <Link
+                href={`/universities?${filtersToSearchString({ ...filters, page: results.page - 1 })}`}
+                className="inline-flex items-center gap-1.5 rounded-xs text-label text-primary underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <ArrowLeft aria-hidden="true" className="size-3.5 rtl:-scale-x-100" />
+                {t("previousPage")}
+              </Link>
+            )}
+            {results.hasMore && (
+              <Link
+                href={`/universities?${filtersToSearchString({ ...filters, page: results.page + 1 })}`}
+                className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-1.5")}
+              >
+                {t("nextPage")}
+                <ArrowRight aria-hidden="true" className="size-3.5 rtl:-scale-x-100" />
+              </Link>
+            )}
+            <a
+              href="#top"
+              className="inline-flex items-center gap-1.5 rounded-xs text-label text-primary underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {t("backToTop")}
+              <ArrowUp aria-hidden="true" className="size-3.5" />
+            </a>
+          </div>
         </div>
       </div>
     </div>

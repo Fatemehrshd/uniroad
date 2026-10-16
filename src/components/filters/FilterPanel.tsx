@@ -160,13 +160,19 @@ export async function FilterPanel({
               className="h-11 w-full rounded-md border border-border bg-surface px-3 text-body text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <option value="">{t("languageAny")}</option>
+              {/* Every language the corpus contains: Dutch programmes were filterable by nothing. */}
               <option value="en">{t("languages.en")}</option>
               <option value="de">{t("languages.de")}</option>
+              <option value="nl">{t("languages.nl")}</option>
             </select>
           </fieldset>
 
-          {/* Sort travels with the same form so it is never lost. */}
-          <input type="hidden" name="sort" value={filters.sort} />
+          {/*
+            `sort` deliberately has **no hidden input here**. `SortSelect` already submits its own
+            `sort` into this form (through `form="filters"`), and a hidden copy alongside it submits
+            twice: the browser sends both values, `readFilters` reads the first, and the hidden one —
+            the value from *before* the change — always won. The control looked live and did nothing.
+          */}
         </>
       )}
 

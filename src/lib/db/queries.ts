@@ -82,17 +82,23 @@ export type FilterOptions = {
 export async function getFilterOptions(locale: Locale): Promise<FilterOptions> {
   const db = getDb();
 
+  // Ordered by the name the reader sees. Ordering by the English name put the Persian list in an order
+  // that looks random to a Persian reader — "آلمان" sitting between "سوئد" and "هلند" because the
+  // sort was happening on "Germany" and "Netherlands".
+  const countryName = locale === "fa" ? countries.nameFa : countries.nameEn;
+  const fieldName = locale === "fa" ? studyFields.nameFa : studyFields.nameEn;
+
   const [countryRows, fieldRows, degreeRows] = await Promise.all([
     db
       .select()
       .from(countries)
       .where(eq(countries.isActive, true))
-      .orderBy(asc(countries.nameEn)),
+      .orderBy(asc(countryName)),
     db
       .select()
       .from(studyFields)
       .where(eq(studyFields.isActive, true))
-      .orderBy(asc(studyFields.sortOrder), asc(studyFields.nameEn)),
+      .orderBy(asc(studyFields.sortOrder), asc(fieldName)),
     db.selectDistinct({ degreeLevel: programs.degreeLevel }).from(programs),
   ]);
 

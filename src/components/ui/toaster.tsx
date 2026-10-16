@@ -3,14 +3,20 @@
 import { useLocale } from "next-intl";
 import { Toaster as SonnerToaster } from "sonner";
 
-/** Sonner toasts, styled with our tokens and flipped for Persian. */
+/**
+ * Sonner toasts, styled with our tokens and flipped for Persian.
+ *
+ * At the **top** rather than the bottom: the assistant's chat button now owns the bottom corner on every
+ * page, and a toast centred along the bottom edge covered it — and, when the chat itself failed, the
+ * composer the reader was looking at.
+ */
 export function Toaster() {
   const locale = useLocale();
 
   return (
     <SonnerToaster
       dir={locale === "fa" ? "rtl" : "ltr"}
-      position="bottom-center"
+      position="top-center"
       toastOptions={{
         classNames: {
           toast:

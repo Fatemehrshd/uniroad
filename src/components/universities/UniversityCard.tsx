@@ -9,6 +9,14 @@ import type { Locale, UniversityCard as UniversityCardData } from "@/lib/schemas
 import { cn } from "@/lib/utils";
 import { CardActions } from "./CardActions";
 
+/** The tuition period, so a semester fee is not labelled "/ year" (the card hardcoded that). */
+const PERIOD_KEYS = {
+  year: "perYear",
+  semester: "perSemester",
+  month: "perMonth",
+  one_time: "oneTime",
+} as const;
+
 /**
  * The university card, in the two shapes the design uses:
  * - `card` — photo on top (home, "A few places to begin");
@@ -116,7 +124,8 @@ export async function UniversityCard({
               className="rounded-xs underline-offset-2 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <bdi dir="ltr">
-                {formatAmount(program.tuition.amount, program.tuition.currency, locale)} {t("perYear")}
+                {formatAmount(program.tuition.amount, program.tuition.currency, locale)}{" "}
+                {t(PERIOD_KEYS[program.tuition.period])}
               </bdi>
             </a>
             {program.tuitionScope === "university" && (
