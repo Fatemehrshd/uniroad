@@ -20,6 +20,7 @@
     "db:import": "node --env-file=.env --import tsx scripts/import-data.ts",
     "db:verify": "node --env-file=.env --import tsx scripts/verify-record.ts",
     "db:embed": "node --env-file=.env --import tsx scripts/embed.ts",
+    "chat:eval": "node --env-file=.env --import tsx scripts/eval-chat.ts",
     "photos:fetch": "node scripts/fetch-commons-photos.mjs"
   },
   "dependencies": {

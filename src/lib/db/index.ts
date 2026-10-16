@@ -50,6 +50,23 @@ export function getDb() {
   return globalForDb.__uniroadDb.db;
 }
 
+/**
+ * Closes the pool — for **scripts**, not for the app.
+ *
+ * A Next process keeps its pool for its whole life, which is the point of caching it on `globalThis`.
+ * A standalone script that reached the database through `getDb()` is a different animal: the open pool
+ * keeps Node's event loop alive, so the script prints its result and then simply never exits. That is
+ * exactly what `npm run chat:eval` did — a full pass looked like a hang, and only a *failing* run
+ * exited, because that path called `process.exit`. Anything else importing `getDb()` from a script
+ * should end with this too.
+ */
+export async function closeDb(): Promise<void> {
+  const existing = globalForDb.__uniroadDb;
+  if (!existing) return;
+  globalForDb.__uniroadDb = undefined;
+  await existing.client.end();
+}
+
 /** `DATABASE_POOL_MAX` when it is a positive number, otherwise 5. */
 function poolMax(): number {
   const parsed = Number(process.env.DATABASE_POOL_MAX ?? "");
