@@ -1,5 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { AskAiPanel } from "@/components/chat/AskAiPanel";
 import { SourceLink } from "@/components/trust/SourceLink";
 import { TrustLine } from "@/components/trust/TrustLine";
 import { Badge } from "@/components/ui/badge";
@@ -419,40 +420,20 @@ export async function InsuranceTab({
 }
 
 /* ------------------------------------------------------------------ *
- * Ask AI — layout now, assistant in phase 3
+ * Ask AI — the grounded assistant (phase 3)
  * ------------------------------------------------------------------ */
 
+/**
+ * The tab itself is a thin server component: it hands the panel the three things the assistant needs
+ * and lets the client component own the conversation. The `university` object is deliberately not
+ * passed whole — it is a large record and the panel would only serialise it to read three fields.
+ */
 export async function AskAiTab({ university }: { university: UniversityDetail }) {
-  const t = await getTranslations("University.askAi");
-
   return (
-    <section className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-5 sm:p-6">
-      <div className="flex flex-col gap-1">
-        <h2 className="text-panel text-ink lg:text-panel-lg">{t("title")}</h2>
-        <p className="text-label text-muted">{t("about", { name: university.name })}</p>
-      </div>
-      <p className="max-w-prose text-body text-ink">{t("body")}</p>
-      <p className="rounded-lg bg-surface-muted p-4 text-caption text-muted">
-        {t("disclaimer")}
-      </p>
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-label text-muted">{t("tryAsking")}</span>
-        <span className="rounded-pill bg-primary-soft px-3 py-1.5 text-label text-primary">
-          {t("questionDocuments")}
-        </span>
-        <span className="rounded-pill bg-primary-soft px-3 py-1.5 text-label text-primary">
-          {t("questionDeadline")}
-        </span>
-      </div>
-      <a
-        href={university.websiteUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex w-fit items-center gap-1.5 text-label text-primary hover:underline"
-      >
-        {university.websiteUrl}
-        <ExternalLink aria-hidden="true" className="size-3.5" />
-      </a>
-    </section>
+    <AskAiPanel
+      universityName={university.name}
+      universitySlug={university.slug}
+      websiteUrl={university.websiteUrl}
+    />
   );
 }

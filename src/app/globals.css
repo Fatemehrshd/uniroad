@@ -115,6 +115,13 @@
   --text-body--line-height: 1.5;
   --text-body--font-weight: 400;
 
+  /* The design's 15px/30 step, which three components asked for as `text-body-lg` while no such
+     utility existed — so the fact strip and the programme names silently fell back to 14px. The
+     token file gives the same 15px/30 for Inter and Vazirmatn, so one definition covers both. */
+  --text-body-lg: 15px;
+  --text-body-lg--line-height: 2;
+  --text-body-lg--font-weight: 400;
+
   --text-body-sm: 13px;
   --text-body-sm--line-height: 1.54;
   --text-body-sm--font-weight: 400;

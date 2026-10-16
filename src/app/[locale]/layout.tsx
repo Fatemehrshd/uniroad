@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { ChatWidget } from "@/components/chat/ChatWidget";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { Footer } from "@/components/layout/Footer";
 import { Toaster } from "@/components/ui/toaster";
@@ -66,6 +67,13 @@ export default async function LocaleLayout({
           </Suspense>
           {children}
           <Footer />
+          {/* The assistant, as a floating button on every page. It takes the university from the URL,
+              so it is the same one conversation whether it is opened here or from the Ask AI tab.
+              It reads `usePathname`, which under `cacheComponents` has to sit in a Suspense boundary
+              of its own — the same reason the header has one. */}
+          <Suspense fallback={null}>
+            <ChatWidget />
+          </Suspense>
           <Toaster />
         </NextIntlClientProvider>
       </body>

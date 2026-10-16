@@ -115,6 +115,9 @@
     "title": "Your next chapter, narrowed down.",
     "count": "{count, plural, one {# university} other {# universities}}",
     "showingAll": "Showing all {count, number} universities",
+    "showingRange": "Showing {from, number}–{to, number} of {total, number} universities",
+    "nextPage": "Next page",
+    "previousPage": "Previous page",
     "backToTop": "Back to top"
   },
   "Card": {
@@ -123,8 +126,11 @@
     "added": "Added",
     "tuition": "Tuition:",
     "deadline": "Deadline:",
-    "duration": "{years, number} years",
+    "duration": "{years, plural, one {# year} other {# years}}",
     "perYear": "/ year",
+    "perSemester": "/ semester",
+    "perMonth": "/ month",
+    "oneTime": "one time",
     "photoCredit": "Photo: {credit}",
     "tuitionUniversityWide": "university-wide",
     "tuitionSourceTitle": "Open the page this tuition figure was read from",
@@ -134,6 +140,7 @@
     "breadcrumbHome": "Discover",
     "saved": "Saved",
     "addToCompare": "Add to compare",
+    "comingLater": "Saving and comparing arrive in phase 4.",
     "photoCredit": "Photo credit: {credit}",
     "institutionType": {
       "public": "Public research university",
@@ -225,14 +232,39 @@
     },
     "askAi": {
       "title": "Ask Uniroad AI",
-      "about": "About {name} · Sample conversation",
-      "body": "The assistant opens in phase 3. It will answer only from official pages we have stored, and every answer will link to the source it used.",
+      "about": "About {name}",
       "disclaimer": "AI can be wrong. Answers are not verified university advice. Follow the source links.",
       "tryAsking": "Try asking",
       "questionDocuments": "What documents do I need?",
-      "questionDeadline": "What is the application deadline?",
-      "noInformation": "We have not stored the official page that answers this yet — open the university website below."
+      "questionDeadline": "What is the application deadline?"
     }
+  },
+  "chat": {
+    "widget": {
+      "open": "Ask Uniroad AI",
+      "close": "Close the assistant",
+      "subtitle": "Grounded in the university's own pages",
+      "loading": "Opening the assistant…",
+      "noUniversity": "The assistant answers about one university at a time, from that university's own official pages. Open a university to ask about it.",
+      "browse": "Browse universities"
+    },
+    "answer": {
+      "noInformation": "We have not stored the official page that answers this yet — open the university website below."
+    },
+    "you": "YOU",
+    "assistant": "Uniroad AI",
+    "placeholder": "Ask about this university…",
+    "send": "Send",
+    "thinking": "Looking through the official pages…",
+    "sources": "Sources",
+    "sourcesNote": "Official university pages, in their original language.",
+    "helpful": "Was this helpful?",
+    "helpfulYes": "Yes",
+    "helpfulNo": "No",
+    "helpfulThanks": "Thanks — that helps us.",
+    "sensitive": "Don't share sensitive personal information.",
+    "confirm": "Confirm on the official university website.",
+    "openOfficial": "Open the official website"
   },
   "Toasts": {
     "phaseFour": "Saving and comparing arrive in phase 4."
