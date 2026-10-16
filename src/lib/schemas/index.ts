@@ -11,3 +11,4 @@ export * from "./common";
 export * from "./university";
 export * from "./search";
 export * from "./chat";
+export * from "./admin";

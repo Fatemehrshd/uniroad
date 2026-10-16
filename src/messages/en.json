@@ -31,6 +31,7 @@
     "goHome": "Back to the home page",
     "code": {
       "VALIDATION_ERROR": "That search was not valid. Check the filters and try again.",
+      "UNAUTHORIZED": "That admin token was not right.",
       "NOT_FOUND": "We could not find that university.",
       "RATE_LIMITED": "Too many messages. Please wait a moment and try again.",
       "UPSTREAM_ERROR": "A service we rely on is not answering. Please try again shortly.",
@@ -161,6 +162,26 @@
       "applicationFee": "Application fee",
       "testOverall": "{test} overall",
       "testOverallGeneric": "English test overall"
+    }
+  },
+  "Admin": {
+    "title": "Admin",
+    "lead": "Verify the profiles you have checked against the university's own page, and fix what the collector read wrong.",
+    "signOut": "Sign out",
+    "signIn": {
+      "title": "Sign in",
+      "lead": "The panel is opened with the token in this app's .env. There are no accounts — one token, one operator.",
+      "token": "Admin token",
+      "submit": "Sign in",
+      "signingIn": "Signing in…"
+    },
+    "list": {
+      "empty": "No universities imported yet.",
+      "rows": "{programs} programmes · {costs} costs · {admission} admission · {deadlines} deadlines",
+      "verified": "Verified",
+      "notVerified": "Not yet verified",
+      "noSource": "No source — cannot be verified",
+      "count": "{count, plural, one {# university} other {# universities}}"
     }
   },
   "Card": {

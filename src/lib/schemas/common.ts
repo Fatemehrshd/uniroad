@@ -18,7 +18,8 @@ export type Locale = z.infer<typeof localeSchema>;
  */
 export const errorCodeSchema = z.enum([
   "VALIDATION_ERROR", // 400 — the request body or query was wrong
-  "NOT_FOUND", // 404 — e.g. unknown university slug
+  "UNAUTHORIZED", // 401 — the admin token was missing or wrong
+  "NOT_FOUND", // 404 — e.g. unknown university slug, or the admin panel when no token is configured
   "RATE_LIMITED", // 429 — too many chat messages
   "UPSTREAM_ERROR", // 502 — the AI model or another external service failed
   "INTERNAL_ERROR", // 500 — anything unexpected on our side
@@ -34,6 +35,7 @@ export type ApiError = z.infer<typeof apiErrorSchema>;
 /** The single place that maps an error code to its HTTP status. */
 export const HTTP_STATUS_BY_ERROR_CODE = {
   VALIDATION_ERROR: 400,
+  UNAUTHORIZED: 401,
   NOT_FOUND: 404,
   RATE_LIMITED: 429,
   UPSTREAM_ERROR: 502,

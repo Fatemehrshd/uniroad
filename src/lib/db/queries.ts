@@ -746,3 +746,69 @@ export async function countUniversities(): Promise<number> {
   const [row] = await db.select({ total: sql<number>`count(*)::int` }).from(universities);
   return row?.total ?? 0;
 }
+
+/* ------------------------------------------------------------------ *
+ * The admin panel's list (phase 4)
+ * ------------------------------------------------------------------ */
+
+export type AdminUniversityRow = {
+  slug: string;
+  nameEn: string;
+  nameFa: string;
+  countryName: string;
+  verified: boolean;
+  isSample: boolean;
+  lastVerified: string | null;
+  /** Whether there is a page to check the profile against — the one thing verifying requires. */
+  hasSource: boolean;
+  programs: number;
+  costs: number;
+  admission: number;
+  deadlines: number;
+};
+
+/**
+ * Every university, with its verified state and how many child rows we hold for it.
+ *
+ * One query with counted sub-selects rather than a count per row: the panel lists nineteen profiles
+ * today and would list thirty later, and a page that fans out is a page that gets slower as the data
+ * grows. This is a read for a person reviewing data, so it is not cached and not paginated — it is
+ * meant to be read whole.
+ */
+export async function listUniversitiesForAdmin(): Promise<AdminUniversityRow[]> {
+  const db = getDb();
+
+  const rows = await db
+    .select({
+      slug: universities.slug,
+      nameEn: universities.nameEn,
+      nameFa: universities.nameFa,
+      countryName: countries.nameEn,
+      verified: universities.verified,
+      isSample: universities.isSample,
+      sourceUrl: universities.sourceUrl,
+      lastVerified: dateOnly(universities.lastVerified).as("last_verified"),
+      programs: sql<number>`(select count(*)::int from ${programs} where ${programs.universityId} = ${universities.id})`,
+      costs: sql<number>`(select count(*)::int from ${universityCosts} where ${universityCosts.universityId} = ${universities.id})`,
+      admission: sql<number>`(select count(*)::int from ${admissionRequirements} where ${admissionRequirements.universityId} = ${universities.id})`,
+      deadlines: sql<number>`(select count(*)::int from ${programDeadlines} where ${programDeadlines.universityId} = ${universities.id})`,
+    })
+    .from(universities)
+    .innerJoin(countries, eq(countries.id, universities.countryId))
+    .orderBy(asc(universities.nameEn));
+
+  return rows.map((row) => ({
+    slug: row.slug,
+    nameEn: row.nameEn,
+    nameFa: row.nameFa,
+    countryName: row.countryName,
+    verified: row.verified,
+    isSample: row.isSample,
+    lastVerified: row.lastVerified,
+    hasSource: row.sourceUrl.trim() !== "",
+    programs: row.programs,
+    costs: row.costs,
+    admission: row.admission,
+    deadlines: row.deadlines,
+  }));
+}
