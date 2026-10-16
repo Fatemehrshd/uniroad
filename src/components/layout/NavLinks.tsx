@@ -5,49 +5,42 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 /**
- * `Discover · Compare · Saved`.
+ * `Discover · Compare · Saved` — all three real destinations since phase 4.
  *
- * Compare and Saved are phase-4 destinations, so in phase 1 they are rendered exactly
- * as designed but inert (no dead links to a 404 page). Discover stays a real link.
+ * Each carries `aria-current="page"` on its own path, so a reader using a screen reader is told
+ * which section they are in rather than having to infer it from colour.
  */
+const ITEMS = [
+  { key: "discover", href: "/", isActive: (path: string) => path === "/" || path.startsWith("/universities") },
+  { key: "compare", href: "/compare", isActive: (path: string) => path.startsWith("/compare") },
+  { key: "saved", href: "/saved", isActive: (path: string) => path.startsWith("/saved") },
+] as const;
+
 export function NavLinks({ className }: { className?: string }) {
   const t = useTranslations("Nav");
   const pathname = usePathname();
-  const discoverActive =
-    pathname === "/" || pathname.startsWith("/universities");
-
-  const itemClass = (active: boolean) =>
-    cn(
-      "rounded-md px-1 py-1 text-body transition-colors",
-      active ? "text-primary" : "text-muted hover:text-ink",
-    );
 
   return (
     <nav aria-label={t("label")} className={className}>
       <ul className="flex items-center gap-5">
-        <li>
-          <Link
-            href="/"
-            aria-current={discoverActive ? "page" : undefined}
-            className={cn(
-              itemClass(discoverActive),
-              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-            )}
-          >
-            {t("discover")}
-          </Link>
-        </li>
-        {(["compare", "saved"] as const).map((key) => (
-          <li key={key}>
-            <span
-              aria-disabled="true"
-              title={t("comingLater")}
-              className={cn(itemClass(false), "cursor-default")}
-            >
-              {t(key)}
-            </span>
-          </li>
-        ))}
+        {ITEMS.map((item) => {
+          const active = item.isActive(pathname);
+          return (
+            <li key={item.key}>
+              <Link
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "rounded-md px-1 py-1 text-body transition-colors",
+                  active ? "text-primary" : "text-muted hover:text-ink",
+                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                )}
+              >
+                {t(item.key)}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

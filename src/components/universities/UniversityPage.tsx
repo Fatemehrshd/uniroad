@@ -1,4 +1,4 @@
-import { ArrowRight, Bookmark, Scale } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { TrustLine } from "@/components/trust/TrustLine";
@@ -7,6 +7,7 @@ import { formatPlainNumber } from "@/lib/format";
 import { TabList, type TabItem } from "@/components/ui/tabs";
 import { Link } from "@/i18n/navigation";
 import type { Locale, UniversityDetail } from "@/lib/schemas";
+import { CardActions } from "./CardActions";
 
 export const UNIVERSITY_TABS = [
   "overview",
@@ -127,27 +128,10 @@ export async function UniversityHero({
             {institutionType && ` · ${institutionType}`}
           </p>
         </div>
-        {/* Save / Add to compare stay inert (phase-4 features), exactly as drawn — and they *say* so:
-            they look like buttons, so a reader using a screen reader is told they do nothing rather
-            than finding a control that cannot be reached or activated. */}
-        <div className="flex flex-wrap items-center gap-2">
-          <span
-            aria-disabled="true"
-            title={t("comingLater")}
-            className="inline-flex cursor-default items-center gap-1.5 rounded-md border border-border px-3 py-2 text-label text-primary"
-          >
-            <Bookmark aria-hidden="true" className="size-3.5" />
-            {t("saved")}
-          </span>
-          <span
-            aria-disabled="true"
-            title={t("comingLater")}
-            className="inline-flex cursor-default items-center gap-1.5 rounded-md border border-border px-3 py-2 text-label text-primary"
-          >
-            <Scale aria-hidden="true" className="size-3.5" />
-            {t("addToCompare")}
-          </span>
-        </div>
+        {/* Save / Add to compare, the same store the cards use — a university saved from the results
+            page shows as saved here, and vice versa. The hero's own wording ("Add to compare") is
+            passed as the variant; the design draws these two as bordered chips. */}
+        <CardActions slug={university.slug} variant="hero" className="flex flex-wrap items-center gap-2" />
       </div>
 
       <ul className="flex flex-wrap gap-x-8 gap-y-3 border-y border-border py-4 text-body-lg text-ink">

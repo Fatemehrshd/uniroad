@@ -1,4 +1,6 @@
-import { getTranslations } from "next-intl/server";
+"use client";
+
+import { useTranslations } from "next-intl";
 import { formatDate } from "@/lib/format";
 import type { Locale, Trust } from "@/lib/schemas";
 import { cn } from "@/lib/utils";
@@ -11,8 +13,11 @@ import { SampleBadge } from "./SampleBadge";
  * A row with `verified: false` reads "Not yet verified" — we never print a date we cannot stand
  * behind. And a row whose Persian came from the translator says so, because the reader's question
  * is whether the university wrote those words, and the answer is no (§4 Q5).
+ *
+ * A client component since phase 4: it is the line under every compare row and every saved card, and
+ * those are built in the browser.
  */
-export async function TrustLine({
+export function TrustLine({
   trust,
   locale,
   className,
@@ -21,7 +26,7 @@ export async function TrustLine({
   locale: Locale;
   className?: string;
 }) {
-  const t = await getTranslations("Trust");
+  const t = useTranslations("Trust");
 
   const verifiedLabel =
     trust.verified && trust.lastVerified

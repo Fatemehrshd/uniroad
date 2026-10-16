@@ -10,8 +10,7 @@
     "label": "Main navigation",
     "discover": "Discover",
     "compare": "Compare",
-    "saved": "Saved",
-    "comingLater": "Compare and Saved arrive in phase 4."
+    "saved": "Saved"
   },
   "LocaleSwitcher": {
     "label": "Language",
@@ -120,10 +119,33 @@
     "previousPage": "Previous page",
     "backToTop": "Back to top"
   },
+  "Saved": {
+    "title": "Your possibilities, in one place.",
+    "lead": "Keep a thoughtful shortlist. Come back when you're ready.",
+    "nameLabel": "Shortlist name",
+    "namePlaceholder": "My shortlist",
+    "metaUniversities": "{count, plural, one {# university} other {# universities}}",
+    "notAnApplication": "Saving a university does not submit an application or reserve a place.",
+    "compareSaved": "Compare saved",
+    "compareSavedNote": "Only three universities can be compared at a time; the three at the top were taken.",
+    "allSaved": "All saved · {count}",
+    "recentlySaved": "Recently saved",
+    "beforeYouApply": "Before you apply",
+    "beforeYouApplyBody": "Recheck each program's requirements, fees, and deadlines. Your saved list holds the information we collected from the universities' own pages — it has not been verified yet.",
+    "emptyTitle": "Nothing saved yet.",
+    "emptyBody": "Save a university from the results page and it waits for you here, in this browser.",
+    "browse": "Browse universities"
+  },
   "Card": {
     "save": "Save",
+    "saved": "Saved",
     "compare": "Compare",
     "added": "Added",
+    "saveToast": "Saved to your shortlist.",
+    "unsaveToast": "Removed from your shortlist.",
+    "compareToast": "Added to compare.",
+    "uncompareToast": "Removed from compare.",
+    "compareFull": "You can compare three universities at a time. Remove one first.",
     "tuition": "Tuition:",
     "deadline": "Deadline:",
     "duration": "{years, plural, one {# year} other {# years}}",
@@ -140,7 +162,6 @@
     "breadcrumbHome": "Discover",
     "saved": "Saved",
     "addToCompare": "Add to compare",
-    "comingLater": "Saving and comparing arrive in phase 4.",
     "photoCredit": "Photo credit: {credit}",
     "institutionType": {
       "public": "Public research university",
@@ -265,9 +286,6 @@
     "sensitive": "Don't share sensitive personal information.",
     "confirm": "Confirm on the official university website.",
     "openOfficial": "Open the official website"
-  },
-  "Toasts": {
-    "phaseFour": "Saving and comparing arrive in phase 4."
   },
   "DesignTokens": {
     "title": "Design tokens",

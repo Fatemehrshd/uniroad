@@ -1,5 +1,7 @@
+"use client";
+
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
 import { DeadlineChip } from "@/components/trust/DeadlineChip";
 import { TrustLine } from "@/components/trust/TrustLine";
 import { Badge } from "@/components/ui/badge";
@@ -19,10 +21,15 @@ const PERIOD_KEYS = {
 
 /**
  * The university card, in the two shapes the design uses:
- * - `card` — photo on top (home, "A few places to begin");
+ * - `card` — photo on top (home, "A few places to begin", saved list);
  * - `row` — photo beside the text (results page).
+ *
+ * A client component since phase 4. The saved list is built in the browser from slugs in
+ * `localStorage`, so the card has to render there too — and one card used by the results page, the
+ * home page and the saved list cannot drift from itself. It is still server-rendered for the first
+ * paint; only its `Save` / `Compare` state is client-side.
  */
-export async function UniversityCard({
+export function UniversityCard({
   university,
   locale,
   layout = "card",
@@ -31,9 +38,9 @@ export async function UniversityCard({
   locale: Locale;
   layout?: "card" | "row";
 }) {
-  const t = await getTranslations("Card");
-  const tDegrees = await getTranslations("Filters.degreeLevels");
-  const tFilters = await getTranslations("Filters");
+  const t = useTranslations("Card");
+  const tDegrees = useTranslations("Filters.degreeLevels");
+  const tFilters = useTranslations("Filters");
 
   const isRow = layout === "row";
   const program = university.featuredProgram;
@@ -145,7 +152,10 @@ export async function UniversityCard({
 
         <TrustLine trust={university.trust} locale={locale} className="mt-auto" />
 
-        <CardActions className="flex items-center gap-2 border-t border-border pt-3" />
+        <CardActions
+          slug={university.slug}
+          className="flex items-center gap-2 border-t border-border pt-3"
+        />
       </div>
     </article>
   );
