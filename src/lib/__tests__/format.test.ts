@@ -7,6 +7,7 @@ import {
   formatDateLong,
   formatNumber,
   formatTermLabel,
+  localIsoDate,
 } from "../format";
 
 describe("money formatting", () => {
@@ -73,6 +74,14 @@ describe("durationInYears", () => {
     expect(durationInYears(36)).toBe(3);
     expect(durationInYears(18)).toBeNull();
     expect(durationInYears(null)).toBeNull();
+  });
+});
+
+describe("localIsoDate", () => {
+  it("writes the day the caller's clock is on, not UTC's", () => {
+    // 22:30 UTC on the 16th is 02:00 on the 17th in Tehran, where this project is reviewed.
+    expect(localIsoDate(new Date(2026, 9, 17, 2, 0, 0))).toBe("2026-10-17");
+    expect(localIsoDate(new Date(2026, 0, 5, 0, 0, 0))).toBe("2026-01-05");
   });
 });
 

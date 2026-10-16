@@ -182,6 +182,10 @@
       "notVerified": "Not yet verified",
       "noSource": "No source — cannot be verified",
       "count": "{count, plural, one {# university} other {# universities}}"
+    },
+    "verify": {
+      "action": "Verify",
+      "done": "Verified. The page now reads “Last verified” under each block."
     }
   },
   "Card": {

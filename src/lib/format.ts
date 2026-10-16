@@ -128,6 +128,19 @@ export function durationInYears(months: number | null): number | null {
 }
 
 /**
+ * `YYYY-MM-DD` in the server's own timezone — the day the person doing the work is having.
+ *
+ * This exists because `toISOString().slice(0, 10)` is **UTC's** day: on this machine (+03:30) a reviewer
+ * marking a profile verified at 01:00 on 17 October was recorded as "verified on 2026-10-16", because
+ * UTC had not turned over yet. A date that is a claim about a person's day has to be that person's day.
+ */
+export function localIsoDate(date: Date): string {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
+/**
  * The euro band of a tuition filter, as a numeric range. `null` means "no bound".
  * Bands only ever match programmes priced in euro, which is what the UI note promises.
  */

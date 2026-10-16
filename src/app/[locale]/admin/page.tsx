@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { AdminSignIn } from "@/components/admin/AdminSignIn";
 import { AdminSignOut } from "@/components/admin/AdminSignOut";
+import { AdminVerifyButton } from "@/components/admin/AdminVerifyButton";
 import { Badge } from "@/components/ui/badge";
 import { adminToken, isAdminRequest } from "@/lib/admin/session";
 import { listUniversitiesForAdmin } from "@/lib/db/queries";
@@ -84,6 +85,8 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/admin">
               {!row.hasSource && (
                 <span className="text-caption text-danger-ink">{t("list.noSource")}</span>
               )}
+
+              <AdminVerifyButton slug={row.slug} disabled={!row.hasSource} />
             </li>
           ))}
         </ul>
