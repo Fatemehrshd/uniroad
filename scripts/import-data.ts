@@ -107,6 +107,12 @@ function translatableStrings(staged: StagedFile): { hash: string; text: string; 
     // translated. The importer copies them, so asking for a translation would be asking for work it
     // then throws away, and a translated sentence could restate a score. (A future phase that stages
     // admission *prose* from a university's own words will need this list to grow back.)
+    //
+    // Deadline notes are absent for a different reason: the note is *provenance* — the sentence a date
+    // was read from, kept so a reviewer can check it — and nothing displays it. It is not display copy,
+    // so it has no second language, and the deadline mapping stores it that way rather than reading a
+    // translation that does not exist (which is what it used to do: the read had no `!` and wrote NULL
+    // in silence, the one thing this list exists to prevent).
   }
 
   const unique = new Map<string, { hash: string; text: string; where: string }>();
@@ -408,7 +414,9 @@ async function main() {
           opensOn: deadline.opens_on,
           closesOn: deadline.closes_on,
           notesEn: deadline.notes_en,
-          notesFa: deadline.notes_en ? persian.translations[sha256(deadline.notes_en)] : null,
+          // Provenance, not copy: the sentence the date was read from. Nothing renders it, so there is
+          // no Persian for it and no silent NULL to explain away — see `translatableStrings`.
+          notesFa: null,
           ...trust,
           sourceUrl: deadline.source_url,
         });

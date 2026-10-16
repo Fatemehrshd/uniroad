@@ -451,13 +451,20 @@ def fetch(url: str, *, refresh: bool = False) -> tuple[HtmlDocument | None, str 
     """
     html_path, meta_path = _cache_paths(url)
 
-    if html_path.is_file() and meta_path.is_file() and not refresh:
+    # The **meta** file is what decides whether a URL has been asked about, not the HTML: every failure
+    # writes only the meta, so requiring both meant a 404 or an unreachable host was re-requested on
+    # every single run — the opposite of the "a second run makes no requests at all" the README
+    # promises, and a host that was merely down got hit again each time.
+    if meta_path.is_file() and not refresh:
         meta = store.read_json(meta_path)
         _stats["cache"] += 1
         if meta.get("status") != 200:
             return None, meta.get("reason") or "page_unreachable"
-        body = html_path.read_text(encoding="utf-8", errors="replace")
-        return parse_html(body, url), None
+        if html_path.is_file():
+            body = html_path.read_text(encoding="utf-8", errors="replace")
+            return parse_html(body, url), None
+        # A success whose body is missing is not a cache hit; fall through and ask again.
+        _stats["cache"] -= 1
 
     _stats["network"] += 1
     try:
@@ -518,7 +525,8 @@ def _robots(origin: str, *, refresh: bool = False) -> robots.RobotsPolicy | None
     url = f"{origin}/robots.txt"
     html_path, meta_path = _cache_paths(url)
 
-    if not html_path.is_file() or refresh:
+    # A 404 robots.txt writes only the meta file, so checking the HTML here re-fetched it every run.
+    if (not html_path.is_file() and not meta_path.is_file()) or refresh:
         _stats["network"] += 1
         try:
             response = polite.request(url)
@@ -830,6 +838,17 @@ def _collect_for(
         for link in nav_candidates(limit=2):
             if budget <= 0:
                 break
+            # `attempt` above consults the policy; this walk went straight to the fetch, so a
+            # disallowed navigation link was read anyway — the one rule the README states without
+            # qualification is that a disallowed path is skipped and recorded, never fetched.
+            if not allowed(link):
+                reporter.reject(
+                    f"{institution.name_en} · navigation",
+                    "robots_disallow",
+                    url=link,
+                    detail="robots.txt disallows this navigation link",
+                )
+                continue
             taken.add(link)
             budget -= 1
             page, page_reason = fetch(link, refresh=refresh)

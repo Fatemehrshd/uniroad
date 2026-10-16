@@ -602,7 +602,18 @@ def collect(
             skipped += 1
             continue
 
-        found = _find_photos(institution, slug, refresh, reporter)
+        try:
+            found = _find_photos(institution, slug, refresh, reporter)
+        except (polite.RequestFailed, ValueError) as error:
+            # One bad answer from the Commons API — or one malformed JSON body — used to end the whole
+            # photos stage. The registry is written once, after every institution, so an exception here
+            # also lost the photos already downloaded for the universities before this one: files on
+            # disk with no credit line, which the importer then refuses on the next run.
+            reporter.reject(
+                institution.name_en, "page_unreachable", detail=f"Commons API: {error}"[:300]
+            )
+            continue
+
         index = _next_index(slug, registry)
 
         label = reporter.record(f"{institution.name_en} ({institution.qid})")

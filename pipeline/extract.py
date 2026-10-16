@@ -490,7 +490,13 @@ def _clause_text(text: str, index: int) -> str:
 #: separates cells with newlines ("Wettelijk collegegeld 2027-2028\n€ 2.771"). A full stop *between
 #: digits* is not an ending either: Dutch and German write €2.771, and treating that dot as a
 #: sentence end cut the amount in half and lost the fee entirely.
-_CLAUSE_END = re.compile(r"(?<!\d)\.(?!\d)|\|")
+#:
+#: "Between digits" is the whole rule, and getting it written correctly matters: the first version was
+#: `(?<!\d)\.(?!\d)`, which demands **both** neighbours be non-digits, so "… in 2026. The deadline …"
+#: — a digit before the stop — was not a boundary at all. Two sentences stayed one clause, and a fact
+#: from the first was published as a fact from the second (measured: an *opening* date stored as an
+#: application deadline). This form is the negation of the case we are protecting.
+_CLAUSE_END = re.compile(r"(?<!\d)\.|\.(?!\d)|\|")
 
 #: How far a figure may sit from the word it belongs to. A label and its number are adjacent in
 #: practice ("Application fee: €100"); anything further apart is a different fact in the same
@@ -535,7 +541,17 @@ def _find_money(text: str, *keywords: str, minimum: float = 100.0) -> tuple[floa
 
 
 def _find_deadline(text: str) -> tuple[str, str] | None:
-    """The first date on a page next to a deadline word: `(iso date, sentence)`."""
+    """The closing date next to a deadline word: `(iso date, sentence)`.
+
+    **The latest date in the clause**, not the first. A page states an application *window*
+    ("Bewerbungsfrist 01.05.2026 - 15.06.2026"), and `find_dates` returns dates in ascending order, so
+    taking the first published the day the window *opened* as the day it closes — a wrong date, on the
+    page, presented as the university's own. The end of the window is the deadline; with a single date
+    the two are the same thing.
+
+    Sentence splitting is what makes "latest" safe here: a date belonging to the next sentence ("the
+    programme starts 1 September") is now in its own clause and cannot be picked up.
+    """
     for match in re.finditer(
         r"\b(deadline|deadlines|apply before|application deadline|closes|closing date|"
         r"uiterste|aanmelddeadline|bewerbungsfrist|frist)\b",
@@ -545,7 +561,7 @@ def _find_deadline(text: str) -> tuple[str, str] | None:
         start, end = _clause_bounds(text, match.start())
         dates = find_dates(text[start:end])
         if dates:
-            return dates[0], _clause_text(text, match.start())
+            return dates[-1], _clause_text(text, match.start())
     return None
 
 

@@ -91,12 +91,38 @@ class AdmissionPage(unittest.TestCase):
     def test_the_language_requirement_is_read(self) -> None:
         self.assertEqual(extract.find_language_test(self.text), ("IELTS", 6.5))
 
-    def test_the_earliest_stated_deadline_is_read(self) -> None:
+    def test_the_stated_deadline_is_read(self) -> None:
         found = extract._find_deadline(self.text)
         self.assertIsNotNone(found)
         closes_on, clause = found  # type: ignore[misc]
         self.assertEqual(closes_on, "2027-02-01")
         self.assertIn("deadline", clause.lower())
+
+    def test_an_application_window_closes_at_its_end_not_its_start(self) -> None:
+        # The shape that put a wrong date on a page: a window written start – end, where reading the
+        # first date published the day applications *opened* as the day they close.
+        found = extract._find_deadline(
+            "Bewerbungsfrist 01.05.2026 - 15.06.2026 für Masterstudiengänge."
+        )
+        self.assertIsNotNone(found)
+        self.assertEqual(found[0], "2026-06-15")  # type: ignore[index]
+
+    def test_a_deadline_in_the_sentence_after_a_year_is_still_found(self) -> None:
+        # A full stop after a digit is a sentence end: the first version of the clause pattern treated
+        # "2026. The" as one clause, so the open-day date was read as the application deadline.
+        found = extract._find_deadline(
+            "The open day is on 12 September 2026. The application deadline is 15 January 2027."
+        )
+        self.assertIsNotNone(found)
+        self.assertEqual(found[0], "2027-01-15")  # type: ignore[index]
+
+    def test_the_start_of_study_is_not_read_as_the_deadline(self) -> None:
+        # …and the reverse: a date in the *next* sentence belongs to that sentence.
+        found = extract._find_deadline(
+            "The application deadline is 15 January 2027. Teaching starts on 1 September 2027."
+        )
+        self.assertIsNotNone(found)
+        self.assertEqual(found[0], "2027-01-15")  # type: ignore[index]
 
     def test_no_invented_requirement_when_the_page_says_nothing(self) -> None:
         self.assertIsNone(extract.find_language_test("We welcome applications from abroad."))
