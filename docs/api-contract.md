@@ -48,6 +48,7 @@ The schemas described here are implemented in [`index.ts`](src/lib/schemas/index
 | param | type | notes |
 |---|---|---|
 | `q` | string, 2–80 chars | free text over university name and city |
+| `slug` | csv or repeated | exact slugs, e.g. `?slug=a&slug=b` — how the **Saved** page (whose slugs live in the browser) asks for the same cards the results page renders |
 | `country` | csv or repeated | ISO codes, e.g. `NL` or `country=NL&country=DE` |
 | `field` | csv or repeated | field slugs, e.g. `computer-science` |
 | `degree` | csv or repeated | `bachelor`, `master`, `phd` |

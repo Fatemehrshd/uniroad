@@ -216,6 +216,20 @@ describe("search / filter query", () => {
     expect(parsed.sort).toBe("tuition_asc");
   });
 
+  it("reads slugs, repeated or comma-separated, and refuses what is not a slug", () => {
+    // The Saved page sends the slugs it holds in the browser and expects the same cards back.
+    const params = new URLSearchParams("slug=delft-university-of-technology,tu-munich&slug=kth");
+    expect(parseUniversitySearchQuery(params).slugs).toEqual([
+      "delft-university-of-technology",
+      "tu-munich",
+      "kth",
+    ]);
+
+    expect(universitySearchQuerySchema.safeParse({ slugs: ["Not A Slug"] }).success).toBe(false);
+    const tooMany = Array.from({ length: 25 }, (_, index) => `university-${index}`);
+    expect(universitySearchQuerySchema.safeParse({ slugs: tooMany }).success).toBe(false);
+  });
+
   it("refuses a band or a sort order it does not know", () => {
     expect(universitySearchQuerySchema.safeParse({ tuition: "free" }).success).toBe(false);
     expect(universitySearchQuerySchema.safeParse({ sort: "cheapest" }).success).toBe(false);

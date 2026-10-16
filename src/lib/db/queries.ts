@@ -159,6 +159,12 @@ function buildConditions(input: UniversitySearchQuery): SQL[] {
     conditions.push(inArray(countries.code, input.countries));
   }
 
+  // Exact slugs. The Saved page holds slugs and asks for exactly those cards; the reader's own order
+  // is applied where the list is (the page), not here — the database is not asked to guess it.
+  if (input.slugs && input.slugs.length > 0) {
+    conditions.push(inArray(universities.slug, input.slugs));
+  }
+
   if (input.q) {
     const pattern = `%${input.q}%`;
     const match = or(

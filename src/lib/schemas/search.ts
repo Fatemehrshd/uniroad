@@ -48,6 +48,12 @@ function emptyToUndefined(value: unknown): unknown {
 export const universitySearchQuerySchema = z.object({
   /** Free text, matched against the university name and city. */
   q: z.preprocess(emptyToUndefined, z.string().trim().min(2).max(80).optional()),
+  /**
+   * Exact slugs, e.g. `?slug=a&slug=b` or `?slug=a,b`. The Saved page holds slugs (they live in the
+   * reader's browser) and needs the same cards the results page renders, so this is a filter on the
+   * one search endpoint rather than a second route that would have to be kept in step with it.
+   */
+  slugs: z.preprocess(csvToList, z.array(slugSchema).max(SEARCH_MAX_PAGE_SIZE).optional()),
   countries: z.preprocess(csvToList, z.array(z.string().trim().toUpperCase().length(2)).max(10).optional()),
   fields: z.preprocess(csvToList, z.array(slugSchema).max(10).optional()),
   degrees: z.preprocess(csvToList, z.array(degreeLevelSchema).max(3).optional()),
@@ -76,6 +82,7 @@ export type UniversitySearchResponse = z.infer<typeof universitySearchResponseSc
 export function parseUniversitySearchQuery(searchParams: URLSearchParams): UniversitySearchQuery {
   return universitySearchQuerySchema.parse({
     q: searchParams.get("q") ?? undefined,
+    slugs: searchParams.getAll("slug").length > 0 ? searchParams.getAll("slug") : undefined,
     countries: searchParams.getAll("country").length > 0 ? searchParams.getAll("country") : undefined,
     fields: searchParams.getAll("field").length > 0 ? searchParams.getAll("field") : undefined,
     degrees: searchParams.getAll("degree").length > 0 ? searchParams.getAll("degree") : undefined,
