@@ -1,6 +1,6 @@
 # Uniroad — progress log
 
-Updated: 2026-10-15 · Current phase: **Phase 3 — the assistant (spec written, awaiting approval)** · Branch: `phase-3-chat`
+Updated: 2026-10-16 · Current phase: **Phase 3 complete — the assistant is live and grounded** · Branch: `phase-3-chat`
 
 ## Local database (changed 2026-10-13)
 
@@ -143,37 +143,372 @@ when you are done (Ctrl+C in the terminal that started it). A production check i
    `127.0.0.1`; without it Next blocks `/_next/hmr` and the RSC resume, which showed up as a blank 404 page in
    dev while production was fine. Both spellings are allowed in [`next.config.ts`](next.config.ts).
 
-## Phase 3 — task status (branch `phase-3-chat`)
+## Phase 3 — task status (branch `phase-3-chat`) — **complete**
 
-Spec: [`docs/specs/phase-3.md`](docs/specs/phase-3.md) — **approved 2026-10-15, all 7 questions answered.**
-T1 done, T2 done (the chunker); the rest waits on the free key Q2 asks for.
+Spec: [`docs/specs/phase-3.md`](docs/specs/phase-3.md) — approved 2026-10-15 (7 questions); the provider
+half of Q1/Q2 settled by measurement on 2026-10-16. **T1–T10 are done.**
 
-What phase 3 starts from: `sources` holds **329 official pages / 3,690,705 characters** collected in phase 2,
-`doc_chunks` is empty (the embedding model was left undecided — db-schema §6.1), the chat schemas and the
-`/api/chat` + `/api/chat/feedback` contract already exist, and the Ask AI tab is the design's placeholder.
-- [x] **T1 — record the decisions.** ✅ 2026-10-15: all seven answered as recommended — Gemini
-      `text-embedding-004` (768, the column as built, no migration) and Gemini for the chat on the same
-      key, a balanced similarity floor (≈0.35, top 6, tuned in T9), the rate limiter in memory, short
-      quotes always linked, links only under an answer, and every one of the 198 stored pages indexed.
+What phase 3 inherited: `sources` held **198 official pages / 3.7 M characters** from phase 2, `doc_chunks`
+was empty (the embedding model had been left undecided), the chat schemas and the `/api/chat` +
+`/api/chat/feedback` contract already existed, and the Ask AI tab was the design's placeholder. The phase
+turned that placeholder into a grounded assistant: it answers only from the stored official pages of the
+university being asked about, links the pages it used under every answer, and says it does not know
+instead of guessing.
+
+**Run it**
+
+```bash
+docker compose up -d                 # Postgres 18 + pgvector on 127.0.0.1:5433
+npm run db:migrate
+npm run db:embed                     # chunk + embed the whole corpus (paced; see the note below)
+npm run dev                          # then /en/universities/delft-university-of-technology?tab=ask-ai
+npm run chat:eval                    # the ten questions, live
+```
+
+- [x] **T1 — record the decisions.** ✅ All seven answered 2026-10-15; the embedding and chat providers
+      re-decided on 2026-10-16 from measurement, because Google cannot serve this machine at all
+      (retired `text-embedding-004`; its successor answers *“User location is not supported”*) and the
+      user supplied their own provider instead. Recorded in the spec §4 with the numbers behind each.
 - [x] **T2 — the chunker.** ✅ `src/lib/chat/chunk.ts`: ~800 characters with ~100 of overlap, cut on
-      paragraph and sentence boundaries, never mid-word. Checked against the real corpus — 198 pages
-      become **4,158 pieces**, median 837 characters, none tiny, none mid-word.
-- [~] **T3 — `db:embed`.** Written and dry-run verified (198 pages → 4,158 chunks → 42 batched
-      requests), but the index is **not filled**: the embedding provider Q1 chose cannot be used from
-      this machine. Google retired `text-embedding-004`, and `gemini-embedding-001` refuses inference
-      here — *“User location is not supported for the API use”* — while Mistral and Cohere do not answer
-      at all. Every other provider was probed and is reachable; the phase is built against **Hugging
-      Face** (`intfloat/multilingual-e5-base`, 768 dimensions, multilingual) behind one file,
-      `src/lib/chat/embed.ts`. **Waiting on a free `HF_TOKEN` in `.env`** to fill the index; the 701
-      vectors the retired Gemini model produced are cleared automatically on the next run, because two
-      models' vectors are not comparable.
+      paragraph then sentence boundaries, never mid-word, a short piece merged into its predecessor. On
+      the real corpus **198 pages → 4,158 pieces**, median 837 characters. 9 unit tests name the two
+      failures they prevent: a piece starting mid-word, and a fact in no piece at all.
+- [x] **T3 — `db:embed`.** ✅ `scripts/embed.ts` (`npm run db:embed`, with `--dry-run`, `--limit N`,
+      `--refresh`) plus migration `0005` (`embedding_model`, unique `(source_id, chunk_index)`) and
+      `0006` (`vector(768)` → `vector(1024)`, HNSW index rebuilt). Three promises are kept in code: each
+      chunk records the model that embedded it; each chunk is filed under its university (the join the
+      schema cannot hold, and it **fails loudly** rather than writing a chunk nobody can find); and a
+      page's chunks are replaced in one transaction, so a re-run is safe **and an interrupted run
+      resumes** — a page already embedded by this model is skipped.
 - [x] **T4 — retrieval.** ✅ `src/lib/chat/retrieve.ts`: pgvector cosine search **filtered to one
       university**, top 6, with the similarity floor as its own pure function (`passesFloor`) so the
       threshold is testable without a database and visible in the code rather than buried in a `WHERE`.
-- [ ] **T5–T10** — not started: the streaming route, feedback, the panel, the ten evaluation questions,
-      tuning the floor, and the wrap-up. **The chat provider needs the same decision Q1 did** — Google
-      is out for the same reason, Groq and OpenRouter are reachable and free, and Hugging Face would keep
-      it to one token.
+      `searchChunks` returns the unfiltered ranking, which is what let the floor be *chosen* rather than
+      guessed.
+- [x] **T5 — the route.** ✅ `POST /api/chat`. `src/lib/chat/prompt.ts` (pure) builds the grounded
+      prompt; `chat.ts` streams from any OpenAI-compatible endpoint; `stream.ts` defines the wire parts
+      and holds the refusal guard; `answer.ts` runs retrieval + model + stream in one place the route
+      calls. Validation → rate limit → slug → retrieval all happen **before** the stream opens, so every
+      failure before the first byte is plain JSON in the shared shape and every failure after it travels
+      inside the stream.
+- [x] **T6 — feedback.** ✅ `POST /api/chat/feedback` writes exactly one anonymous `chat_feedback` row
+      and answers `{ "ok": true }`. Verified against the database, not just the status code: the row
+      carries the rating, the locale, the question, the 300-character excerpt and the resolved
+      university.
+- [x] **T7 — the panel.** ✅ `src/components/chat/{AskAiPanel,AnswerSources,FeedbackPrompt}.tsx` — the
+      conversation, the streaming answer, **the source links under each answer**, `Was this helpful?`,
+      the disclaimer, the "try asking" chips and the honest no-information state with the university's
+      own site. Both locales, RTL, 390 px.
+- [x] **T8 — the evaluation.** ✅ `npm run chat:eval`: ten questions with their expected outcome, eight
+      answerable and **two the corpus cannot answer**, run through the production path (the same
+      retrieval, prompt, model call and refusal guard the route uses) rather than a copy of it.
+- [x] **T9 — the floor.** ✅ Measured, not guessed. See below.
+- [x] **T10 — wrap-up.** ✅ This file, the spec checklist, and the measured limitations below.
+
+### The providers, and what decided them
+
+The phase's original answers named Google for both jobs. Neither half works on this machine: the
+embedding model was **retired**, its successor refuses inference from this location, and Mistral and
+Cohere do not answer at all. The user supplied their own accounts, so both providers are now
+**configuration rather than code** — an OpenAI-compatible endpoint read from `.env`, behind one file each
+(`embed.ts`, `chat.ts`).
+
+The embedding model was chosen by **measuring retrieval on this corpus**: one university's whole page set
+(120 chunks of Delft), five answerable questions and four the pages cannot answer, scored with every
+candidate for separation between those two populations.
+
+| model | lowest answerable | highest unanswerable | separation |
+|---|---|---|---|
+| **voyage-4** ← chosen | **0.582** | **0.412** | **+0.170** |
+| voyage-3.5 + `input_type` | 0.567 | 0.484 | +0.083 |
+| voyage-3-large + `input_type` | 0.507 | 0.442 | +0.066 |
+| voyage-multilingual-2 + `input_type` | 0.441 | 0.375 | +0.066 |
+| voyage-3.5, plain | 0.541 | 0.547 | −0.006 |
+| voyage-3.5-lite, plain | 0.514 | 0.571 | −0.057 |
+
+Three things were learned rather than assumed. **`input_type`** (embed a stored page as a *document* and
+a question as a *query* — Voyage's equivalent of the `e5` family's `passage: `/`query: ` prefix) is the
+difference between a usable floor and none at all: without it the two cheapest models score an
+unanswerable question *higher* than a real one. **The width had to move**, because Voyage publishes no
+768-wide model and refuses to truncate to one (`Value '768' supplied for argument 'output_dimension' is
+not valid`) — so `doc_chunks.embedding` is now `vector(1024)` and migration `0006` rebuilds the index.
+And **the chat model obeys the grounding rules**: asked a fee question whose answer was in the numbered
+context it replied `€19,906 per year`; asked about a swimming pool, and asked something it certainly knows
+from training but the context did not contain, it answered with the refusal token both times.
+
+### What the assistant does, end to end
+
+```
+POST /api/chat
+→ validate (400) · rate limit (429) · resolve the slug (404)
+→ embed the question as a query, pgvector cosine search filtered to that university, top 6
+→ keep only chunks above the floor; if none, answer without calling the model at all
+→ the first stream part is the SOURCES, then the answer, then done
+→ if the model refuses, the refusal token is swallowed and the catalogue's sentence takes its place
+```
+
+Verified by hand against the running app (Delft, English):
+
+```
+data: {"type":"sources","sources":[{"sourceUrl":"https://www.tudelft.nl/…/tuition-fee-finances", …}]}
+data: {"type":"delta","text":"For a non-EU BSc student (including UK), the tuition fee is €19.906 for 2026/2027."}
+data: {"type":"done"}
+```
+
+— the figure copied exactly as the university publishes it, with the page that states it linked under the
+answer. The error paths were checked the same way: `400 VALIDATION_ERROR` for a bad body and for a body
+that is not JSON, `404 NOT_FOUND` for an unknown slug, `429 RATE_LIMITED` with a `Retry-After` once the
+window is spent, and `{ "ok": true }` from the feedback route.
+
+### The floor (T9)
+
+**0.45**, against the spec's opening guess of 0.35. The measurement is what moved it: on this corpus the
+*highest*-scoring unrelated chunk of an unanswerable question sits at **0.380**, while every answerable
+question in the evaluation matches its page at **0.564 or above**. A floor of 0.35 therefore retrieves text
+for *every* unanswerable question — handing the model irrelevant pages and leaving the refusal resting on
+the prompt alone — while anything near 0.55 starts refusing answers the corpus does hold. 0.45 sits in the
+gap with 0.07 of room below it and 0.11 above. This is the trade the decision named: refusing a
+knowable answer is its own kind of wrong answer, and so is answering an unknowable one.
+
+`npm run chat:eval -- --floor N` re-runs the whole set at a different floor, which is how the value was
+chosen and how a future corpus change should re-check it. The ten questions, with the top similarity each
+one scored against the filled index:
+
+| question | top similarity | outcome |
+|---|---|---|
+| Delft — non-EU bachelor's tuition (EN) | 0.613 | answered **€19.906** |
+| Delft — the same in Persian | **0.564** ← lowest answerable | answered **€19.906** |
+| Delft — institutional fee, master's | 0.588 | answered **€25.633** (the MSc row, not the BSc one) |
+| Delft — Dutch health insurance | 0.720 | answered from the insurance page |
+| TU Eindhoven — master's fee outside the EU | 0.638 | answered **€21,700** |
+| Utrecht — application fee | 0.677 | answered **€100** |
+| Stuttgart — tuition outside the EU | 0.597 | answered **EUR 1,500** per semester |
+| Twente — scholarship for non-EU master's | 0.591 | answered, with the scholarship page linked |
+| Delft — tuition **and** insurance (two-part) | 0.566 / 0.512 (one search per clause) | answered, both pages linked |
+| Delft — “Is there a swimming pool on campus?” | **0.380** ← highest unanswerable | **refused** — nothing cleared the floor |
+| Delft — the same in Persian | 0.380 | **refused** — nothing cleared the floor |
+
+The two populations do not overlap: the weakest question that *should* be answered sits 0.184 above the
+strongest one that should not. The floor is 0.45 — 0.07 above the refusals and 0.11 below the weakest
+answer — and the refusals happen **before the model is called at all**, which is what makes "I don't know"
+a decision rather than a hope.
+
+The evaluation is a *live* check, so it is the one test the network can affect, and on this machine that
+showed: across four full runs the failures were 0–3 per run, and every one was a dropped connection
+(`fetch failed`) rather than a wrong answer — the same flakiness that failed one `next build` on a Google
+Fonts fetch and then succeeded on retry. That is why both adapters now retry a *connection that never
+opened* separately and almost immediately (250 ms) while still waiting out a rate limit slowly: the two
+failures want opposite treatment. One case can be re-run on its own with
+`npm run chat:eval -- --only <id>`.
+
+### The assistant is a floating chat, not only a tab
+
+The panel first shipped inside the page, as the design's `Ask AI` tab. It is now **also a floating
+button** — a circle with a chat icon in the bottom corner, on every page — that opens the conversation
+over the page the way a support chat does. `src/components/chat/ChatWidget.tsx` owns the button, the
+shell and the open/close state; `AskAiPanel` takes a `variant` and is the same conversation either way,
+so the sources, the feedback row, the disclaimer and the honest "I don't know" answer are identical in
+both places. **The tab stays**: it is the design's, it is deep-linkable (`?tab=ask-ai`), and removing it
+would take a tab out of an approved design.
+
+Three things make it honest rather than merely conventional:
+
+- **It knows what it is about.** The university comes from the URL (`universitySlugFromPath`), because
+  the assistant answers about one university at a time. On a page with no university in the path it
+  *says so* and links to the list, instead of opening a chat that could only refuse.
+- **It does not fetch a profile to print a name.** The subtitle names the university, which the page
+  knows and the widget does not, so the name comes from the public API on first open — one request,
+  cached for five minutes by the browser and for the session by the widget.
+- **RTL mirrors it.** The button is anchored with logical properties (`end-5`), so it sits bottom-left in
+  Persian, consistent with how every other control in this app mirrors.
+
+Found while building it, and fixed: the path matcher expected `/universities/<slug>` while `usePathname`
+hands over `/en/universities/<slug>`, so the widget offered to "browse universities" **on a university
+page** — now both spellings are accepted and `src/lib/chat/__tests__/university-path.test.ts` pins them.
+The widget's header and the panel both printed the `About <name>` line, which read as a stutter. And the
+build itself caught the third: reading `usePathname` in a client component needs its own `<Suspense>`
+boundary under `cacheComponents`, exactly as the header already had.
+
+### The ingest's pace, and what it cost to learn
+
+The embedding account is a free tier: **3 requests and 10,000 tokens per minute**, measured from its own
+429 answer. The whole corpus is about 800,000 tokens, so the ingest is not fast, and four things had to be
+right before it was not also wasteful:
+
+1. **Chunks are packed across page boundaries.** Embedding a page at a time spends one of only three
+   requests a minute on a page that has five chunks, and the token budget it saved is budget it can no
+   longer use.
+2. **The pacer hands out its remaining budget** instead of approving a batch someone else sized, so the
+   batch stops being a number that has to be right in advance.
+3. **It paces on the provider's own token count**, not on `chars / 4` — which is close for prose and
+   short by a third for a fee table, and a short estimate is a request the provider refuses *after*
+   counting it.
+4. **It aims at 90% of the minute.** Aiming at the full minute produced a refusal every twenty seconds
+   and **29 chunks a minute**; aiming at 90% holds a pace of about **44 a minute** with no refusals at
+   all. Waiting for a window costs far more than the 10% it saves.
+
+The run also taught a related lesson about the *serving* side: while the ingest was running, a chat
+question's own embedding competed with it for the same three requests a minute, and the batch's patient
+retry — up to ten attempts, waiting a minute between them — was the wrong shape for a person looking at a
+spinner. Questions now have their own short budget (`embed.ts`: four attempts, fifteen seconds) and fail
+quickly and honestly instead of hanging for minutes. **Do not run `db:embed` while serving.**
+
+### Hand-check list (2 minutes, both languages)
+
+| # | Do this | Expect |
+|---|---|---|
+| 1 | `/en/universities/delft-university-of-technology?tab=ask-ai` | the panel: `Ask Uniroad AI`, `About Delft…`, the disclaimer, two "try asking" chips, the composer |
+| 2 | ask *“How much is the tuition fee for a non-EU student in a bachelor's programme?”* | a streamed answer containing **€19.906** and, under it, the TU Delft fees page as a link |
+| 3 | ask *“Is there a swimming pool on campus?”* | the fixed no-information sentence **and the university's own website link** — no invented fact, no red error |
+| 4 | click `Was this helpful? → Yes` | the row is replaced by the thank-you line, and one `chat_feedback` row appears |
+| 5 | reload 1–4 on `/fa/…` | the whole panel in Persian RTL: `پرسش از یونیرود AI`, the answer in Persian, the **same** figures (numbers are copied, never translated) and the same links |
+| 6 | narrow to 390 px | no horizontal scroll, the composer and the chips wrap, the streamed text stays inside the card |
+| 7 | send an 11th message inside a minute | the toast for `errors.rateLimited`, and the composer still usable a minute later |
+
+### Known limitations at the end of phase 3 (measured, not assumed)
+
+1. **The rate limiter counts in memory, per instance** (Q4). On a platform running several instances the
+   real ceiling is looser than the ten messages a minute the contract promises. A table would be exact
+   and would cost a write per message; phase 5 can take that decision with the deployment in front of it.
+2. **The ingest is paced to a free tier and takes about 1.5 hours** for the whole corpus. It is resumable
+   and idempotent, so an interrupted run costs only the batch in flight.
+3. **A question's embedding is a live upstream call on the request path.** If the embedding account is
+   rate-limited or down, the answer is a `502` with a retry rather than a degraded answer — and if the
+   ingest is running at the same time it is likely (see above).
+4. **Retrieval is per university, always.** A question that spans two universities cannot be asked; the
+   contract fixes one `universitySlug` per conversation, and that is a product decision, not a gap.
+5. **The corpus is what phase 2 stored**, so the assistant is exactly as good as those 198 pages: a
+   question whose answer is on a page we never read gets the honest "I don't know", which is what the
+   evaluation's two unanswerable questions are there to check.
+6. **Sources are labelled as being in their original language** rather than "in English": the corpus is
+   mostly English but includes Dutch and German pages, and the earlier wording would have been wrong.
+7. **The panel's Enter behaviour was fixed after the last interactive browser pass.** The bug is measured
+   (the browser fires the keydown and never the form's `submit`), and the fix routes Enter to the same
+   `ask()` the Send button calls — but the in-app browser pane stopped foregrounding the page part-way
+   through the phase, and a backgrounded tab neither paints nor hydrates, so the fix could not be
+   re-clicked. Worth one manual Enter press on first use.
+8. **The floor is tuned to this corpus.** A substantially different corpus (another country, other page
+   shapes) should re-run `npm run chat:eval -- --floor N` rather than inherit 0.45.
+
+### One pre-existing defect fixed on the way
+
+`npm test` was **red before phase 3 started** (and red at HEAD, verified in a clean copy): the
+`universityCardSchema` test's fixture predated the project's own "every fact carries the page it came
+from" rule and omitted `sourceUrl` on the featured programme and the deadline chip, so a schema that was
+right was failing. The fixture now carries its sources and the test asserts the rule from both sides — a
+card with sources parses, one without is refused. Phase 3's own suite is 38 tests across five files; the
+whole run is **128 unit + 104 pipeline passing, `lint` clean, `typecheck` clean**.
+
+## Audit of the whole project (2026-10-16, after phase 3)
+
+A full pass over the app, the data pipeline and the assistant, with the RAG path looked at hardest. Every
+item below was **measured or reproduced before it was changed**, and the ones with a rule to preserve have
+a test. Nothing here was found by reading alone.
+
+### The assistant (RAG)
+
+1. **A question that asked two things was refused.** «شهریه و بیمه چقدر است؟» — the example in
+   `docs/api-contract.md` §4 — scored **0.312** against Delft, *below* the 0.380 an unanswerable question
+   scores, because one embedding of two topics is the average of them and close to neither. Since 0.312
+   sits under 0.380, **no floor separates them**; lowering the threshold would only start answering
+   questions the corpus cannot answer. `retrieve.ts` now searches each clause of the question and merges
+   the results so every clause is represented. A clause must clear the floor on its own, and the whole
+   question is always one of the searches, so splitting can only *add* pages, never lose one.
+2. **A long answer broke the next question.** An answer over `CHAT_MAX_MESSAGE_CHARS` (1,000) went back
+   as history and the *following* request failed `400 VALIDATION_ERROR` — reproduced with a 1,360-character
+   answer. The model's cap is ~400 tokens, which is more than 1,000 characters. The panel now slices each
+   message before sending it.
+3. **The index kept serving text that no longer existed.** `db:embed` decided "already embedded" from the
+   model name alone, so a page the importer had replaced was skipped and its old vectors stayed searchable.
+   `doc_chunks.source_hash` (migration `0007`) records the text a chunk was made from, and a page is
+   pending when that hash is not the stored one. Verified: marking one page's hash changed makes the next
+   run report exactly that one page.
+4. **A deadline was published as the wrong date.** `_find_deadline` took the *earliest* date in a clause,
+   so an application window ("Bewerbungsfrist 01.05.2026 - 15.06.2026") published the day it *opened* as
+   the day it closed; and `_CLAUSE_END` was `(?<!\d)\.(?!\d)`, which refuses to end a sentence at
+   "…2026. The …", so two sentences stayed one clause. Both fixed, with tests, and the one wrong value
+   already stored (Hamburg: 1 May → **15 July 2026**, the window's end) corrected in the reviewed staged
+   data and re-imported. The page now reads "15 July 2026".
+5. **A malformed source could kill an answer mid-stream.** The sources part was written outside the
+   stream's `try`, and an empty title or an unknown `doc_type` would fail the contract's own schema. The
+   part is now encoded before the stream opens (so a bad part is a plain error) and both fields have a
+   fallback.
+6. **The rate limiter was an amplifier.** It swept every remembered client on every request — O(clients)
+   work per request, which a flood from many addresses turns into quadratic cost. Only the requesting key
+   is pruned now, with a bounded sample when the map is full.
+7. **`/api/chat/feedback` had no rate limit** — an unauthenticated write target. It is limited like the
+   chat, from its own bucket so giving feedback does not spend a question.
+8. **A dropped connection was treated like a rate limit**, so a transient network blip cost a whole
+   answer after a fifteen-second wait. A connection that never opened is now retried at 250 ms; a rate
+   limit is still waited out slowly.
+9. **The 429 response bypassed the shared error helper.** It goes through `apiErrorResponse` now, with the
+   `Retry-After` header it was hand-building around.
+
+### The app
+
+10. **Sorting did nothing.** `FilterPanel` rendered a hidden `sort` *and* `SortSelect` submitted one; the
+    browser sent both, `readFilters` read the first, and the stale value always won. The hidden field is
+    gone — verified: one `sort` in the form, and the three orders return different lists.
+11. **A hand-typed URL crashed the results page.** `?q=a`, `?degree=diploma`, `?country=USA`,
+    `?language=english`, `?field=Not-A-Slug` and `?page=9999` each reached the search schema, threw inside
+    a server component and rendered the full-page error screen. `readFilters` now drops what the contract
+    would refuse (three tests), so a bad filter is simply not applied.
+12. **The results page said "Showing all 19 universities" while showing 12**, and seven universities were
+    unreachable from the UI. There is a page control now, and the sentence is only used when it is true
+    (everything on one page); otherwise it reads "Showing 13–19 of 19", in both locales.
+13. **The disclaimer vanished after the first question** — the one sentence telling a reader to check the
+    sources disappeared exactly when there was something to check.
+14. **The panel yanked the reader to the bottom on every streamed token**, so an earlier answer could not
+    be read while the next one arrived.
+15. **Retry asked the same question twice**: it appended a second copy of the question instead of
+    replacing the failed exchange.
+16. **`text-body-lg` did not exist** (three elements silently fell back to 14px): the design's 15px/30
+    step is now in the type scale.
+17. **The language filter offered two of the three languages in the data** — Dutch-taught programmes could
+    not be filtered at all.
+18. **The Persian filter lists were ordered by their English names.**
+19. **The university card labelled every fee "/ year"** whatever period it was, and the duration read
+    "1 years".
+20. **Save and Add-to-compare looked like buttons but were inert and silent** to assistive technology.
+
+### The pipeline
+
+21. **robots.txt was not enforced on the navigation walk** — a disallowed link was fetched anyway, the one
+    rule the README states without qualification.
+22. **Negative caching did not work**: only successful fetches wrote the HTML, but the cache required it,
+    so every 404 and every unreachable host was re-requested on every run.
+23. **One Commons API error ended the whole photo stage** — and because the registry is written after the
+    loop, photos already downloaded were never recorded (files on disk with no credit line).
+24. **The Persian for a deadline note was silently NULL**: the importer read a translation that
+    `translatableStrings` never asked for. Deadline notes are provenance a reviewer checks and nothing
+    displays, so they are now explicitly single-language rather than silently half-translated.
+
+### The tooling
+
+25. **`npm run chat:eval` never exited when it passed.** It reached the database through the app's shared
+    pool (`getDb()`), which is cached on `globalThis` and has no close — perfect for a Next process, fatal
+    for a script, because the open pool keeps Node's event loop alive. A run with any failure exited
+    (`process.exit`), so the bug hid behind the failures: a *clean* run printed its summary and then sat
+    there. `closeDb()` now exists and the eval calls it; a passing run finishes in about a minute and
+    returns.
+
+### Measured, and left alone
+
+- **The panel's own chip "What documents do I need?" scores 0.386 against Delft** and usually refuses.
+  Delft's stored pages do not contain a documents checklist — the refusal is correct, and the chip is the
+  design's copy, so it stands (with this number recorded).
+- **The chat rate limit is 10 messages a minute; the embedding account allows 3 requests a minute.** The
+  contract's limit protects us from abuse, the provider's is a ceiling we can hit: a user asking faster
+  than that gets a `502` with a retry, which is the honest answer. Recorded rather than papered over.
+- **Short Persian questions that ask two things can still be refused.** «شهریه و بیمه چقدر است؟» leaves
+  «بیمه چقدر است؟» at 0.394, indistinguishable from an unanswerable question at 0.380 — the embedding
+  model does not separate them for a three-word cross-lingual query, so no threshold can. The options are
+  a model with a smaller cross-lingual gap or a query rewrite, both of which cost more than this phase
+  allows.
+- **`data/staged/` is older than the page cache it was produced from** (staged 15 Oct 11:56Z, cache
+  15 Oct 15:33Z). Re-running extraction today therefore changes three Leiden programmes and two deadlines
+  for reasons unrelated to any code fix — so the corpus was **not** regenerated. The one wrong deadline was
+  corrected by hand in the reviewed staged file instead.
 
 ## Phase 2 — task status (branch `phase-2-data`)
 
@@ -303,17 +638,54 @@ and Groningen are in the twelve with no programmes, which is itself what the sam
 - Phase 1 sample photos come from Wikimedia Commons with author + licence, not the design's AI illustrations.
 
 ## Open questions
-- The `doc_chunks.embedding` column is **768** wide (as built, and the migration created the HNSW index on it),
-  so the size half of `docs/db-schema.md` §6.1 is settled; what is still open is *which* free embedding model
-  produces 768-wide vectors. Needed in phase 3.
+- **§6.1 is closed, with a different number than it expected.** `doc_chunks.embedding` was built at **768** for
+  Gemini's `text-embedding-004`, which cannot be used from this machine at all. The provider the phase runs on,
+  Voyage, publishes no 768-wide model and refuses to truncate to one, so migration `0006` retyped the column to
+  **`vector(1024)`**, rebuilt the HNSW index, and `EMBEDDING_DIMENSIONS` in `src/lib/chat/dimensions.ts` is the
+  same number — the ingest refuses to write a vector of any other width rather than filling the index with
+  vectors nothing can query. A future provider whose model is not 1024-wide means another migration, and that is
+  a decision rather than a flag.
 - The phase-2 file store is deliberately undecided (Supabase Storage is out). Phase 1 serves photos from
   `public/images/universities/`, so nothing is blocked. See phase 2 Q3.
-- **Phase 2 is approved:** [`docs/specs/phase-2.md`](docs/specs/phase-2.md) — all 18 questions answered on
-  2026-10-14 and recorded below; ten were the user's own decisions and eight were taken from the spec's
-  recommendation. Nothing is built yet. Q1's fact is measured, not guessed: `pip` and `ensurepip` are absent on
-  this machine, so a Python venv cannot bootstrap pip without an admin step.
+- **Phase 4 is next and not yet specced:** compare and saved (they live in the browser), and the admin panel.
 
 ## Decisions approved
+- 2026-10-16 — **Phase 3's provider is configuration, not code, and the model was chosen by measurement.**
+  Google cannot serve this machine (the embedding model was retired; its successor answers *“User location is
+  not supported for the API use”*, so no key fixes it), and the user supplied their own accounts. Embeddings:
+  **Voyage `voyage-4`** at 1024 dimensions, chosen because it separated answerable from unanswerable questions on
+  **this** corpus by 0.17 where the alternatives managed 0.08 or less — and because `input_type`
+  (document/query), which the two cheapest models need to be usable at all, is worth more than the model name.
+  Chat: the user's own OpenAI-compatible endpoint, checked against the grounding rules before it was trusted.
+  Both live behind one file each (`src/lib/chat/{embed,chat}.ts`) and `.env` names; the measurements are in
+  `docs/specs/phase-3.md` §4.
+- 2026-10-16 — **`doc_chunks.embedding` migrated 768 → 1024** (migration `0006`), because Voyage publishes no
+  768-wide model and its `output_dimension` argument accepts `[256, 512, 1024, 2048]` and refuses 768. The column
+  follows the model rather than the other way round. The HNSW index is dropped and rebuilt in the same migration.
+- 2026-10-16 — **The similarity floor is 0.45, not the 0.35 the spec proposed**, because 0.35 retrieves text for
+  *every* unanswerable question on this corpus (their best unrelated chunk scores 0.38–0.48) while every
+  answerable question matches at 0.55 or above. Measured, and re-measurable: `npm run chat:eval -- --floor N`.
+- 2026-10-16 — **The ingest paces itself to the account's own limits and aims at 90% of them.** Measuring the
+  provider's real token counts instead of trusting `chars / 4`, packing chunks across page boundaries, and
+  leaving a 10% margin took the run from 29 chunks a minute with a refusal every twenty seconds to 44 a minute
+  with none.
+- 2026-10-16 — **An interactive embedding call gets a shorter retry budget than a batch one.** While the ingest
+  is running, a question's embedding competes for the same three requests a minute; four attempts and fifteen
+  seconds is the right shape for someone watching a spinner, and ten attempts with minute-long waits is the
+  right shape for an unattended run. Do not run `db:embed` while serving.
+- 2026-10-16 — **Enter in the composer now sends explicitly.** Measured in the app's own browser: the
+  keydown reaches the input and the form's `submit` event never fires, so a question typed and entered
+  went nowhere while the Send button worked. The input handles Enter itself now, with `preventDefault`
+  (so a browser that *does* submit implicitly cannot send twice) and a composition guard, because Enter
+  is also how a Persian input method commits a word and must not send a half-typed question.
+- 2026-10-16 — **A dropped connection and a rate limit are retried differently.** A connection that never
+  opened is retried almost immediately (250 ms, up to four times); a rate limit is waited out slowly. One
+  full evaluation run lost three of ten questions to a single connection blip, and the fix took the next
+  run to **10/10**.
+- 2026-10-16 — **A stale test fixture was corrected rather than the schema loosened.** `universityCardSchema`
+  requires `sourceUrl` on the featured programme and the deadline chip (phase 1's "every fact carries the page
+  it came from"), and the test's fixture predated that rule, so `npm test` had been red at HEAD. The fixture now
+  carries its sources and a second test asserts the requirement from the other side.
 - 2026-10-10 — git init + one branch per phase; commits use your own git name/email.
 - 2026-10-10 — Step 1 approved; DB schema approved; API contract written.
 - 2026-10-10 — Figma access via the REST API with a personal token in `.env` (not MCP, not manual exports).

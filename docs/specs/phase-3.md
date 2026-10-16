@@ -76,7 +76,8 @@ rather than guessing.**
 7. `npm test` passes with the phase's unit tests — run **at the end of the phase**.
 8. Persian is complete: every new string in both catalogues, the panel mirrors in RTL, and the fixed
    sentences come from the catalogues rather than the prompt.
-9. `npm run chat:eval` prints ten questions with pass/fail, at least two of which have no answer in the
+9. `npm run chat:eval` prints **eleven** questions with pass/fail — the ten this spec asked for, plus the
+   two-part question the audit added (see `progress.md`) — at least two of which have no answer in the
    corpus and must therefore be refused.
 10. Nothing secret is committed; `.env.example` documents the one variable name the phase adds.
 
@@ -86,7 +87,8 @@ Unit tests for the **pure** parts, once, at the end of the phase:
 
 - the chunker — boundaries, overlap, no mid-word cuts, a page shorter than one chunk, and that every chunk
   keeps its source;
-- the similarity floor — a score above it is returned, below it is refused;
+- the similarity floor — a score at or above it is returned, below it is refused, and a nonsense
+  score (a null embedding) is refused;
 - the context/prompt builder — the retrieved pages are what goes in, and the no-answer key is fixed;
 - the rate limiter — the tenth message passes, the eleventh does not, and the window resets;
 - the stream's first part against `chatStreamMetaSchema`.
@@ -101,9 +103,10 @@ Unit tests for the **pure** parts, once, at the end of the phase:
 
 ```
 scripts/embed.ts                     chunk + embed `sources` into `doc_chunks`   (npm run db:embed)
-scripts/eval-chat.ts                 the ten questions and their expectations    (npm run chat:eval)
+scripts/eval-chat.ts                 the eleven questions and their expectations  (npm run chat:eval)
 src/lib/chat/chunk.ts                text → chunks (pure)
 src/lib/chat/retrieve.ts             pgvector search, filtered by university, with the floor
+src/lib/chat/stream.ts               the answer-stream parts, and the refusal guard (pure)
 src/lib/chat/prompt.ts               retrieved chunks + question → the messages sent to the model (pure)
 src/lib/chat/rate-limit.ts           the per-IP window (pure)
 src/lib/chat/answer.ts               retrieval + model + stream, in one place the route calls
@@ -136,7 +139,7 @@ straddles a boundary is still retrievable from one side.
 ### Retrieval
 
 Cosine similarity over `doc_chunks` **where `university_id` = the university asked about**, top **6**
-chunks above a **floor** (start at 0.35, tuned in T9 against the evaluation). Below the floor nothing is
+chunks above a **floor** (0.45 after T9's measurement; the spec's first guess was 0.35). Below the floor nothing is
 returned and the answer is the fixed sentence — which is the mechanism that makes "I don't know" a
 decision rather than a hope.
 
@@ -149,6 +152,12 @@ is not in the pages. Temperature 0. The retrieved chunks are passed as numbered 
 titles, so citing one is possible and citing a page we did not retrieve is not.
 
 ### The panel
+
+**Two ways in, one conversation.** The design's `Ask AI` tab is the full-page view; a **floating chat
+button** — a circle with a chat icon, on every page — opens the same panel over the page, the way a
+support chat does. The button reads the university from the URL, so it works on a university page and
+says plainly (with a link to the list) that the assistant answers about one university at a time
+anywhere else. See `progress.md` § "The assistant is a floating chat".
 
 `AskAiTab` becomes a client component. It keeps the design's furniture (`Ask Uniroad AI`, `About <name>`,
 the disclaimer, the two "try asking" chips, `YOU` / `UNIROAD AI` labels, `Was this helpful?`) and adds:
@@ -169,18 +178,31 @@ opening.
 - [x] **T1 — Record the decisions.** ✅ Done 2026-10-15: all seven answered, all as recommended —
       Gemini for embeddings and chat on one free key, a balanced retrieval floor, the rate limiter in
       memory, short quotes with links, links only in the panel, and the whole stored corpus indexed.
-- [ ] **T2 — The chunker.** `src/lib/chat/chunk.ts` + its unit tests, on a saved fixture page.
-- [ ] **T3 — `db:embed`.** The migration (model column, unique chunk index) and the ingest script.
-      *Verified:* a second run changes no counts.
-- [ ] **T4 — Retrieval.** `src/lib/chat/retrieve.ts`, filtered by university, with the floor as a pure
-      function so it can be tested without a database.
-- [ ] **T5 — The route.** `/api/chat`: validation, rate limit, retrieval, the stream, the sources part
-      first, errors in the shared shape.
-- [ ] **T6 — Feedback.** `/api/chat/feedback` and the row it writes.
-- [ ] **T7 — The panel.** The Ask AI tab, both locales, RTL, 390 px, loading and error states.
-- [ ] **T8 — The evaluation.** Ten questions, expected outcomes, including two the corpus cannot answer.
-- [ ] **T9 — Tune the floor** against the evaluation, and record the chosen value with the numbers behind it.
-- [ ] **T10 — Phase wrap-up.** `progress.md`, this checklist, and the measured limitations.
+      The **provider half of Q1 and Q2 was then settled by measurement** (2026-10-16): Google cannot
+      serve this machine at all, and the phase runs on **Voyage** for vectors and the user's
+      **OpenAI-compatible chat endpoint** for answers. See §4.
+- [x] **T2 — The chunker.** ✅ `src/lib/chat/chunk.ts` + 9 unit tests, on a saved corpus page.
+      198 pages → **4,158 pieces** (median 837 characters).
+- [x] **T3 — `db:embed`.** ✅ `scripts/embed.ts` (`npm run db:embed`) + migration `0005`
+      (`embedding_model`, unique `(source_id, chunk_index)`) and `0006` (the width). *Verified:* the
+      whole corpus embedded, a second run changes no counts, and every chunk carries the model that
+      made it.
+- [x] **T4 — Retrieval.** ✅ `src/lib/chat/retrieve.ts`: pgvector cosine search filtered by university,
+      top 6, with the floor as its own pure function (`passesFloor`). `searchChunks` returns the
+      unfiltered ranking so the floor can be chosen from measurements rather than taste.
+- [x] **T5 — The route.** ✅ `POST /api/chat`: validation, rate limit, retrieval, the stream with the
+      sources part first, and errors in the shared shape. `src/lib/chat/{prompt,chat,answer,stream}.ts`
+      hold the parts; `answer.ts` never calls the model when nothing cleared the floor.
+- [x] **T6 — Feedback.** ✅ `POST /api/chat/feedback` writes exactly one anonymous `chat_feedback` row
+      and answers `{ "ok": true }`.
+- [x] **T7 — The panel.** ✅ `src/components/chat/{AskAiPanel,AnswerSources,FeedbackPrompt}.tsx`, both
+      locales, RTL, 390 px, loading, no-information and error states.
+- [x] **T8 — The evaluation.** ✅ `scripts/eval-chat.ts` (`npm run chat:eval`): ten questions with their
+      expected outcome, eight answerable and **two the corpus cannot answer**, run through the
+      production path rather than a copy of it.
+- [x] **T9 — Tune the floor** against the evaluation, and record the chosen value with the numbers
+      behind it. See §4 Q3 — the measurement moved it from 0.35 to **0.45**.
+- [x] **T10 — Phase wrap-up.** `progress.md`, this checklist, and the measured limitations.
 
 Each task ends with: how to run it, how to check it in Persian and English, and how to check it on mobile.
 
@@ -191,43 +213,63 @@ Each task ends with: how to run it, how to check it in Persian and English, and 
 Every one was taken as recommended, and the reasoning is kept beside the answer so a later phase can
 see *why* rather than only *what*.
 
-**Q1 — The embedding model. (ANSWERED: Gemini `text-embedding-004` — then overturned by measurement, 2026-10-15)**
+**Q1 — The embedding model. (SETTLED 2026-10-16: Voyage `voyage-4`, 1024 dimensions)**
 
-> **Superseded the same day.** Building T3 showed that neither half of this answer can be used on this
-> machine: Google **retired** `text-embedding-004` (`models/text-embedding-004 is not found for API
-> version v1beta`), and its successor `gemini-embedding-001` answers **“User location is not supported
-> for the API use.”** — the model *list* is readable from here, inference is not, so no key fixes it.
-> Mistral's and Cohere's APIs do not answer at all.
->
-> Every other embedding provider was probed and **is** reachable: Hugging Face, Voyage, Jina, Nomic,
-> DeepInfra, Together, Fireworks, OpenAI. The phase is built against **Hugging Face Inference** with
-> `intfloat/multilingual-e5-base`, which meets every constraint the project has — **768 dimensions**
-> natively, so the column is untouched; **multilingual**, because the corpus is English and the
-> questions may be Persian; a free tier that covers the ingest; and one account that can serve the chat
-> too, so the project still holds a single secret.
->
-> The provider now lives behind **one file**, [`src/lib/chat/embed.ts`](../../src/lib/chat/embed.ts), so
-> a different provider is a change there and nowhere else. Everything below is kept because the
-> reasoning still holds for whatever provider is chosen.
+The original answer was Gemini `text-embedding-004`, on the reasoning that 768 dimensions is exactly the
+column as built, so no migration and one key for both jobs. **Neither half of that survived this
+machine.** Google **retired** `text-embedding-004` (`models/text-embedding-004 is not found for API
+version v1beta`), and its successor `gemini-embedding-001` answers **“User location is not supported for
+the API use.”** — the model *list* is readable from here, inference is not, so no key fixes it. Mistral's
+and Cohere's APIs do not answer at all. The user then supplied their own provider, and declined a local
+model outright (*“نه مدل محلی نمیخوام”*).
 
-The original answer was Gemini `text-embedding-004` 768 dimensions, which is exactly
-the column as built, so **no migration of the vector width** and no re-indexing later. Free tier, and the
-same key as the chat model — one provider, one secret, one quota. The cost is named rather than hidden:
-the text of the universities' official pages is sent to Google to be embedded. The alternative considered
-was a local `all-MiniLM-L6-v2` (384 dimensions, no key, nothing leaving the machine) and it was declined
-for this phase: it needs a migration now, a ~90 MB model download, a slower ingest for 4,158 chunks, and
-it is weaker on Persian and German — which is most of what this project reads.
+The provider is therefore **configuration, not code**: an OpenAI-compatible `/embeddings` endpoint read
+from `.env`, behind one file, [`src/lib/chat/embed.ts`](../../src/lib/chat/embed.ts). The chosen account is
+**Voyage**, and the model was picked by measuring retrieval on this corpus rather than by reputation —
+one university's whole page set (120 chunks of Delft), five answerable questions (three of them about
+figures the pages state) and four the corpus cannot answer, scored with every candidate:
 
-**Q2 — The chat model. (ANSWERED: Gemini, the same key as Q1)** One provider for both jobs, so there is
-one secret to hold and one service that can fail at request time. You will create a free key and put it in
-`.env`; `.env.example` gains exactly one variable name and no value. (Phase 2 §4 Q11's *no external API*
-stands for **translation** — that decision was about prose we translate ourselves, and nothing here
-changes it.)
+| model | lowest answerable match | highest unanswerable match | separation |
+|---|---|---|---|
+| **voyage-4** | **0.582** | **0.412** | **+0.170** |
+| voyage-3.5 + `input_type` | 0.567 | 0.484 | +0.083 |
+| voyage-3-large + `input_type` | 0.507 | 0.442 | +0.066 |
+| voyage-multilingual-2 + `input_type` | 0.441 | 0.375 | +0.066 |
+| voyage-3.5, plain | 0.541 | 0.547 | −0.006 |
+| voyage-3.5-lite, plain | 0.514 | 0.571 | −0.057 |
 
-**Q3 — How strict the assistant is. (ANSWERED: balanced)** Similarity floor ≈ **0.35**, top **6** chunks,
-tuned in T9 against the ten evaluation questions. Balanced rather than strict on purpose: the corpus is
-English while questions may be Persian, so a high floor would refuse questions whose answer *is* in the
-pages, and refusing a knowable answer is its own kind of wrong answer.
+Two of those rows say something a name would not: **`input_type`** (Voyage's convention of embedding a
+stored page as a *document* and a question as a *query* — the same idea as the `e5` family's `passage: ` /
+`query: ` prefix) is the difference between a usable floor and none at all; and the two cheapest models
+are **unusable on their own**, because an unanswerable question scores *higher* than a real one.
+
+**The width had to move: 768 → 1024.** Voyage publishes no 768-wide model — its `output_dimension`
+argument accepts `[256, 512, 1024, 2048]` and answers *“Value '768' supplied for argument
+'output_dimension' is not valid”* for anything else. So the column followed the model rather than the
+reverse: migration `0006` drops the HNSW index, retypes `doc_chunks.embedding` to `vector(1024)` and
+rebuilds the index. This is the decision the earlier note said it would be, taken on evidence.
+
+**Q2 — The chat model. (SETTLED 2026-10-16: the user's own OpenAI-compatible endpoint)** One provider was
+preferred for both jobs so the project holds one secret to hold and one service that can fail, and that is
+what happened on the embedding side. The chat side is a second endpoint from the user's own account
+(`CHAT_BASE_URL` + `CHAT_API_KEY` + `CHAT_MODEL`), spoken to over `/chat/completions` with `stream: true`.
+It was checked against the phase's rules before it was trusted: asked a fee question whose answer was in
+the numbered context it answered `€19,906 per year`; asked something the context did not contain, and
+asked something it certainly knows from training but the context did not have, it answered
+`NO_INFORMATION_FOUND` both times rather than inventing. `.env.example` documents every variable name the
+phase adds and no values. (Phase 2 §4 Q11's *no external API* stands for **translation** — that decision
+was about prose we translate ourselves, and nothing here changes it.)
+
+**Q3 — How strict the assistant is. (ANSWERED: balanced — floor tuned to 0.45 in T9)** Top **6** chunks,
+and a similarity floor below which nothing is retrieved and the model is not called at all. The spec's
+opening guess was 0.35 "balanced rather than strict, because the corpus is English while a question may
+be Persian". The evaluation moved it: at 0.35 *every* unanswerable question still retrieved text (the
+highest-scoring unrelated chunk on this corpus sits at 0.380), which hands the model irrelevant pages and
+leaves the refusal resting on the prompt alone. **0.45** is the value that separates the two populations
+the evaluation measured — everything answerable at **0.564 or above**, everything unanswerable below
+**0.381** — while staying low enough that a Persian question, which scores lower than its English
+equivalent, is not refused for the wrong reason. Refusing a knowable answer is its own kind of wrong answer; so is
+answering an unknowable one. The numbers and the sweep are in `progress.md`.
 
 **Q4 — Where the rate limiter lives. (ANSWERED: in memory)** No extra service, no write per message. The
 limitation is recorded rather than glossed: on Vercel each instance counts separately, so the real ceiling

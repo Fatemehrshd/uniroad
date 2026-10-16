@@ -196,7 +196,7 @@ Unique: `(university_id, source_name, year)` so the same rank can't be entered t
 | chunk_index | integer | position inside the source |
 | content | text | ~500–800 characters of text |
 | token_count | integer, null | |
-| embedding | vector(768) | dimension must match the free embedding model we pick — see open questions |
+| embedding | vector(1024) | the width of the embedding model we picked — see §6.1 |
 | created_at | timestamptz | |
 
 Indexes: `(university_id)`, and an HNSW index on `embedding` for cosine similarity search.
@@ -266,8 +266,13 @@ And one matching child row in `programs`:
 
 **Resolved** (after reading the exported Figma design and with your decisions on 2026-10-10):
 
-1. ~~Embedding model / vector size~~ — **still open**, to be decided in phase 3 before `doc_chunks` is
-   created. `768` fits a free Gemini embedding model, `384` fits a small open-source one.
+1. ~~Embedding model / vector size~~ — **closed 2026-10-16, phase 3.** `vector(1024)`, for
+   **Voyage `voyage-4`**, chosen by measuring retrieval on this project's own corpus. The column was
+   built at 768 for Gemini's `text-embedding-004`, which cannot be used from this machine at all (the
+   model was retired and its successor refuses inference here), and Voyage publishes no 768-wide model:
+   its `output_dimension` accepts `[256, 512, 1024, 2048]` and refuses 768. Migration `0006` retyped the
+   column and rebuilt the HNSW index. The model, the measurements and the alternatives are in
+   [`docs/specs/phase-3.md`](specs/phase-3.md) §4 Q1.
 2. **`program_deadlines` stays.** The design shows a deadline chip (`Deadline: 15 Jan 2027`) on the
    university card and a deadline row in the compare table, so deadlines are real data, not prose.
 3. **Structured admission fields stay** (`min_gpa`, `language_test`, `min_language_score`). The compare
@@ -302,5 +307,6 @@ Two things the phase deliberately did **not** change:
 - **No column for a programme's translation basis.** `tuition_basis` exists in `data/staged/` so a
   reviewer can read why a figure was used; the page shows the machine-readable `tuition_scope` instead,
   which is what a reader in either language needs.
-- **No `sources`/`doc_chunks` shape change.** `doc_chunks.embedding` remains `vector(768)`, and the
-  model that will fill it is still phase 3's decision (§6.1).
+- **No `sources`/`doc_chunks` shape change** in phase 2. Its `embedding` column was later retyped by
+  phase 3's migration `0006` to `vector(1024)` for the model that filled it (§6.1) — the only change to
+  this schema since it was approved.

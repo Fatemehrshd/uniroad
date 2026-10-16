@@ -191,22 +191,39 @@ for that university.
   "messages": [{ "role": "user", "content": "شهریه و بیمه چقدر است؟" }] }
 ```
 
-**Output:** a streamed response (text stream + one metadata part first):
+**Output:** a streamed response — one JSON part per line, `data: `-prefixed, the sources first:
 
 ```
 data: {"type":"sources","sources":[{"sourceUrl":"https://example.org/tuition","title":"Tuition & fees","docType":"official_page"}]}
-data: "Tuition for …"      ← streamed text, source links inline as markdown
+data: {"type":"delta","text":"The institutional fee for a non-EU bachelor's student is "}
+data: {"type":"delta","text":"€ 19,906 per year."}
+data: {"type":"done"}
 ```
 
+| part | when | the panel does |
+|---|---|---|
+| `sources` | always, before any text | renders the pages as links under the answer |
+| `delta` | per token group | appends the text |
+| `done` | the answer is complete | shows the sources and the feedback row |
+| `error` | the stream broke after it had started | shows the catalogue sentence for `code`, and a retry |
+
+The **sources come first on purpose**: they are the retrieval result, known before the first token, so
+they are sent whether or not the answer turns out to be useful — an answer that used no page is
+precisely the one a reader wants to check. They are validated against `chatStreamMetaSchema` before
+they are written, so the contract's own schema is what travels.
+
 **Grounding rules (product rule, not a suggestion):**
-1. Retrieval is filtered to `universitySlug` only (pgvector search over `doc_chunks`).
-2. The answer must come from the retrieved text; each fact is followed by a link to its source. The UI also
-   prints the sources from the metadata part.
-3. If the retrieved text does not contain the answer, the model must not guess. The endpoint streams the
-   fixed sentence from the shared next-intl message `chat.answer.noInformation` (Persian and English
-   wording stay in the translation files) plus a link to the university's official page.
-4. Rate limit: `CHAT_RATE_LIMIT` = 10 messages per minute per IP (free-tier protection). Over the limit →
-   `429 RATE_LIMITED`.
+1. Retrieval is filtered to `universitySlug` only (pgvector search over `doc_chunks`), top 6 chunks
+   above a similarity floor. Below the floor nothing is retrieved and the model is not called at all.
+2. The answer must come from the retrieved text. The retrieved pages are passed to the model as numbered
+   context and are the only pages it is told exist, so it cannot cite a page we did not retrieve.
+3. If the retrieved text does not contain the answer, the model must not guess: it replies with a fixed
+   token that never reaches the client, and the endpoint substitutes the sentence from the shared
+   next-intl message `chat.answer.noInformation` (Persian and English wording stay in the translation
+   files). The panel shows the university's official page link under that answer.
+4. A short quote from an official page is allowed; a whole page is never reproduced.
+5. Rate limit: `CHAT_RATE_LIMIT` = 10 messages per minute per IP (free-tier protection), counted in
+   memory per instance. Over the limit → `429 RATE_LIMITED` with a `Retry-After` header.
 
 **Errors:** `400 VALIDATION_ERROR` (empty/too-long conversation, bad slug, not ending with a user message),
 `404 NOT_FOUND` (unknown university), `429 RATE_LIMITED`, `502 UPSTREAM_ERROR` (model or embedding service
@@ -214,9 +231,13 @@ failed), `500 INTERNAL_ERROR`. Errors before the stream starts are plain JSON in
 an error during streaming ends the stream and the UI shows the toast for `errors.upstream`.
 
 **Example**
-`POST /api/chat` with the body above → `200`, first part lists the tuition page as a source, then the
-Persian answer with an inline link. Asking about something we never stored ("Is there a swimming pool?")
-returns the `chat.answer.noInformation` sentence instead of an invented answer.
+`POST /api/chat` with the body above → `200`, the first line lists the tuition page as a source, then the
+Persian answer streams in. Asking about something we never stored ("Is there a swimming pool?") returns
+the `chat.answer.noInformation` sentence instead of an invented answer.
+
+The panel never sees the refusal itself: the model's fixed token is intercepted inside the stream
+(`src/lib/chat/stream.ts`) and replaced with that sentence, so a refusal cannot reach a reader as a
+sentence in the wrong language and the copy stays in the translation files.
 
 ---
 
