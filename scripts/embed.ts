@@ -29,7 +29,7 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { chunkText } from "../src/lib/chat/chunk";
 import { EMBEDDING_DIMENSIONS } from "../src/lib/chat/dimensions";
-import { EMBEDDING_MODEL, embedPassages } from "../src/lib/chat/embed";
+import { embedPassages, embeddingModelName } from "../src/lib/chat/embed";
 import * as schema from "../src/lib/db/schema";
 
 /** Chunks per request: under the provider's per-request limit. */
@@ -57,6 +57,7 @@ if (limitArg !== -1 && (!Number.isInteger(limit) || (limit ?? 0) < 1)) {
 
 async function main() {
   const client = postgres(url!, { max: 1, onnotice: () => {} });
+  const model = embeddingModelName();
   const db = drizzle(client, { schema });
 
   // `sources.publisher` is the university's English name, so this is the join the schema does not
@@ -93,16 +94,13 @@ async function main() {
   const strangers = await db
     .select({ model: schema.docChunks.embeddingModel, count: sql<number>`count(*)::int` })
     .from(schema.docChunks)
-    .where(sql`coalesce(${schema.docChunks.embeddingModel}, '') <> ${EMBEDDING_MODEL}`)
+    .where(sql`coalesce(${schema.docChunks.embeddingModel}, '') <> ${model}`)
     .groupBy(schema.docChunks.embeddingModel);
-  if (strangers.length > 0) {
-    for (const stranger of strangers) {
-      console.log(
-        `clearing ${stranger.count} chunks embedded by ${stranger.model ?? "an unrecorded model"} — ` +
-          `they are not comparable with ${EMBEDDING_MODEL}'s`,
-      );
-    }
-    await db.delete(schema.docChunks).where(sql`coalesce(${schema.docChunks.embeddingModel}, '') <> ${EMBEDDING_MODEL}`);
+  for (const stranger of strangers) {
+    console.log(
+      `to clear: ${stranger.count} chunks embedded by ${stranger.model ?? "an unrecorded model"} — ` +
+        `not comparable with ${model}'s`,
+    );
   }
 
   // What this model has already embedded, so a re-run does the new pages and nothing else.
@@ -112,7 +110,7 @@ async function main() {
         await db
           .selectDistinct({ sourceId: schema.docChunks.sourceId })
           .from(schema.docChunks)
-          .where(eq(schema.docChunks.embeddingModel, EMBEDDING_MODEL))
+          .where(eq(schema.docChunks.embeddingModel, model))
       ).map((row) => row.sourceId);
   const already = new Set(done);
 
@@ -123,7 +121,7 @@ async function main() {
   const totalChunks = planned.reduce((sum, item) => sum + item.chunks.length, 0);
   const batches = planned.reduce((sum, item) => sum + Math.ceil(item.chunks.length / BATCH), 0);
 
-  console.log(`model: ${EMBEDDING_MODEL} (${EMBEDDING_DIMENSIONS} dimensions)`);
+  console.log(`model: ${model} (${EMBEDDING_DIMENSIONS} dimensions)`);
   console.log(`corpus: ${rows.length} pages · already embedded by this model: ${already.size}`);
   console.log(`to embed: ${selected.length} pages → ${totalChunks} chunks → ${batches} requests`);
 
@@ -136,6 +134,12 @@ async function main() {
     }
     await client.end();
     return;
+  }
+
+  // Clearing happens here, after the dry-run branch above: `--dry-run` reports what a run would do and
+  // writes nothing, and a flag that quietly deletes would be worse than no flag.
+  if (strangers.length > 0) {
+    await db.delete(schema.docChunks).where(sql`coalesce(${schema.docChunks.embeddingModel}, '') <> ${model}`);
   }
 
   if (selected.length === 0) {
@@ -164,7 +168,7 @@ async function main() {
     const wrong = embeddings.find((embedding) => embedding.length !== EMBEDDING_DIMENSIONS);
     if (wrong) {
       throw new Error(
-        `${item.row.url}: ${EMBEDDING_MODEL} returned a ${wrong.length}-wide vector but the column is ` +
+        `${item.row.url}: ${model} returned a ${wrong.length}-wide vector but the column is ` +
           `vector(${EMBEDDING_DIMENSIONS}) — model and schema disagree, so nothing was written`,
       );
     }
@@ -181,7 +185,7 @@ async function main() {
           content: chunk.content,
           tokenCount: chunk.tokenCount,
           embedding: embeddings[index],
-          embeddingModel: EMBEDDING_MODEL,
+          embeddingModel: model,
         })),
       );
     });
