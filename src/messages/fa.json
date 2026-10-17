@@ -129,7 +129,7 @@
     "notAnApplication": "ذخیرهٔ دانشگاه به معنای ثبت درخواست پذیرش یا رزرو جایگاه نیست.",
     "compareSaved": "مقایسهٔ ذخیره‌شده‌ها",
     "compareSavedNote": "هر بار فقط سه دانشگاه را می‌توان مقایسه کرد؛ سه مورد بالای فهرست انتخاب شد.",
-    "allSaved": "همهٔ ذخیره‌شده‌ها · {count}",
+    "allSaved": "همهٔ ذخیره‌شده‌ها · {count, number}",
     "recentlySaved": "آخرین ذخیره‌ها",
     "beforeYouApply": "پیش از درخواست پذیرش",
     "beforeYouApplyBody": "شرایط، هزینه‌ها و مهلت‌های هر رشته را دوباره بررسی کنید. فهرست ذخیره‌شدهٔ شما همان اطلاعاتی است که از صفحه‌های خود دانشگاه‌ها گردآوری کرده‌ایم و هنوز بازبینی نشده است.",
@@ -140,7 +140,7 @@
   "Compare": {
     "title": "انتخاب‌هایتان را کنار هم ببینید.",
     "lead": "حداکثر سه دانشگاه را ردیف‌به‌ردیف مقایسه کنید، همراه با صفحه‌ای که هر رقم از آن آمده.",
-    "placesFilled": "{count} از {limit} جایگاه پر شده",
+    "placesFilled": "{count, number} از {limit, number} جایگاه پر شده",
     "clearAll": "حذف همه",
     "remove": "حذف",
     "viewUniversity": "مشاهدهٔ دانشگاه",
@@ -177,7 +177,7 @@
     },
     "list": {
       "empty": "هنوز دانشگاهی وارد نشده است.",
-      "rows": "{programs} رشته · {costs} هزینه · {admission} پذیرش · {deadlines} مهلت",
+      "rows": "{programs, number} رشته · {costs, number} هزینه · {admission, number} پذیرش · {deadlines, number} مهلت",
       "verified": "تأییدشده",
       "notVerified": "هنوز تأیید نشده",
       "noSource": "بدون منبع — قابل تأیید نیست",

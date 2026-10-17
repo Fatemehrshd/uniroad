@@ -44,25 +44,25 @@ export function CompareContent({ locale }: { locale: Locale }) {
   const tCard = useTranslations("Card");
   const tPrograms = useTranslations("University.programs");
 
-  const { lists, ready, update } = useLists();
-  const [details, setDetails] = useState<Map<string, UniversityDetail> | null>(null);
-  const [failed, setFailed] = useState(false);
+  const { lists, update } = useLists();
+  // Tagged with the selection it was fetched for, so a response that no longer matches is "not answered
+  // yet" rather than a column for a university the reader has since removed. See `SavedContent` for why
+  // the fetch is not a `setState` in the effect body.
+  const [loaded, setLoaded] = useState<{ key: string; details: Map<string, UniversityDetail> } | null>(
+    null,
+  );
+  const [failure, setFailure] = useState<{ key: string } | null>(null);
 
   const compareKey = lists.compare.join(",");
+  const details = loaded?.key === compareKey ? loaded.details : null;
+  const failed = failure?.key === compareKey;
 
   useEffect(() => {
-    if (!ready) return;
-
-    const slugs = compareKey === "" ? [] : compareKey.split(",");
-    if (slugs.length === 0) {
-      setDetails(new Map());
-      setFailed(false);
-      return;
-    }
+    if (compareKey === "") return;
 
     const controller = new AbortController();
     Promise.all(
-      slugs.map((slug) =>
+      compareKey.split(",").map((slug) =>
         fetch(`/api/universities/${slug}?locale=${locale}`, { signal: controller.signal })
           .then((response) => {
             if (!response.ok) throw new Error(String(response.status));
@@ -72,16 +72,15 @@ export function CompareContent({ locale }: { locale: Locale }) {
       ),
     )
       .then((list) => {
-        setDetails(new Map(list.map((detail) => [detail.slug, detail])));
-        setFailed(false);
+        setLoaded({ key: compareKey, details: new Map(list.map((detail) => [detail.slug, detail])) });
       })
       .catch((error: unknown) => {
         if (error instanceof Error && error.name === "AbortError") return;
-        setFailed(true);
+        setFailure({ key: compareKey });
       });
 
     return () => controller.abort();
-  }, [ready, compareKey, locale]);
+  }, [compareKey, locale]);
 
   const labels: CompareLabels = useMemo(
     () => ({
@@ -113,7 +112,24 @@ export function CompareContent({ locale }: { locale: Locale }) {
     });
   }, [details, lists.compare]);
 
-  if (!ready || (compareKey !== "" && details === null)) {
+  // Nothing selected needs no fetch and no spinner: the store is the answer.
+  if (lists.compare.length === 0) {
+    return (
+      <EmptyState
+        title={t("emptyTitle")}
+        description={t("emptyBody")}
+        actions={
+          <Link href="/universities" className={buttonVariants({ size: "lg" })}>
+            {t("browse")}
+          </Link>
+        }
+        className="items-start"
+      />
+    );
+  }
+
+  // `details === null` is "the browser has not answered yet" — see the note in `SavedContent`.
+  if (details === null) {
     return (
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: COMPARE_LIMIT }, (_, index) => (
@@ -129,21 +145,6 @@ export function CompareContent({ locale }: { locale: Locale }) {
         inline
         title={tErrors("unexpected.title")}
         description={tErrors("unexpected.body")}
-      />
-    );
-  }
-
-  if (lists.compare.length === 0) {
-    return (
-      <EmptyState
-        title={t("emptyTitle")}
-        description={t("emptyBody")}
-        actions={
-          <Link href="/universities" className={buttonVariants({ size: "lg" })}>
-            {t("browse")}
-          </Link>
-        }
-        className="items-start"
       />
     );
   }

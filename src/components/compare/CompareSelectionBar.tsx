@@ -19,16 +19,15 @@ import { useLists } from "@/lib/use-lists";
  */
 export function CompareSelectionBar({ locale }: { locale: Locale }) {
   const t = useTranslations("Compare");
-  const { lists, ready } = useLists();
-  const [names, setNames] = useState<string[]>([]);
+  const { lists } = useLists();
+  // Tagged with the selection the names belong to, so a slower lookup cannot label a newer selection.
+  const [named, setNamed] = useState<{ key: string; names: string[] } | null>(null);
 
   const compareKey = lists.compare.join(",");
+  const names = named?.key === compareKey ? named.names : [];
 
   useEffect(() => {
-    if (!ready || compareKey === "") {
-      setNames([]);
-      return;
-    }
+    if (compareKey === "") return;
 
     const controller = new AbortController();
     const params = new URLSearchParams({ locale });
@@ -41,16 +40,20 @@ export function CompareSelectionBar({ locale }: { locale: Locale }) {
         const bySlug = new Map(
           universitySearchResponseSchema.parse(data).items.map((item) => [item.slug, item.name]),
         );
-        setNames(compareKey.split(",").flatMap((slug) => bySlug.get(slug) ?? []));
+        setNamed({
+          key: compareKey,
+          names: compareKey.split(",").flatMap((slug) => bySlug.get(slug) ?? []),
+        });
       })
       .catch(() => {
         // The bar is still usable without the names; the count and the button carry it.
       });
 
     return () => controller.abort();
-  }, [ready, compareKey, locale]);
+  }, [compareKey, locale]);
 
-  if (!ready || lists.compare.length === 0) return null;
+  // Nothing selected renders nothing — which is also what the server snapshot renders.
+  if (lists.compare.length === 0) return null;
 
   const full = lists.compare.length >= COMPARE_LIMIT;
 

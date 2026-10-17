@@ -129,7 +129,7 @@
     "notAnApplication": "Saving a university does not submit an application or reserve a place.",
     "compareSaved": "Compare saved",
     "compareSavedNote": "Only three universities can be compared at a time; the three at the top were taken.",
-    "allSaved": "All saved · {count}",
+    "allSaved": "All saved · {count, number}",
     "recentlySaved": "Recently saved",
     "beforeYouApply": "Before you apply",
     "beforeYouApplyBody": "Recheck each program's requirements, fees, and deadlines. Your saved list holds the information we collected from the universities' own pages — it has not been verified yet.",
@@ -140,7 +140,7 @@
   "Compare": {
     "title": "See your options side by side.",
     "lead": "Compare up to three universities, row by row, with the page each figure came from.",
-    "placesFilled": "{count} of {limit} places filled",
+    "placesFilled": "{count, number} of {limit, number} places filled",
     "clearAll": "Clear all",
     "remove": "Remove",
     "viewUniversity": "View university",
@@ -177,7 +177,7 @@
     },
     "list": {
       "empty": "No universities imported yet.",
-      "rows": "{programs} programmes · {costs} costs · {admission} admission · {deadlines} deadlines",
+      "rows": "{programs, number} programmes · {costs, number} costs · {admission, number} admission · {deadlines, number} deadlines",
       "verified": "Verified",
       "notVerified": "Not yet verified",
       "noSource": "No source — cannot be verified",

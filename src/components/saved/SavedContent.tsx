@@ -34,29 +34,31 @@ export function SavedContent({ locale }: { locale: Locale }) {
   const tErrors = useTranslations("Errors");
   const tDegrees = useTranslations("Filters.degreeLevels");
   const router = useRouter();
-  const { lists, ready, update } = useLists();
+  const { lists, update } = useLists();
 
-  const [cards, setCards] = useState<UniversityCardData[] | null>(null);
-  const [failed, setFailed] = useState(false);
+  /**
+   * The cards, tagged with the list they were fetched for.
+   *
+   * The tag is what lets the render trust them: a payload whose key no longer matches the saved list is
+   * "not answered yet" rather than stale cards for universities the reader has since removed. It also
+   * keeps the fetch out of the effect's body — an effect that calls `setState` synchronously is a
+   * cascading render, which React's lint rule (rightly) refuses.
+   */
+  const [loaded, setLoaded] = useState<{ key: string; cards: UniversityCardData[] } | null>(null);
+  const [failure, setFailure] = useState<{ key: string } | null>(null);
   const [tab, setTab] = useState<"recent" | "all">("recent");
   const [draft, setDraft] = useState<string | null>(null);
 
   const savedKey = lists.saved.map((entry) => entry.slug).join(",");
-  const isEmpty = ready && savedKey === "";
+  const cards = loaded?.key === savedKey ? loaded.cards : null;
+  const failed = failure?.key === savedKey;
 
   useEffect(() => {
-    if (!ready) return;
-
-    const slugs = savedKey === "" ? [] : savedKey.split(",");
-    if (slugs.length === 0) {
-      setCards([]);
-      setFailed(false);
-      return;
-    }
+    if (savedKey === "") return;
 
     const controller = new AbortController();
     const params = new URLSearchParams({ locale, pageSize: String(SEARCH_MAX_PAGE_SIZE) });
-    for (const slug of slugs) params.append("slug", slug);
+    for (const slug of savedKey.split(",")) params.append("slug", slug);
 
     fetch(`/api/universities?${params.toString()}`, { signal: controller.signal })
       .then((response) => {
@@ -64,16 +66,15 @@ export function SavedContent({ locale }: { locale: Locale }) {
         return response.json();
       })
       .then((data) => {
-        setCards(universitySearchResponseSchema.parse(data).items);
-        setFailed(false);
+        setLoaded({ key: savedKey, cards: universitySearchResponseSchema.parse(data).items });
       })
       .catch((error: unknown) => {
         if (error instanceof Error && error.name === "AbortError") return;
-        setFailed(true);
+        setFailure({ key: savedKey });
       });
 
     return () => controller.abort();
-  }, [ready, savedKey, locale]);
+  }, [savedKey, locale]);
 
   /** The saved order and the name order, over the cards we actually got back. */
   const ordered = useMemo(() => {
@@ -88,12 +89,21 @@ export function SavedContent({ locale }: { locale: Locale }) {
     });
   }, [cards, lists.saved, tab]);
 
-  /** `3 universities · Computer Science · Master` — the design's one-line summary. */
+  /**
+   * `2 universities · Computer Science · Master` — the design's one-line summary.
+   *
+   * It reads the **featured programme** of each card, not every programme the university offers: a list
+   * of two universities was printing "Other fields of study · Mechanical Engineering · Data Science ·
+   * Computer Science · Business Administration · Bachelor · Master", measured in the browser. The
+   * design's line is a summary of the shortlist, and the card's lead programme is what the reader sees
+   * beside it. Capped at two of each, so it stays a line.
+   */
   const meta = useMemo(() => {
-    const fields = [...new Set(ordered.flatMap((card) => card.fields.map((field) => field.name)))];
-    const degrees = [
-      ...new Set(ordered.flatMap((card) => card.degrees)),
-    ].map((degree: DegreeLevel) => tDegrees(degree));
+    const featured = ordered.flatMap((card) => (card.featuredProgram ? [card.featuredProgram] : []));
+    const fields = [...new Set(featured.map((program) => program.fieldName))].slice(0, 2);
+    const degrees = [...new Set(featured.map((program) => program.degreeLevel))]
+      .slice(0, 2)
+      .map((degree: DegreeLevel) => tDegrees(degree));
 
     return [t("metaUniversities", { count: ordered.length }), ...fields, ...degrees].join(" · ");
   }, [ordered, t, tDegrees]);
@@ -118,21 +128,8 @@ export function SavedContent({ locale }: { locale: Locale }) {
     router.push("/compare");
   }
 
-  if (!ready || (savedKey !== "" && cards === null)) {
-    return <CardsSkeleton />;
-  }
-
-  if (failed) {
-    return (
-      <ErrorState
-        inline
-        title={tErrors("unexpected.title")}
-        description={tErrors("unexpected.body")}
-      />
-    );
-  }
-
-  if (isEmpty) {
+  // Nothing saved needs no fetch and no spinner: the store is the answer.
+  if (savedKey === "") {
     return (
       <EmptyState
         title={t("emptyTitle")}
@@ -143,6 +140,22 @@ export function SavedContent({ locale }: { locale: Locale }) {
           </Link>
         }
         className="items-start"
+      />
+    );
+  }
+
+  // `cards === null` is "the browser has not answered yet" — the server snapshot is empty, so the
+  // fetched cards cannot be in the first client render, which is what keeps it identical to the server's.
+  if (cards === null) {
+    return <CardsSkeleton />;
+  }
+
+  if (failed) {
+    return (
+      <ErrorState
+        inline
+        title={tErrors("unexpected.title")}
+        description={tErrors("unexpected.body")}
       />
     );
   }

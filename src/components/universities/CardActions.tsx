@@ -38,10 +38,10 @@ export function CardActions({
 }) {
   const t = useTranslations("Card");
   const tUniversity = useTranslations("University");
-  const { lists, ready, update } = useLists();
+  const { lists, update } = useLists();
 
-  const saved = ready && isSaved(lists, slug);
-  const comparing = ready && isComparing(lists, slug);
+  const saved = isSaved(lists, slug);
+  const comparing = isComparing(lists, slug);
   const hero = variant === "hero";
 
   function onSave() {

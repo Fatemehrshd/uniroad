@@ -32,6 +32,7 @@ The schemas described here are implemented in [`index.ts`](src/lib/schemas/index
    | code | HTTP | next-intl key | when |
    |---|---|---|---|
    | `VALIDATION_ERROR` | 400 | `errors.validation` | bad query/body, e.g. `page=-1` |
+   | `UNAUTHORIZED` | 401 | `errors.unauthorized` | the admin token was missing or wrong (phase 4) |
    | `NOT_FOUND` | 404 | `errors.notFound` | unknown university slug |
    | `RATE_LIMITED` | 429 | `errors.rateLimited` | more than 10 chat messages per minute |
    | `UPSTREAM_ERROR` | 502 | `errors.upstream` | the AI model or another external service failed |
@@ -278,4 +279,29 @@ has no login, so no user id is recorded.
 | home page filter options (`countries`, `study_fields`) | read directly by the server component in phase 1 |
 | the results list HTML | same page reads the database on the server; `/api/universities` is only for client-side filter updates |
 | saved / compare lists | browser localStorage |
-| admin edits (phase 4) | later phase, own contract |
+
+---
+
+## 7. The admin panel's endpoints (phase 4)
+
+They exist only when `ADMIN_TOKEN` is set in `.env`; with no token configured every one of them answers
+`404 NOT_FOUND`, so a build that was never given a way in cannot be written to. They are not used by the
+public pages and are never cached.
+
+| endpoint | input | output |
+|---|---|---|
+| `POST /api/admin/session` | `{ token }` | `{ ok: true }` plus an httpOnly cookie holding an **HMAC** of the token, never the token |
+| `DELETE /api/admin/session` | — | `{ ok: true }`, the cookie cleared |
+| `POST /api/admin/universities/{slug}/verify` | — | `{ verified, lastVerified, refused, counts }` |
+| `PATCH /api/admin/universities/{slug}` | the update schema in [`admin.ts`](src/lib/schemas/admin.ts) | `{ ok: true }` |
+
+Three rules specific to them:
+
+1. **A missing or wrong cookie is `401 UNAUTHORIZED`**, in the same `{ code, message }` shape as every other
+   failure; the UI sentence comes from `errors.code.UNAUTHORIZED` in both catalogues.
+2. **Verifying is the same function `npm run db:verify` calls** (`verifyUniversityProfile`), so "verified
+   means a person checked" has one implementation. A profile with no `source_url` is **refused in the
+   body** (`refused: "no_source"`), because refusing is the correct outcome for a row nobody can check —
+   not a failure.
+3. **The editor writes only the columns its schema names**, and not `verified` / `last_verified`: turning a
+   row into "a person checked this" is the Verify action, with its cascade over the whole profile.

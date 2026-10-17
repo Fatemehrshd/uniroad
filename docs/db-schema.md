@@ -310,3 +310,7 @@ Two things the phase deliberately did **not** change:
 - **No `sources`/`doc_chunks` shape change** in phase 2. Its `embedding` column was later retyped by
   phase 3's migration `0006` to `vector(1024)` for the model that filled it (§6.1) — the only change to
   this schema since it was approved.
+
+**Phase 4 added no migrations and no columns.** Saved and compare live in the browser, the admin panel
+writes only columns that already existed, and verification sets `verified` / `last_verified`, which every
+data table has carried since phase 1. The schema as approved is still the schema in the database.

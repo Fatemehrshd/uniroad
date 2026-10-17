@@ -399,6 +399,91 @@ right was failing. The fixture now carries its sources and the test asserts the 
 card with sources parses, one without is refused. Phase 3's own suite is 38 tests across five files; the
 whole run is **128 unit + 104 pipeline passing, `lint` clean, `typecheck` clean**.
 
+## Phase 4 — task status (branch `phase-4-extras`) — **complete**
+
+Compare, saved and a minimal admin panel — the three extras the roadmap puts in this phase. Spec:
+[`docs/specs/phase-4.md`](specs/phase-4.md) (T1–T9, all ticked), with nine questions answered before any
+code was written.
+
+**Saved and compare live in the browser**, as phase 0 decided: one versioned key (`uniroad.lists.v1`), no
+endpoint, no cookie, nothing about a reader leaving their machine. The rules are pure functions
+(`src/lib/lists.ts`) so they are tested without a browser — saving twice refreshes the date instead of
+duplicating, compare holds three and **refuses** a fourth rather than silently swapping one out, and
+unreadable stored bytes read as an empty list rather than throwing during render.
+
+**One store, not one per component.** `useLists` is a module-level store read through
+`useSyncExternalStore`. The first version gave every card its own copy of the list, and the browser showed
+what that costs: saving Delft and then Eindhoven left the store holding **only Eindhoven**, while Delft's
+own card still read `Saved`. Two components writing from their own snapshots is a lost update; one cache
+and one write path is not.
+
+**The compare table reads the same response the university page reads** (`GET /api/universities/{slug}`),
+and `src/lib/compare.ts` turns it into the design's seven rows — so one tuition cannot show two figures in
+two places. Every row carries its own `Source ↗` line; a value we do not hold reads `Not in our data yet`
+rather than being left blank or filled in, and a deadline row (whose record has no `trust` object) gets its
+source link and **not** a "last verified" line we do not have.
+
+Saved needs cards from slugs, so `GET /api/universities` gained one optional **`slug` filter** rather than
+a second route that would have to be kept in step with the first.
+
+**The admin panel is closed until it is opened.** `ADMIN_TOKEN` in `.env` is the whole credential; with it
+unset the panel and its routes answer as if they do not exist, and the cookie carries an HMAC of the token
+rather than the token. `npm run db:verify` and the panel's Verify button now call **one** function
+(`verifyUniversityProfile`), which is what the script's own header always said they would. The editor
+writes the profile's own fields and **not** the verified flag: verification is its own act with a cascade
+over the whole profile, and a form that could set the flag alone would produce a page whose hero says
+verified while every block under it says not.
+
+### The four defects running it found
+
+All four were found by **using the built app in a browser**, not by a test, and all four are fixed:
+
+1. **Two cards, two copies of the list** — the lost update above. Measured: `saved` held only the second
+   university while both cards read `Saved`.
+2. **The shortlist's summary line listed everything** — "2 universities · Other fields of study ·
+   Mechanical Engineering · Data Science · Computer Science · Business Administration · Bachelor ·
+   Master". It reads each card's **featured** programme now, capped at two fields and two degrees.
+3. **Persian counts printed Latin digits** — `همهٔ ذخیره‌شده‌ها · 2`. The phase's new number arguments are
+   `{count, number}` now, like every other count in the catalogues.
+4. **`last_verified` was UTC's day, not the reviewer's.** Verifying at 01:00 in Tehran on 17 October
+   recorded **2026-10-16**, because UTC had not turned over. `localIsoDate` (with a test) fixes it; the
+   profile used to check this was put back to `verified = false` afterwards.
+
+### Hand-check list (5 minutes, both languages)
+
+| # | Do this | Expect |
+|---|---|---|
+| 1 | `/en/universities` → `Save` on two cards, then reload | both cards read `Saved`, and they are still saved |
+| 2 | `Save` + `Compare` on three, then `Compare` on a fourth | the bar reads `3 of 3 places filled`, and the fourth is refused with a sentence — nothing is dropped |
+| 3 | open `/en/saved` | the shortlist name (editable), `2 universities · …`, `All saved · N` / `Recently saved`, the cards, `Before you apply` |
+| 4 | click `Compare saved`, or `Compare` in the results bar | `/en/compare`: one column per university, seven rows each, every value with its own `Source ↗` line |
+| 5 | `Remove` a column, then `Clear all` | the column goes, then the page shows the empty state |
+| 6 | reload 1–5 on `/fa/…` and narrow to 390 px | RTL, Persian digits (`۲`), the sections stacked and nothing overflowing |
+| 7 | `/en/admin` with no `ADMIN_TOKEN` set | "We could not find that page." — the panel does not exist |
+| 8 | set `ADMIN_TOKEN`, open `/en/admin`, sign in with it | the university list with each profile's row counts and verified state |
+| 9 | click `Verify` on a profile | its badge changes, and the public page reads `Last verified: <today>` |
+| 10 | `Edit` a profile, change the English summary, save | the toast confirms, and the public university page shows the new text |
+
+### Known limitations at the end of phase 4 (measured, not assumed)
+
+1. **The panel edits the university profile only.** Programmes, costs, admission rows and deadlines are not
+   editable from it; a reviewer who finds a wrong fee still fixes it in `data/staged/` and re-imports. Said
+   plainly rather than implied to be a full CMS.
+2. **There is no "un-verify".** A profile marked verified stays marked until `db:verify` runs again with
+   corrected data or the row is changed directly; the panel's Verify is a one-way action.
+3. **A not-found that happens after the shell has streamed answers HTTP `200`.** `/[locale]/admin` with no
+   token, and an unknown university slug, both render the not-found page but answer `200` — the route's
+   `loading.tsx` lets the shell go out before `notFound()` is thrown. Measured on both (the unknown-slug
+   case predates this phase). It matters for phase 5's SEO, and the fix is a phase-5 decision.
+4. **Saved and compare are per browser, not per reader.** Another device, a private window or cleared
+   storage is an empty list; there is no login to carry it.
+5. **A data defect found while checking the compare table, not fixed here:** Erasmus University Rotterdam's
+   featured programme is stored as `"Find your bachelor programme in 5 steps"` — a page heading the
+   pipeline's navigation filter let through. It is a phase-2 collection defect; the fix is a filter entry
+   in `pipeline/extract.py`, not a phase-4 change.
+6. **The compare table carries one programme per university** (the featured one), so it compares each
+   profile's lead programme. Comparing two programmes of the same university is not possible.
+
 ## Audit of the whole project (2026-10-16, after phase 3)
 
 A full pass over the app, the data pipeline and the assistant, with the RAG path looked at hardest. Every
@@ -647,9 +732,38 @@ and Groningen are in the twelve with no programmes, which is itself what the sam
   a decision rather than a flag.
 - The phase-2 file store is deliberately undecided (Supabase Storage is out). Phase 1 serves photos from
   `public/images/universities/`, so nothing is blocked. See phase 2 Q3.
-- **Phase 4 is next and not yet specced:** compare and saved (they live in the browser), and the admin panel.
+- **Phase 5 is next and not yet specced:** release preparation — the 3–5 E2E tests over the main flow, base
+  SEO (including the streamed-404 status recorded in phase 4's limitations), the API-key and `.env` review,
+  and the Vercel deploy.
 
 ## Decisions approved
+- 2026-10-17 — **The saved/compare store is one module-level store, not a state copy per component.**
+  The first version gave every card its own `useState`, so two cards each wrote a list they had read at
+  mount and one clobbered the other — measured in the browser, where the store held only the second
+  university while the first card still read `Saved`. `useLists` now reads one cache through
+  `useSyncExternalStore`, with the module's `storage` listener as the only cross-tab path.
+- 2026-10-17 — **Compare holds three and refuses a fourth** with a sentence, rather than swapping the
+  oldest out silently. The design draws three columns and reads "3 of 3 places filled"; dropping a
+  university the reader chose, without telling them, is the kind of quiet wrong answer this project keeps
+  refusing elsewhere.
+- 2026-10-17 — **Compare reads `GET /api/universities/{slug}`, the same response the university page
+  reads**, so a figure in the table cannot differ from the figure on the page. Saved (whose slugs are in
+  the browser) resolves through one new optional **`slug` filter on the existing search endpoint** — no
+  second route to keep in step.
+- 2026-10-17 — **`All saved` and `Recently saved` are two orderings of one list**, not two lists: by
+  university name and by when it was saved. Two lists would need a second count the design does not draw.
+  The shortlist's name is an editable field rather than a heading, because a name nobody can change is a
+  decoration.
+- 2026-10-17 — **The admin panel is one token in `.env`, and unset means closed.** No user table (the
+  project has no login), no password store for a single operator, and a cookie carrying an HMAC of the
+  token rather than the token. With no `ADMIN_TOKEN` the page and its routes answer as if they do not
+  exist. `UNAUTHORIZED` (401) joins the shared error codes for a wrong token.
+- 2026-10-17 — **The panel's editor does not write the verified flag.** Verification is its own act with a
+  cascade over the profile (`verifyUniversityProfile`, shared with `npm run db:verify`); a form that could
+  set the flag alone would produce a page whose hero says verified while every block under it says not.
+- 2026-10-17 — **`last_verified` is the reviewer's day, not UTC's.** `toISOString().slice(0, 10)` recorded
+  a profile verified at 01:00 in Tehran on 17 October as `2026-10-16`; `localIsoDate` is the fix, with a
+  test.
 - 2026-10-16 — **Phase 3's provider is configuration, not code, and the model was chosen by measurement.**
   Google cannot serve this machine (the embedding model was retired; its successor answers *“User location is
   not supported for the API use”*, so no key fixes it), and the user supplied their own accounts. Embeddings:

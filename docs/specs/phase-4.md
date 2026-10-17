@@ -1,6 +1,6 @@
 # Phase 4 — the extras: compare, saved, and a minimal admin panel
 
-**Status: in progress — 2026-10-17.** Branch `phase-4-extras` (from `phase-3-chat`). Phase 3 is complete:
+**Status: complete — 2026-10-17.** Branch `phase-4-extras` (from `phase-3-chat`). Phase 3 is complete:
 the Ask AI assistant answers from the stored official pages, links the page behind every answer, and refuses
 when the text does not contain the answer (`docs/specs/phase-3.md`).
 
@@ -169,14 +169,24 @@ both languages, because "every screen" was written without an exception.
 ## 3. Tasks (checklist — one logical change and one commit each)
 
 - [x] **T1 — Record the decisions.** ✅ This spec, with Q1–Q9 below answered and their reasons kept.
-- [ ] **T2 — The browser store.** `src/lib/lists.ts` (pure) + `src/lib/use-lists.ts` (the hook) + unit tests.
-- [ ] **T3 — The `slug` filter.** `GET /api/universities?slug=…` (schema, query, api-contract, test).
-- [ ] **T4 — Saved.** The card and hero buttons wired, the `Saved` nav link live, and the Saved page.
-- [ ] **T5 — Compare.** The selection bar on the results page, and the Compare page + `src/lib/compare.ts`.
-- [ ] **T6 — The admin's door.** `ADMIN_TOKEN`, the session route, the guard, the sign-in screen.
-- [ ] **T7 — The admin's list and Verify.**
-- [ ] **T8 — The admin's editor.**
-- [ ] **T9 — Phase wrap-up.** `progress.md`, the checklist, the limitations, the full suite.
+- [x] **T2 — The browser store.** ✅ `src/lib/lists.ts` (pure, 12 tests) + `src/lib/use-lists.ts`, which
+      became a module-level store read through `useSyncExternalStore` after the browser showed that a copy
+      per component loses updates (see `progress.md`).
+- [x] **T3 — The `slug` filter.** ✅ `GET /api/universities?slug=…` (schema, query, contract, test).
+      *Verified:* `?slug=a` → `total 1`, `?slug=a,b` → `total 2`, against the imported nineteen.
+- [x] **T4 — Saved.** ✅ The card and hero buttons wired to the store, the `Saved` nav link live, the Saved
+      page with the shortlist name, the two orderings, `Compare saved` and `Before you apply`.
+- [x] **T5 — Compare.** ✅ The selection bar on the results page, the Compare page, and
+      `src/lib/compare.ts` (7 tests) building the design's seven rows from the detail response.
+- [x] **T6 — The admin's door.** ✅ `ADMIN_TOKEN`, `POST`/`DELETE /api/admin/session`, the guard, the
+      sign-in screen, and the read-only list. *Verified:* unconfigured → not found; wrong token → `401`;
+      right token → the list.
+- [x] **T7 — The admin's list and Verify.** ✅ `verifyUniversityProfile` shared with `npm run db:verify`,
+      the route, the button, and `localIsoDate` after running it showed the date was UTC's day.
+- [x] **T8 — The admin's editor.** ✅ The write schema (shared by form and route), `PATCH`, the editor page
+      and form. *Verified:* bad body → `400`, no cookie → `401`, a real edit appears on the public page.
+- [x] **T9 — Phase wrap-up.** ✅ `progress.md` (four defects found by running it, hand-check list,
+      limitations), this checklist, the full suite, and a production build.
 
 Each task ends with: how to run it, how to check it in Persian and English, and how to check it on mobile.
 
