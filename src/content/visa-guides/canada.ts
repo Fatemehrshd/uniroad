@@ -389,6 +389,19 @@ export const canadaGuide: VisaGuide = {
     },
   ],
 
+  funds: {
+    currency: "CAD",
+    // "Amount required per year (excluding tuition and transportation)", applications from 2026-09-01.
+    livingCostByFamilySize: [23448, 29192, 35888, 43572, 49419, 55736, 62054],
+    extraPerAdditionalMember: 6318,
+    effectiveFrom: "2026-09-01",
+    exception: {
+      en: "Not for Quebec: Quebec sets its own amount through the CAQ.",
+      fa: "برای کبک صدق نمی‌کند: کبک مبلغ خودش را از طریق CAQ تعیین می‌کند.",
+    },
+    sources: ["funds"],
+  },
+
   sources: [
     {
       id: "apply",

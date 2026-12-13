@@ -8,6 +8,9 @@ import { buttonVariants } from "@/components/ui/button";
 import { formatAmount, formatDateLong, formatLanguageName, formatTermLabel } from "@/lib/format";
 import type { Audience, CostItem, Locale, UniversityDetail } from "@/lib/schemas";
 import { cn } from "@/lib/utils";
+import { FundsCalculator } from "@/components/visa-guides/FundsCalculator";
+import { getVisaGuideByCountry } from "@/lib/visa-guides";
+import { yearlyTuitionFrom } from "@/lib/visa-guides/funds";
 
 const COST_CATEGORY_KEYS = {
   tuition: "costs.tuition",
@@ -384,12 +387,28 @@ export async function CostsTab({
 }) {
   const t = await getTranslations("University");
   const costs = university.costs.filter((cost) => cost.category !== "insurance");
+  // The money to show for the visa, when the country's guide publishes the figure (see lib/visa-guides).
+  const guide = getVisaGuideByCountry(university.country.code);
+  const funds = guide?.funds ?? null;
+  const fundsSource = funds && guide ? guide.sources.find((source) => source.id === funds.sources[0]) : undefined;
 
   return (
-    <section className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-5 sm:p-6">
-      <h2 className="text-h2 text-ink lg:text-h2-lg">{t("costs.title")}</h2>
-      <CostList costs={costs} locale={locale} emptyLabel={t("costs.empty")} />
-    </section>
+    <>
+      <section className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-5 sm:p-6">
+        <h2 className="text-h2 text-ink lg:text-h2-lg">{t("costs.title")}</h2>
+        <CostList costs={costs} locale={locale} emptyLabel={t("costs.empty")} />
+      </section>
+      {guide && funds && fundsSource && (
+        <FundsCalculator
+          funds={funds}
+          initialTuition={yearlyTuitionFrom(university.costs, funds.currency)}
+          guideSlug={guide.slug}
+          countryName={guide.countryName[locale]}
+          sourceUrl={fundsSource.url}
+          locale={locale}
+        />
+      )}
+    </>
   );
 }
 

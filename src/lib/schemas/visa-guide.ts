@@ -67,6 +67,23 @@ export const visaKeyFactSchema = z.object({
 });
 export type VisaKeyFact = z.infer<typeof visaKeyFactSchema>;
 
+/**
+ * The money a student must show, as the government's own table prints it, so the university page can
+ * add tuition to it. `livingCostByFamilySize[0]` is one person, `[1]` two people, and so on; past the
+ * end of the table every extra person adds `extraPerAdditionalMember`.
+ */
+export const visaFundsSchema = z.object({
+  currency: z.string().length(3),
+  livingCostByFamilySize: z.array(z.number().int().positive()).min(1),
+  extraPerAdditionalMember: z.number().int().positive(),
+  /** The first application date the table applies to. */
+  effectiveFrom: isoDate,
+  /** Where the table does not apply (Canada: Quebec sets its own amount), or `null`. */
+  exception: localizedTextSchema.nullable(),
+  sources: z.array(z.string()).min(1),
+});
+export type VisaFunds = z.infer<typeof visaFundsSchema>;
+
 export const visaGuideSchema = z
   .object({
     /** ISO 3166-1 alpha-2, the same code the universities' country uses (e.g. `CA`). */
@@ -86,6 +103,8 @@ export const visaGuideSchema = z
     officialStartUrl: httpUrlSchema,
     keyFacts: z.array(visaKeyFactSchema).min(1).max(6),
     sections: z.array(visaSectionSchema).min(1),
+    /** The proof-of-funds table, when the government publishes one as numbers. */
+    funds: visaFundsSchema.nullable(),
     sources: z.array(visaSourceSchema).min(1),
   })
   .superRefine((guide, ctx) => {
@@ -108,6 +127,7 @@ export const visaGuideSchema = z
       }
     };
     guide.keyFacts.forEach((fact, index) => check(fact.sources, ["keyFacts", index, "sources"]));
+    if (guide.funds) check(guide.funds.sources, ["funds", "sources"]);
     guide.sections.forEach((section, s) =>
       section.items.forEach((item, i) => check(item.sources, ["sections", s, "items", i, "sources"])),
     );
