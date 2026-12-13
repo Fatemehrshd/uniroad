@@ -31,6 +31,10 @@
   --danger-ink: #b42318; /* errors — ours, not the designer's */
   --danger-soft: #fef3f2; /* error banner background */
 
+  /* Layout: the sticky header's height (two rows on mobile, one from lg). Other sticky elements and
+     `scroll-padding-top` offset themselves by it so nothing slides underneath the header. */
+  --app-header-h: 101px;
+
   /* Typography: two families, one per language (switched on <html lang>). */
   --font-latin-stack:
     var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
@@ -160,8 +164,16 @@ html[lang="fa"] {
   font-family: var(--font-persian-stack);
 }
 
+@media (min-width: 64rem) {
+  :root {
+    --app-header-h: 77px;
+  }
+}
+
 html {
   font-family: var(--font-latin-stack);
+  /* In-page jumps (#top, skip links) stop below the sticky header instead of under it. */
+  scroll-padding-top: calc(var(--app-header-h) + 1rem);
 }
 
 body {

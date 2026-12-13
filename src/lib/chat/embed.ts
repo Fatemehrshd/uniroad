@@ -181,7 +181,11 @@ async function embedBatch(
     input: inputs.map((text) => prefix + text),
   };
   if (inputType !== null) body.input_type = inputType;
-  if (Number.isInteger(dimensions) && dimensions > 0) body.dimensions = dimensions;
+  if (Number.isInteger(dimensions) && dimensions > 0) {
+    // Voyage names this field `output_dimension`; the OpenAI shape calls it `dimensions`.
+    if (embeddingModelName().toLowerCase().startsWith("voyage")) body.output_dimension = dimensions;
+    else body.dimensions = dimensions;
+  }
 
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {

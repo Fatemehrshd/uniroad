@@ -90,6 +90,30 @@ export async function findUniversity(slug: string): Promise<{ id: string; name: 
 }
 
 /**
+ * Whether this university has anything to search: at least one embedded chunk from an active page.
+ *
+ * Checked before a question is embedded, so a university whose pages have not been embedded yet does
+ * not spend one of the embedding account's few requests per minute on a search that cannot find
+ * anything — and cannot fail with a rate-limit error for the same reason.
+ */
+export async function hasEmbeddedChunks(universityId: string): Promise<boolean> {
+  const db = getDb();
+  const [row] = await db
+    .select({ one: sql<number>`1` })
+    .from(docChunks)
+    .innerJoin(sources, eq(sources.id, docChunks.sourceId))
+    .where(
+      and(
+        eq(docChunks.universityId, universityId),
+        eq(sources.isActive, true),
+        isNotNull(docChunks.embedding),
+      ),
+    )
+    .limit(1);
+  return row !== undefined;
+}
+
+/**
  * Where one question ends and the next begins.
  *
  * Sentence ends, and the conjunctions that join two *asks* in English and Persian — a comma, a Persian

@@ -19,6 +19,7 @@ import { getTranslations } from "next-intl/server";
 import { apiErrorResponse, handleRouteError } from "@/lib/api";
 import { createAnswerStream, retrieveContext } from "@/lib/chat/answer";
 import { UpstreamError } from "@/lib/chat/chat";
+import { loadUniversityFacts } from "@/lib/chat/facts";
 import { createRateLimiter, clientKey } from "@/lib/chat/rate-limit";
 import { findUniversity } from "@/lib/chat/retrieve";
 import {
@@ -69,13 +70,19 @@ export async function POST(request: Request) {
       return apiErrorResponse("NOT_FOUND", "No university with that slug.");
     }
 
-    const chunks = await retrieveContext(university.id, messages);
+    // The pages found by search, plus the university's own record (programmes, costs, admission,
+    // deadlines) as a page of its own, so the assistant can answer before the corpus is embedded.
+    const [chunks, facts] = await Promise.all([
+      retrieveContext(university.id, messages),
+      loadUniversityFacts(universitySlug),
+    ]);
 
     const stream = createAnswerStream({
       universityName: university.name,
       locale,
       messages,
       chunks,
+      facts,
       noAnswerSentence: await noAnswerSentence(locale),
     });
 

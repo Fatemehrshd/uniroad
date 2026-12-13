@@ -45,7 +45,7 @@ export async function ResultsContent({
     <div className="mx-auto grid max-w-[1312px] gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start">
       {/* On a phone the design puts the title, chips and cards first and the filter controls
           below them; from `lg` up the panel sits in its own column. Order, not duplication. */}
-      <div className="order-2 lg:order-1 lg:sticky lg:top-4">
+      <div className="order-2 lg:order-1 lg:sticky lg:top-[calc(var(--app-header-h)+1rem)]">
         <FilterPanel
           locale={locale}
           options={options}

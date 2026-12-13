@@ -236,7 +236,7 @@ async function main() {
     return id;
   };
 
-  const rows = await db
+  const activeRows = await db
     .select({
       id: schema.sources.id,
       url: schema.sources.url,
@@ -247,6 +247,19 @@ async function main() {
     .from(schema.sources)
     .where(eq(schema.sources.isActive, true))
     .orderBy(schema.sources.url);
+
+  // A page whose publisher matches no university has nowhere to be filed. It used to throw from inside
+  // the write — after its embedding had already been paid for — and stop the whole run; now it is
+  // reported once, up front, and skipped, so one bad row cannot block every other university.
+  const unfiled = activeRows.filter((row) => !row.publisher || !universityIdByPublisher.has(row.publisher));
+  if (unfiled.length > 0) {
+    const names = [...new Set(unfiled.map((row) => row.publisher ?? "(none)"))];
+    console.warn(
+      `skipping ${unfiled.length} pages whose publisher matches no university: ${names.slice(0, 10).join(", ")}` +
+        (names.length > 10 ? ` and ${names.length - 10} more` : ""),
+    );
+  }
+  const rows = activeRows.filter((row) => !unfiled.includes(row));
 
   // Vectors from **another** model are not comparable with this one's, so they are removed rather than
   // left beside them: a search across two models' vectors returns confident nonsense. This is what the

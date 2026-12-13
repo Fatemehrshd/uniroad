@@ -82,7 +82,7 @@ export default async function UniversityPage({
           {tab === "ask-ai" && <AskAiTab university={university} />}
         </div>
 
-        <div className="lg:sticky lg:top-4">
+        <div className="lg:sticky lg:top-[calc(var(--app-header-h)+1rem)]">
           <NextStepsCard university={university} locale={typedLocale} />
         </div>
       </div>

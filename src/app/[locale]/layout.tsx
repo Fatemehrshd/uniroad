@@ -62,7 +62,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           {/* The header reads the current query string (to carry filters across a
               language switch), so it needs a Suspense boundary of its own. */}
-          <Suspense fallback={<div className="h-[65px] border-b border-border bg-surface" />}>
+          <Suspense fallback={<div className="sticky top-0 z-40 h-[var(--app-header-h)] border-b border-border bg-surface" />}>
             <AppHeader />
           </Suspense>
           {children}
