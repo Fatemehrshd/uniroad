@@ -10,7 +10,10 @@
     "label": "Main navigation",
     "discover": "Discover",
     "compare": "Compare",
-    "saved": "Saved"
+    "saved": "Saved",
+    "visaGuides": "Visa guides",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "LocaleSwitcher": {
     "label": "Language",
@@ -279,7 +282,8 @@
       "tuition": "Review tuition and funding",
       "documents": "Prepare your documents",
       "viewAdmission": "View admission",
-      "askAi": "Ask AI about {name}"
+      "askAi": "Ask AI about {name}",
+      "visaGuide": "Student visa guide: {country}"
     },
     "programSpotlight": "Program spotlight",
     "explorePrograms": "Explore programs",
@@ -386,5 +390,57 @@
     "fontLatin": "Inter · English",
     "fontPersian": "Vazirmatn · Persian",
     "sample": "Find a place to grow."
+  },
+  "VisaGuides": {
+    "metaTitle": "Student visa guides — Uniroad",
+    "metaDescription": "Study visa guides for each country, written from official government pages, with a focus on applying from Iran.",
+    "eyebrow": "Student visas",
+    "title": "Student visa guides",
+    "lead": "One article per country: who can get a study visa, which documents you need, how much money to show, and how early to apply. Every line links to the government's own page, with a focus on applying from Iran.",
+    "readGuide": "Read the guide",
+    "moreSoon": "More countries are on the way.",
+    "breadcrumb": "Visa guides",
+    "onThisPage": "On this page",
+    "atAGlance": "At a glance",
+    "reviewed": "Checked against official pages on {date}",
+    "officialOnly": "Official government sources only",
+    "translationNote": "",
+    "disclaimer": "Rules change often. Before you apply, open the linked official page for each point. This guide is not legal advice.",
+    "startCta": "Open the official application page",
+    "sourcesTitle": "Official sources",
+    "sourceUpdated": "Page updated {date}",
+    "sourceNoDate": "Form or tool, no update date shown",
+    "citation": "Source {n}: {title}",
+    "askAiHint": "On any {country} university's page you can also ask the assistant about the visa.",
+    "sections": {
+      "fromIran": "Applying from Iran",
+      "eligibility": "Conditions: who can get it",
+      "documents": "Documents you need",
+      "iranDocuments": "Extra documents for Iranian applicants",
+      "money": "Money and fees",
+      "timeline": "How early to apply",
+      "steps": "Step by step",
+      "afterArrival": "After you arrive: work and family"
+    },
+    "checklist": {
+      "progress": "{done} of {total} documents ready",
+      "savedHere": "Saved in this browser only",
+      "reset": "Clear ticks"
+    },
+    "calculator": {
+      "title": "How much money to show for the visa",
+      "lead": "{country}'s official living-cost figure for one year, plus one year of tuition.",
+      "familySize": "Who is coming",
+      "justMe": "Just me",
+      "people": "{n} people, me included",
+      "tuition": "Tuition for one year ({currency})",
+      "noTuition": "We have no yearly tuition figure for this university yet. Type the one on your programme's official page.",
+      "living": "Living costs (official figure)",
+      "tuitionLine": "Tuition, first year",
+      "total": "Total to show",
+      "note": "Travel costs are not included.",
+      "source": "Official table",
+      "guide": "Full visa guide"
+    }
   }
 }

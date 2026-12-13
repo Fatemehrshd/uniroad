@@ -7,6 +7,7 @@ import { formatPlainNumber } from "@/lib/format";
 import { TabList, type TabItem } from "@/components/ui/tabs";
 import { Link } from "@/i18n/navigation";
 import type { Locale, UniversityDetail } from "@/lib/schemas";
+import { getVisaGuideByCountry } from "@/lib/visa-guides";
 import { CardActions } from "./CardActions";
 
 export const UNIVERSITY_TABS = [
@@ -180,6 +181,8 @@ export async function NextStepsCard({
   const t = await getTranslations("University");
 
   const steps = ["eligibility", "tuition", "documents"] as const;
+  // The country's student-visa guide, when one is published (see `lib/visa-guides`).
+  const visaGuide = getVisaGuideByCountry(university.country.code);
 
   return (
     <aside className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-5">
@@ -201,6 +204,14 @@ export async function NextStepsCard({
         {t("nextSteps.askAi", { name: university.name })}
         <ArrowRight aria-hidden="true" className="size-4 rtl:-scale-x-100" />
       </a>
+      {visaGuide && (
+        <Link
+          href={`/visa-guides/${visaGuide.slug}`}
+          className="w-fit rounded-xs text-label text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          {t("nextSteps.visaGuide", { country: visaGuide.countryName[locale] })}
+        </Link>
+      )}
       <TrustLine trust={university.trust} locale={locale} />
     </aside>
   );

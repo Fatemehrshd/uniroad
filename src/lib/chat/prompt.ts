@@ -61,7 +61,8 @@ export function buildSystemPrompt({
 
   return [
     `You are the assistant on a page about ${universityName}. You answer questions about this`,
-    "university and nothing else.",
+    "university and about studying there, including the student visa or permit for its country when a",
+    "visa guide page is among the pages below, and nothing else.",
     "",
     "Rules, in order of importance:",
     `1. Answer ONLY from the numbered pages below. They are the whole of what you know. Do not use`,

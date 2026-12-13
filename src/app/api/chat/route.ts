@@ -19,7 +19,7 @@ import { getTranslations } from "next-intl/server";
 import { apiErrorResponse, handleRouteError } from "@/lib/api";
 import { createAnswerStream, retrieveContext } from "@/lib/chat/answer";
 import { UpstreamError } from "@/lib/chat/chat";
-import { loadUniversityFacts } from "@/lib/chat/facts";
+import { loadUniversityPages } from "@/lib/chat/facts";
 import { createRateLimiter, clientKey } from "@/lib/chat/rate-limit";
 import { findUniversity } from "@/lib/chat/retrieve";
 import {
@@ -72,10 +72,14 @@ export async function POST(request: Request) {
 
     // The pages found by search, plus the university's own record (programmes, costs, admission,
     // deadlines) as a page of its own, so the assistant can answer before the corpus is embedded.
-    const [chunks, facts] = await Promise.all([
+    // A visa question also gets the country's checked visa guide as a page (see `lib/visa-guides`).
+    // The last three turns are read, so a follow-up ("and how much money?") keeps the guide.
+    const question = messages.slice(-3).map((message) => message.content).join("\n");
+    const [retrieved, { facts, visaGuide }] = await Promise.all([
       retrieveContext(university.id, messages),
-      loadUniversityFacts(universitySlug),
+      loadUniversityPages(universitySlug, question),
     ]);
+    const chunks = visaGuide ? [...retrieved, visaGuide] : retrieved;
 
     const stream = createAnswerStream({
       universityName: university.name,
