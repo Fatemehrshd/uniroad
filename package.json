@@ -21,6 +21,7 @@
     "db:verify": "node --env-file=.env --import tsx scripts/verify-record.ts",
     "db:sync": "node --use-system-ca --env-file=.env --import tsx scripts/sync-sources.ts",
     "db:embed": "node --env-file=.env --import tsx scripts/embed.ts",
+    "db:rag-status": "node --env-file=.env --import tsx scripts/rag-status.ts",
     "chat:eval": "node --env-file=.env --import tsx scripts/eval-chat.ts",
     "photos:fetch": "node scripts/fetch-commons-photos.mjs"
   },

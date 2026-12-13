@@ -19,17 +19,34 @@
  */
 
 import type { Locale } from "@/lib/schemas";
-import { streamAnswer } from "./chat";
+import { UpstreamError, streamAnswer } from "./chat";
 import { buildAnswerPrompt, type PromptMessage } from "./prompt";
-import { retrieve, type RetrievedChunk } from "./retrieve";
+import { hasEmbeddedChunks, retrieve, type RetrievedChunk } from "./retrieve";
 import { RefusalGuard, encodePart, sourcesFromChunks, type AnswerPart } from "./stream";
 
-/** The retrieved pages for a conversation, filtered to one university and to the floor (see `retrieve`). */
+/**
+ * The retrieved pages for a conversation, filtered to one university and to the floor (see `retrieve`).
+ *
+ * Two cases return no pages instead of failing, because the university's facts page (see `facts.ts`)
+ * can still answer many questions:
+ *
+ * - **Nothing has been embedded for this university yet.** The question is not embedded at all, so it
+ *   costs none of the embedding account's per-minute budget.
+ * - **The embedding provider refused or was unreachable** (on a 3-requests-a-minute tier, a 429 is
+ *   routine). The failure is logged; `npm run chat:eval` calls `retrieve` directly, so it still sees it.
+ */
 export async function retrieveContext(
   universityId: string,
   questionOrMessages: string | PromptMessage[],
 ): Promise<RetrievedChunk[]> {
-  return retrieve(universityId, questionOrMessages);
+  if (!(await hasEmbeddedChunks(universityId))) return [];
+  try {
+    return await retrieve(universityId, questionOrMessages);
+  } catch (error) {
+    if (!(error instanceof UpstreamError)) throw error;
+    console.warn("[chat] retrieval skipped, answering from the facts page:", error.message);
+    return [];
+  }
 }
 /**
  * The streamed answer: sources (only when answered from pages), then the text, then `done`.
@@ -42,6 +59,7 @@ export function createAnswerStream({
   locale,
   messages,
   chunks,
+  facts = null,
   noAnswerSentence,
 }: {
   universityName: string;
@@ -49,15 +67,18 @@ export function createAnswerStream({
   /** The conversation so far, ending with the question being answered. */
   messages: PromptMessage[];
   chunks: RetrievedChunk[];
+  /** The university's structured record as one page (see `facts.ts`), shown after the retrieved ones. */
+  facts?: RetrievedChunk | null;
   noAnswerSentence: string;
 }): ReadableStream<Uint8Array> {
   const encoder = new TextEncoder();
 
-  const sources = sourcesFromChunks(chunks);
+  const pages = facts ? [...chunks, facts] : chunks;
+  const sources = sourcesFromChunks(pages);
   const prompt = buildAnswerPrompt({
     locale,
     universityName,
-    chunks,
+    chunks: pages,
     messages,
   });
 
@@ -71,7 +92,7 @@ export function createAnswerStream({
       const emit = (part: AnswerPart) => controller.enqueue(encoder.encode(encodePart(part)));
 
       try {
-        if (chunks.length === 0) {
+        if (pages.length === 0) {
           // Nothing cleared the floor: the honest answer, without asking the model to guess,
           // and with no sources so the UI links to the university's official site instead.
           controller.enqueue(encoder.encode(emptySourcesLine));
