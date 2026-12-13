@@ -14,6 +14,8 @@
 
 import type { UniversityDetail } from "@/lib/schemas";
 import { getUniversityDetail } from "@/lib/db/queries";
+import { getVisaGuideByCountry } from "@/lib/visa-guides";
+import { isVisaQuestion, visaGuideChunk } from "@/lib/visa-guides/chat";
 import type { RetrievedChunk } from "./retrieve";
 
 /** The most programmes written into the page, so a large university cannot flood the prompt. */
@@ -138,4 +140,19 @@ export function factsChunk(detail: UniversityDetail): RetrievedChunk {
 export async function loadUniversityFacts(slug: string): Promise<RetrievedChunk | null> {
   const detail = await getUniversityDetail(slug, "en");
   return detail ? factsChunk(detail) : null;
+}
+
+/**
+ * The university's facts page plus, for a visa question, its country's visa guide (see
+ * `lib/visa-guides/chat.ts`). One database read serves both, since the guide is chosen by the
+ * university's country.
+ */
+export async function loadUniversityPages(
+  slug: string,
+  question: string,
+): Promise<{ facts: RetrievedChunk | null; visaGuide: RetrievedChunk | null }> {
+  const detail = await getUniversityDetail(slug, "en");
+  if (!detail) return { facts: null, visaGuide: null };
+  const guide = isVisaQuestion(question) ? getVisaGuideByCountry(detail.country.code) : null;
+  return { facts: factsChunk(detail), visaGuide: guide ? visaGuideChunk(guide) : null };
 }

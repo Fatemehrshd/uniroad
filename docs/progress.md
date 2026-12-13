@@ -2,7 +2,17 @@
 
 Updated: 2026-12-13 · Current state: **4-country expansion (NL/DE/CA/IT), PhD support, official-site sync, & 1,039-page RAG corpus imported** · Branch: `phase-4-extras`
 
-## Latest update (2026-12-13 — 4-country Master+PhD coverage, live official sync & RAG corpus)
+## Latest update (2026-12-13 — student visa guides, Canada first)
+- New section `/[locale]/visa-guides` (nav: "Visa guides" / «راهنمای ویزا») with one article per country.
+  Guides are typed data in `src/content/visa-guides/`, validated by `src/lib/schemas/visa-guide.ts`: a fixed
+  section order, every sentence cites source ids, and every source must be on the guide's official domains.
+- Only **Canada** is written (user's request: no other country for now). 14 IRCC / Government of Canada pages,
+  checked 2026-12-13. Persian is our translation of the official English and says so on the page.
+- University pages link to their country's guide in "Your next steps". The chatbot adds the guide as one page
+  only when the question is about visas (`isVisaQuestion`), so it needs no embedding.
+- Next: add NL, DE, IT guides (one data file + one line in `src/lib/visa-guides/index.ts` each).
+
+## Earlier update (2026-12-13 — 4-country Master+PhD coverage, live official sync & RAG corpus)
 
 - **4-country research university dataset (`247` universities):** expanded coverage across Netherlands (`16`), Germany (`88`), Canada (`63`), and Italy (`80`) — filtered strictly to Master+PhD research universities (excluding applied sciences/FH/HBO/colleges) while retaining `bachelor`, `master`, and `phd` programmes (`1,138` total programmes: `215` PhD, `570` Master, `353` Bachelor), `137` costs (including `CAD`), `92` admission rules, `92` upcoming deadlines, `28` QS 2027 rankings, and `191` licensed Wikimedia Commons photos (credits in `src/lib/db/commons-photos.ts`).
 - **Official website corpus for RAG & direct Sync:** crawled `1,039` live official university website pages into `data/raw/sources.json` and Postgres `sources` (`db:embed -- --dry-run` verified `1,039` pages -> `17,866` chunks ready for embedding once `.env` AI keys are populated). Added direct website re-sync (`src/lib/db/sync.ts`, `POST /api/admin/universities/[slug]/sync`, Admin UI Sync button, and `npm run db:sync`) with SSRF guard, system-CA TLS fallback, and SHA-256 change detection.
