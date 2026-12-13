@@ -10,6 +10,10 @@ Updated: 2026-12-13 · Current state: **4-country expansion (NL/DE/CA/IT), PhD s
   checked 2026-12-13. Persian is our translation of the official English and says so on the page.
 - University pages link to their country's guide in "Your next steps". The chatbot adds the guide as one page
   only when the question is about visas (`isVisaQuestion`), so it needs no embedding.
+- Same day, from the approved suggestions: the document lists are tickable checklists saved in the browser;
+  the Costs tab has a "money to show" calculator (official living-cost table + one year of tuition);
+  `npm run visa:check` compares each source page's "Date modified" with the stored one, and a weekly
+  workflow opens a `visa-sources` issue when one changed; below `lg` the header nav is a menu button.
 - Next: add NL, DE, IT guides (one data file + one line in `src/lib/visa-guides/index.ts` each).
 
 ## Earlier update (2026-12-13 — 4-country Master+PhD coverage, live official sync & RAG corpus)

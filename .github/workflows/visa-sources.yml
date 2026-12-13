@@ -1,0 +1,44 @@
+# Weekly: have any of the official pages behind the visa guides changed?
+# Runs `npm run visa:check`; when a page changed or could not be read, it opens (or comments on) an
+# issue labelled `visa-sources` with the report, so the guide is reread before readers rely on it.
+name: Visa guide sources
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check official pages
+        id: check
+        run: |
+          set +e
+          npm run --silent visa:check > report.txt 2>&1
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat report.txt
+      - name: Open or update the issue
+        if: steps.check.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body="$(printf 'An official page behind a visa guide changed or could not be read. Reread it and update the guide (sentences, the source'"'"'s lastModified and lastReviewed).\n\n```\n%s\n```\n\nRun: %s/%s/actions/runs/%s' "$(cat report.txt)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")"
+          gh label create visa-sources --color D93F0B --description "Visa guide sources changed" 2>/dev/null || true
+          existing="$(gh issue list --label visa-sources --state open --json number --jq '.[0].number')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "Visa guide: an official source page changed" --label visa-sources --body "$body"
+          fi
