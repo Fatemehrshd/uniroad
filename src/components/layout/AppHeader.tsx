@@ -1,10 +1,12 @@
 import { Logo } from "./Logo";
 import { LocaleSwitcher } from "./LocaleSwitcher";
+import { MobileMenu } from "./MobileMenu";
 import { NavLinks } from "./NavLinks";
 
 /**
  * App header. Desktop: logo + nav + language pill on one row.
- * Mobile: the design turns it into two rows — logo and language on top, nav below.
+ * Below `lg`: logo, language pill and a menu button on one row; the links open in a panel
+ * (see `MobileMenu`), because four links no longer fit beside each other on a phone.
  * Everything is laid out with logical properties so the Persian header mirrors.
  *
  * It sticks to the top of the viewport while the page scrolls, so the navigation is always in reach.
@@ -14,14 +16,14 @@ import { NavLinks } from "./NavLinks";
 export function AppHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85">
-      <div className="mx-auto grid max-w-[1312px] grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 px-4 py-3 lg:flex lg:justify-between lg:gap-6 lg:px-6 lg:py-4">
+      <div className="relative mx-auto flex max-w-[1312px] items-center justify-between gap-4 px-4 py-3 lg:gap-6 lg:px-6 lg:py-4">
         <Logo />
-        <div className="lg:hidden">
+        <NavLinks className="hidden lg:block" />
+        <div className="flex items-center gap-2">
           <LocaleSwitcher />
-        </div>
-        <NavLinks className="col-span-2" />
-        <div className="hidden lg:block">
-          <LocaleSwitcher />
+          <div className="lg:hidden">
+            <MobileMenu />
+          </div>
         </div>
       </div>
     </header>

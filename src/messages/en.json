@@ -11,7 +11,9 @@
     "discover": "Discover",
     "compare": "Compare",
     "saved": "Saved",
-    "visaGuides": "Visa guides"
+    "visaGuides": "Visa guides",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "LocaleSwitcher": {
     "label": "Language",
@@ -419,6 +421,26 @@
       "timeline": "How early to apply",
       "steps": "Step by step",
       "afterArrival": "After you arrive: work and family"
+    },
+    "checklist": {
+      "progress": "{done} of {total} documents ready",
+      "savedHere": "Saved in this browser only",
+      "reset": "Clear ticks"
+    },
+    "calculator": {
+      "title": "How much money to show for the visa",
+      "lead": "{country}'s official living-cost figure for one year, plus one year of tuition.",
+      "familySize": "Who is coming",
+      "justMe": "Just me",
+      "people": "{n} people, me included",
+      "tuition": "Tuition for one year ({currency})",
+      "noTuition": "We have no yearly tuition figure for this university yet. Type the one on your programme's official page.",
+      "living": "Living costs (official figure)",
+      "tuitionLine": "Tuition, first year",
+      "total": "Total to show",
+      "note": "Travel costs are not included.",
+      "source": "Official table",
+      "guide": "Full visa guide"
     }
   }
 }
