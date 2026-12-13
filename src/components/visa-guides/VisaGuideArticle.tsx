@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Info, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Info, ShieldCheck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -13,6 +13,8 @@ import { formatDate } from "@/lib/format";
 import type { Locale } from "@/lib/schemas";
 import type { VisaGuide, VisaItem, VisaSectionId } from "@/lib/schemas/visa-guide";
 import { cn } from "@/lib/utils";
+import { checklistItemKey } from "@/lib/visa-guides/checklist";
+import { DocumentChecklist, type ChecklistEntry } from "./DocumentChecklist";
 
 /** Sections shown as a checklist rather than as plain points. */
 const CHECKLIST_SECTIONS: ReadonlySet<VisaSectionId> = new Set(["documents", "iranDocuments"]);
@@ -59,6 +61,27 @@ export async function VisaGuideArticle({ guide, locale }: { guide: VisaGuide; lo
       </span>
     );
   }
+
+  function citationsFor(ids: string[]) {
+    return ids.flatMap((id) => {
+      const index = sourceIndex.get(id) ?? -1;
+      const source = guide.sources[index];
+      if (!source) return [];
+      const n = number.format(index + 1);
+      return [{ number: n, url: source.url, label: t("citation", { n, title: source.title }) }];
+    });
+  }
+
+  const checklistEntries = (items: VisaItem[]): ChecklistEntry[] =>
+    items.map((item) => ({
+      key: checklistItemKey(item.text.en),
+      text: item.text[locale],
+      citations: citationsFor(item.sources),
+    }));
+  const allChecklistKeys = guide.sections
+    .filter((section) => CHECKLIST_SECTIONS.has(section.id))
+    .flatMap((section) => section.items.map((item) => checklistItemKey(item.text.en)));
+  const firstChecklist = guide.sections.find((section) => CHECKLIST_SECTIONS.has(section.id))?.id;
 
   function ItemText({ item }: { item: VisaItem }) {
     return (
@@ -148,17 +171,21 @@ export async function VisaGuideArticle({ guide, locale }: { guide: VisaGuide; lo
                     </li>
                   ))}
                 </ol>
+              ) : CHECKLIST_SECTIONS.has(section.id) ? (
+                <DocumentChecklist
+                  countryCode={guide.countryCode}
+                  entries={checklistEntries(section.items)}
+                  allKeys={allChecklistKeys}
+                  showProgress={section.id === firstChecklist}
+                  locale={locale}
+                />
               ) : (
                 <ul className="flex flex-col gap-2.5">
                   {section.items.map((item) => (
                     <li key={item.text.en} className="flex items-start gap-2 text-body text-ink">
-                      {CHECKLIST_SECTIONS.has(section.id) ? (
-                        <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-primary" />
-                      ) : (
-                        <span aria-hidden="true" className="text-muted">
-                          —
-                        </span>
-                      )}
+                      <span aria-hidden="true" className="text-muted">
+                        —
+                      </span>
                       <ItemText item={item} />
                     </li>
                   ))}
