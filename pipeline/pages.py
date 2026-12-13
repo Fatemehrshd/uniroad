@@ -37,55 +37,59 @@ from .wikidata import Institution, load_institutions, select
 #: Master's and bachelor's are separate roles because they are separate pages on most sites, and
 #: §4 Q12 wants both levels. A site with one combined list still works: both roles fall back to the
 #: generic programme keywords, and whichever role does not win the page simply yields nothing.
-ROLES = ("masters", "bachelors", "fees", "admission", "language", "deadlines", "insurance")
+ROLES = ("masters", "phd", "bachelors", "fees", "admission", "language", "deadlines", "insurance")
 
-#: Link keywords per role, across the languages these sites publish in (English, Dutch, German).
-#: Matched against the URL path *and* the anchor text, because a site may put the meaningful words
-#: in only one of them (`/en/education/…` with the link text "Master's programmes").
+#: Link keywords per role, across English, Dutch, German, Italian, and French.
 ROLE_KEYWORDS: dict[str, tuple[str, ...]] = {
-    # The two programme lists. The generic words sit in both, so a single combined list is still
-    # found; the level-specific word is what makes one page the master's list and another the
-    # bachelor's. The vocabulary is English, Dutch **and German**, because a site names its own
-    # section and the first crawl — written with English and Dutch only — reached barely half of
-    # these thirty: `studienangebot`, `studiengaenge` and `zulassung` were not words it knew.
     "masters": (
         "master", "masters", "msc", "graduate", "postgraduate", "masteropleiding", "masteropleidingen",
         "masterstudiengang", "masterstudiengaenge", "masterstudiengänge", "programme", "program",
         "programmes", "programs", "opleiding", "opleidingen", "studie", "studies", "studium",
         "studiengang", "studiengaenge", "studiengänge", "studienangebot", "studienfaecher",
         "studienfächer", "degree", "education", "courses",
+        "magistrale", "laurea magistrale", "offerta formativa", "corsi di laurea",
+        "maitrise", "maîtrise", "cycles supérieurs", "cycles superieurs",
+    ),
+    "phd": (
+        "phd", "ph.d", "doctorate", "doctoral", "doctoral school", "graduate school",
+        "dottorato", "doctorat", "promotion", "graduiert", "promovieren",
     ),
     "bachelors": (
         "bachelor", "bachelors", "bsc", "undergraduate", "bacheloropleiding", "bacheloropleidingen",
         "bachelorstudiengang", "bachelorstudiengaenge", "bachelorstudiengänge", "programme",
         "program", "programmes", "programs", "opleiding", "opleidingen", "studie", "studies",
         "studium", "studiengang", "studiengaenge", "studiengänge", "studienangebot", "degree",
-        "education", "courses",
+        "education", "courses", "laurea", "primo ciclo", "premier cycle", "baccalaureat",
     ),
     "fees": (
         "tuition", "fee", "fees", "cost", "costs", "collegegeld", "studiekosten", "instellingstarief",
         "gebuehr", "gebuehren", "gebühr", "gebühren", "studiengebuehren", "studiengebühren",
         "semesterbeitrag", "sozialbeitrag", "hochschulbeitrag", "studienkosten", "beitrag", "beitraege",
         "beiträge", "financ", "finanz", "scholarship", "stipendien",
+        "tasse", "contributi", "rette", "frais de scolarité", "frais de scolarite",
+        "droits de scolarité", "droits de scolarite",
     ),
     "admission": (
         "admission", "admissions", "toelating", "toelatingseisen", "aanmelding", "inschrijving",
         "inschrijven", "apply", "application", "requirement", "requirements", "voorwaarden",
         "bewerbung", "bewerben", "zulassung", "zugangsvoraussetzungen", "zulassungsvoraussetzungen",
         "voraussetzungen", "einschreibung", "immatrikulation", "enrol", "eligib",
+        "ammissione", "requisiti", "immatricolazione", "iscrizione",
     ),
     "language": (
         "english language", "language requirement", "language requirements", "language proficiency",
         "english proficiency", "ielts", "toefl", "taalvaardigheid", "taaleis", "taalvoorwaarden",
         "sprachkenntnisse", "sprachvoraussetzungen", "sprachnachweis", "englischkenntnisse",
-        "dsh", "testdaf",
+        "dsh", "testdaf", "requisiti linguistici", "lingua", "exigences linguistiques",
     ),
     "deadlines": (
         "deadline", "deadlines", "dates", "intake", "frist", "fristen", "termin", "termine",
         "application-date", "bewerbungsfristen", "aanmelddeadline", "aanmelddeadlines",
+        "scadenze", "scadenza", "bando", "date limite", "dates limites",
     ),
     "insurance": (
         "insurance", "versicherung", "krankenversicherung", "verzekering", "health-cover",
+        "assicurazione", "copertura sanitaria", "assurance maladie", "health insurance",
     ),
 }
 
@@ -123,10 +127,10 @@ MAX_CANDIDATES_PER_ROLE = 4
 #: A programme role takes two pages on purpose: the overview links the full listing, and the listing
 #: is where a site's structured endpoint usually lives (UvA's "Ontdek alle masters" points at the page
 #: whose element declares `data-urlJSON`).
-ROLE_PAGE_LIMIT = {"masters": 2, "bachelors": 2, "fees": 3, "admission": 2, "language": 2}
+ROLE_PAGE_LIMIT = {"masters": 2, "phd": 2, "bachelors": 2, "fees": 3, "admission": 2, "language": 2}
 
 #: The roles whose pages may declare a structured list.
-PROGRAMME_ROLES = ("masters", "bachelors")
+PROGRAMME_ROLES = ("masters", "phd", "bachelors")
 
 #: Links worth walking into when a role is still unanswered — the site's own navigation, not guessed
 #: URLs. Delft publishes no fee page in its sitemap and links no `/studiekosten` from the pages we
@@ -134,7 +138,8 @@ PROGRAMME_ROLES = ("masters", "bachelors")
 NAV_WORDS = (
     "education", "study", "studeren", "opleiding", "praktische", "practical", "students",
     "studenten", "studierende", "studium", "service", "international", "about", "over",
-    "admission", "toelating", "apply", "aanmelden", "bewerbung",
+    "admission", "toelating", "apply", "aanmelden", "bewerbung", "didattica", "futuri-studenti",
+    "etudes", "futurs-etudiants", "graduate",
 )
 
 
@@ -887,10 +892,14 @@ LANGUAGE_SEGMENTS = {
     "en": "en", "english": "en", "eng": "en",
     "nl": "nl", "nederlands": "nl", "dutch": "nl",
     "de": "de", "deutsch": "de", "german": "de",
+    "fr": "fr", "francais": "fr", "français": "fr", "french": "fr",
+    "it": "it", "italiano": "it", "italian": "it",
 }
 _TAUGHT_IN_ENGLISH = re.compile(r"english[- ]taught|taught in english|in english\b", re.I)
 _TAUGHT_IN_DUTCH = re.compile(r"nederlandstalig|in het nederlands", re.I)
 _TAUGHT_IN_GERMAN = re.compile(r"deutschsprachig|auf deutsch", re.I)
+_TAUGHT_IN_FRENCH = re.compile(r"enseigné en français|in french\b", re.I)
+_TAUGHT_IN_ITALIAN = re.compile(r"in italiano|lingua italiana|taught in italian", re.I)
 
 
 def page_language(url: str, text: str) -> list[str]:
@@ -911,16 +920,21 @@ def page_language(url: str, text: str) -> list[str]:
         return ["nl"]
     if _TAUGHT_IN_GERMAN.search(text):
         return ["de"]
+    if _TAUGHT_IN_FRENCH.search(text):
+        return ["fr"]
+    if _TAUGHT_IN_ITALIAN.search(text):
+        return ["it"]
     return []
 
 
 #: Common words per language, for tagging a stored page. Used only to fill the corpus's `language`
-#: column — never to decide anything about a university — and always one of these three, which are
-#: the languages these sites publish in.
+#: column — never to decide anything about a university — and always one of these supported languages.
 _STOPWORDS = {
     "en": ("the", "and", "of", "for", "students", "with", "you", "are", "this", "your"),
     "nl": ("van", "het", "een", "voor", "studenten", "met", "niet", "deze", "onze", "wordt"),
     "de": ("der", "die", "und", "für", "studierende", "mit", "nicht", "diese", "unser", "werden"),
+    "fr": ("les", "des", "pour", "avec", "étudiants", "dans", "vous", "sont", "cette", "formation"),
+    "it": ("degli", "delle", "per", "con", "studenti", "sono", "questa", "corso", "laurea", "dottorato"),
 }
 
 

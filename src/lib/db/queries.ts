@@ -11,7 +11,7 @@ import {
   type Column,
   type SQL,
 } from "drizzle-orm";
-import { pickFeaturedProgram } from "@/lib/filters";
+import { pickFeaturedProgram, pickNextDeadline } from "@/lib/filters";
 import { bandToRange } from "@/lib/format";
 import { imageUrl } from "@/lib/images";
 import type {
@@ -453,11 +453,11 @@ function chooseFeaturedProgram(
     durationMonths: chosen.durationMonths,
     languages: chosen.languages,
     tuition:
-      chosen.tuitionAmount !== null
+      chosen.tuitionAmount !== null && chosen.tuitionCurrency !== null && chosen.tuitionPeriod !== null
         ? {
             amount: Number(chosen.tuitionAmount),
-            currency: chosen.tuitionCurrency ?? "EUR",
-            period: chosen.tuitionPeriod ?? "year",
+            currency: chosen.tuitionCurrency,
+            period: chosen.tuitionPeriod,
           }
         : null,
     tuitionScope: chosen.tuitionScope ?? null,
@@ -465,19 +465,9 @@ function chooseFeaturedProgram(
   };
 }
 
-/** The soonest deadline that still has a date; international applicants win a tie. */
+/** The soonest upcoming deadline that still has a date; international applicants win a tie. */
 function chooseDeadline(rows: UniversityDeadline[]): UniversityDeadline | null {
-  const dated = rows.filter((row) => row.closesOn !== null);
-  if (dated.length === 0) return null;
-
-  const sorted = [...dated].sort((a, b) => {
-    const byDate = (a.closesOn ?? "").localeCompare(b.closesOn ?? "");
-    if (byDate !== 0) return byDate;
-    if (a.audience !== b.audience) return a.audience === "international" ? -1 : 1;
-    return 0;
-  });
-
-  return sorted[0] ?? null;
+  return pickNextDeadline(rows);
 }
 
 /* ------------------------------------------------------------------ *
@@ -658,11 +648,11 @@ export async function getUniversityDetail(
       durationMonths: program.durationMonths,
       languages: program.languages,
       tuition:
-        program.tuitionAmount !== null
+        program.tuitionAmount !== null && program.tuitionCurrency !== null && program.tuitionPeriod !== null
           ? {
               amount: Number(program.tuitionAmount),
-              currency: program.tuitionCurrency ?? "EUR",
-              period: program.tuitionPeriod ?? "year",
+              currency: program.tuitionCurrency,
+              period: program.tuitionPeriod,
             }
           : null,
       tuitionScope: program.tuitionScope,

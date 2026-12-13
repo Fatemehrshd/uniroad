@@ -2,7 +2,9 @@
   "note": "The Persian side of the imported data. Names and cities are written by hand, not translated (§4 Q18). Every key under `translations` is the SHA-256 of the English text it renders, so a source page that changes simply has a key nobody has translated yet — the importer reports it as missing rather than leaving stale Persian behind (§4 Q5). Numbers, dates, currencies and enum labels never appear here: they are copied between languages, not translated. Written once, during development, with no translation service and no API key (§4 Q11).",
   "countries": {
     "NL": "هلند",
-    "DE": "آلمان"
+    "DE": "آلمان",
+    "CA": "کانادا",
+    "IT": "ایتالیا"
   },
   "fields": {
     "computer-science": {
@@ -57,7 +59,7 @@
     },
     "wageningen-university-research": {
       "name_fa": "دانشگاه واگنینگن",
-      "city_fa": null
+      "city_fa": "واگنینگن"
     },
     "erasmus-university-rotterdam": {
       "name_fa": "دانشگاه اراسموس روتردام",
@@ -102,6 +104,918 @@
     "university-of-erlangennuremberg": {
       "name_fa": "دانشگاه ارلانگن–نورنبرگ",
       "city_fa": "نورنبرگ"
+    },
+    "university-of-groningen": {
+      "name_fa": "دانشگاه خرونینگن",
+      "city_fa": "خرونینگن"
+    },
+    "radboud-university": {
+      "name_fa": "دانشگاه رادبود",
+      "city_fa": "نایمخن"
+    },
+    "vrije-universiteit-amsterdam": {
+      "name_fa": "دانشگاه آزاد آمستردام",
+      "city_fa": "آمستردام"
+    },
+    "tilburg-university": {
+      "name_fa": "دانشگاه تیلبورگ",
+      "city_fa": "تیلبورگ"
+    },
+    "rwth-aachen-university": {
+      "name_fa": "دانشگاه فنی آخن (RWTH)",
+      "city_fa": "آخن"
+    },
+    "tu-dresden": {
+      "name_fa": "دانشگاه فنی درسدن",
+      "city_fa": "درسدن"
+    },
+    "karlsruhe-institute-of-technology": {
+      "name_fa": "مؤسسهٔ فناوری کارلسروهه (KIT)",
+      "city_fa": "کارلسروهه"
+    },
+    "university-of-freiburg": {
+      "name_fa": "دانشگاه فرایبورگ",
+      "city_fa": "فرایبورگ ایم برایسگاو"
+    },
+    "university-of-gottingen": {
+      "name_fa": "دانشگاه گوتینگن",
+      "city_fa": "گوتینگن"
+    },
+    "university-of-bonn": {
+      "name_fa": "دانشگاه بن",
+      "city_fa": "بن"
+    },
+    "university-of-cologne": {
+      "name_fa": "دانشگاه کلن",
+      "city_fa": "کلن"
+    },
+    "acadia-university": {
+      "name_fa": "دانشگاه آکادیا",
+      "city_fa": "ولف ویل"
+    },
+    "athabasca-university": {
+      "name_fa": "دانشگاه آتاباسکا",
+      "city_fa": "آتاباسکا"
+    },
+    "brock-university": {
+      "name_fa": "دانشگاه براک",
+      "city_fa": "سنت کاترینز"
+    },
+    "cape-breton-university": {
+      "name_fa": "دانشگاه کیپ برتون",
+      "city_fa": "سیدنی"
+    },
+    "carleton-university": {
+      "name_fa": "دانشگاه کارلتون",
+      "city_fa": "اتاوا"
+    },
+    "concordia-university": {
+      "name_fa": "دانشگاه کنکوردیا",
+      "city_fa": "مونترآل"
+    },
+    "concordia-university-of-edmonton": {
+      "name_fa": "دانشگاه کنکوردیا ادمونتون",
+      "city_fa": "ادمونتون"
+    },
+    "dalhousie-university": {
+      "name_fa": "دانشگاه دالهاوزی",
+      "city_fa": "هالیفاکس"
+    },
+    "hec-montreal": {
+      "name_fa": "مدرسهٔ کسب‌وکار HEC مونترآل",
+      "city_fa": "مونترآل"
+    },
+    "lakehead-university": {
+      "name_fa": "دانشگاه لیکهد",
+      "city_fa": "ثاندر بی"
+    },
+    "laurentian-university": {
+      "name_fa": "دانشگاه لورنشن",
+      "city_fa": "سادبری"
+    },
+    "laval-university": {
+      "name_fa": "دانشگاه لاوال",
+      "city_fa": "کبک‌سیتی"
+    },
+    "mcgill-university": {
+      "name_fa": "دانشگاه مک‌گیل",
+      "city_fa": "مونترآل"
+    },
+    "mcmaster-university": {
+      "name_fa": "دانشگاه مک‌مستر",
+      "city_fa": "همیلتون"
+    },
+    "memorial-university-of-newfoundland": {
+      "name_fa": "دانشگاه مموریال نیوفاندلند",
+      "city_fa": "سنت جونز"
+    },
+    "mount-allison-university": {
+      "name_fa": "دانشگاه مونت آلیسون",
+      "city_fa": "سکویل"
+    },
+    "mount-saint-vincent-university": {
+      "name_fa": "دانشگاه مونت سنت وینسنت",
+      "city_fa": "هالیفاکس"
+    },
+    "national-institute-of-scientific-research": {
+      "name_fa": "مؤسسهٔ ملی پژوهش‌های علمی (INRS)",
+      "city_fa": "کبک‌سیتی"
+    },
+    "ontario-tech-university": {
+      "name_fa": "دانشگاه فنی انتاریو",
+      "city_fa": "اوشاوا"
+    },
+    "polytechnic-school-of-montreal": {
+      "name_fa": "پلی‌تکنیک مونترآل",
+      "city_fa": "مونترآل"
+    },
+    "queen-s-university": {
+      "name_fa": "دانشگاه کوئینز",
+      "city_fa": "کینگستون"
+    },
+    "royal-roads-university": {
+      "name_fa": "دانشگاه رویال رودز",
+      "city_fa": "کولوود"
+    },
+    "saint-mary-s-university": {
+      "name_fa": "دانشگاه سنت مری",
+      "city_fa": "هالیفاکس"
+    },
+    "simon-fraser-university": {
+      "name_fa": "دانشگاه سایمون فریزر",
+      "city_fa": "برنابی"
+    },
+    "st-francis-xavier-university": {
+      "name_fa": "دانشگاه سنت فرانسیس زاویر",
+      "city_fa": "آنتیگونیش"
+    },
+    "thompson-rivers-university": {
+      "name_fa": "دانشگاه تامپسون ریورز",
+      "city_fa": "کملوپس"
+    },
+    "toronto-metropolitan-university": {
+      "name_fa": "دانشگاه متروپولیتن تورنتو",
+      "city_fa": "تورنتو"
+    },
+    "trent-university": {
+      "name_fa": "دانشگاه ترنت",
+      "city_fa": "پیتربورو"
+    },
+    "trinity-western-university": {
+      "name_fa": "دانشگاه ترینیتی وسترن",
+      "city_fa": "لنگلی"
+    },
+    "university-of-alberta": {
+      "name_fa": "دانشگاه آلبرتا",
+      "city_fa": "ادمونتون"
+    },
+    "university-of-british-columbia": {
+      "name_fa": "دانشگاه بریتیش کلمبیا",
+      "city_fa": "ونکوور"
+    },
+    "university-of-calgary": {
+      "name_fa": "دانشگاه کلگری",
+      "city_fa": "کالگری"
+    },
+    "university-of-guelph": {
+      "name_fa": "دانشگاه گولف",
+      "city_fa": "گولف"
+    },
+    "university-of-lethbridge": {
+      "name_fa": "دانشگاه لثبریج",
+      "city_fa": "لثبریج"
+    },
+    "university-of-manitoba": {
+      "name_fa": "دانشگاه منیتوبا",
+      "city_fa": "وینیپگ"
+    },
+    "university-of-new-brunswick": {
+      "name_fa": "دانشگاه نیوبرانزویک",
+      "city_fa": "فردریکتون"
+    },
+    "university-of-northern-british-columbia": {
+      "name_fa": "دانشگاه بریتیش کلمبیا شمالی",
+      "city_fa": "پرنس جورج"
+    },
+    "university-of-ottawa": {
+      "name_fa": "دانشگاه اتاوا",
+      "city_fa": "اتاوا"
+    },
+    "university-of-prince-edward-island": {
+      "name_fa": "دانشگاه جزیرهٔ پرنس ادوارد",
+      "city_fa": "شارلوتتاون"
+    },
+    "university-of-regina": {
+      "name_fa": "دانشگاه رجاینا",
+      "city_fa": "رجاینا"
+    },
+    "university-of-saskatchewan": {
+      "name_fa": "دانشگاه ساسکاچوان",
+      "city_fa": "سسکتون"
+    },
+    "university-of-sherbrooke": {
+      "name_fa": "دانشگاه شربروک",
+      "city_fa": "شربروک"
+    },
+    "university-of-toronto": {
+      "name_fa": "دانشگاه تورنتو",
+      "city_fa": "تورنتو"
+    },
+    "university-of-victoria": {
+      "name_fa": "دانشگاه ویکتوریا",
+      "city_fa": "ویکتوریا"
+    },
+    "university-of-waterloo": {
+      "name_fa": "دانشگاه واترلو",
+      "city_fa": "واترلو"
+    },
+    "university-of-western-ontario": {
+      "name_fa": "دانشگاه وسترن انتاریو",
+      "city_fa": "لندن"
+    },
+    "university-of-windsor": {
+      "name_fa": "دانشگاه ویندزور",
+      "city_fa": "ویندزور"
+    },
+    "university-of-winnipeg": {
+      "name_fa": "دانشگاه وینیپگ",
+      "city_fa": "وینیپگ"
+    },
+    "university-of-the-fraser-valley": {
+      "name_fa": "دانشگاه فریزر ولی",
+      "city_fa": "ابوتسفورد"
+    },
+    "universite-teluq": {
+      "name_fa": "دانشگاه تلوک (TÉLUQ)",
+      "city_fa": "کبک‌سیتی"
+    },
+    "universite-de-moncton": {
+      "name_fa": "دانشگاه مونکتون",
+      "city_fa": "مونکتون"
+    },
+    "universite-de-montreal": {
+      "name_fa": "دانشگاه مونترآل",
+      "city_fa": "مونترآل"
+    },
+    "universite-du-quebec-en-abitibi-temiscamingue": {
+      "name_fa": "دانشگاه کبک در ابیتیبی-تمیسکامینگ",
+      "city_fa": "روئن-نوراندا"
+    },
+    "universite-du-quebec-en-outaouais": {
+      "name_fa": "دانشگاه کبک در اوتاوه",
+      "city_fa": "گتینو"
+    },
+    "universite-du-quebec-a-chicoutimi": {
+      "name_fa": "دانشگاه کبک در شیکوتیمی",
+      "city_fa": "ساگنه"
+    },
+    "universite-du-quebec-a-montreal": {
+      "name_fa": "دانشگاه کبک در مونترآل (UQAM)",
+      "city_fa": "مونترآل"
+    },
+    "universite-du-quebec-a-rimouski": {
+      "name_fa": "دانشگاه کبک در ریموسکی",
+      "city_fa": "ریموسکی"
+    },
+    "universite-du-quebec-a-trois-rivieres": {
+      "name_fa": "دانشگاه کبک در تروا-ریویر",
+      "city_fa": "تروا-ریویر"
+    },
+    "vancouver-island-university": {
+      "name_fa": "دانشگاه جزیرهٔ ونکوور",
+      "city_fa": "نانایمو"
+    },
+    "wilfrid-laurier-university": {
+      "name_fa": "دانشگاه ویلفرید لوریر",
+      "city_fa": "واترلو"
+    },
+    "york-university": {
+      "name_fa": "دانشگاه یورک",
+      "city_fa": "تورنتو"
+    },
+    "ecole-de-technologie-superieure": {
+      "name_fa": "دانشکدهٔ فناوری برتر مونترآل (ÉTS)",
+      "city_fa": "مونترآل"
+    },
+    "ecole-nationale-d-administration-publique": {
+      "name_fa": "مدرسهٔ ملی مدیریت عمومی (ENAP)",
+      "city_fa": "کبک‌سیتی"
+    },
+    "bauhaus-universitat-weimar": {
+      "name_fa": "دانشگاه باوهاوس وایمار",
+      "city_fa": "وایمار"
+    },
+    "bielefeld-university": {
+      "name_fa": "دانشگاه بیله‌فلد",
+      "city_fa": "بیله‌فلد"
+    },
+    "brandenburg-university-of-technology-cottbus-senftenberg": {
+      "name_fa": "دانشگاه فنی براندنبورگ کوتبوس-زنفتنبرگ",
+      "city_fa": "کوتبوس"
+    },
+    "catholic-university-of-eichstatt-ingolstadt": {
+      "name_fa": "دانشگاه کاتولیک آیش‌استت-اینگولشتات",
+      "city_fa": "آیش‌استت"
+    },
+    "chemnitz-university-of-technology": {
+      "name_fa": "دانشگاه فنی کمنیتس",
+      "city_fa": "کمنیتز"
+    },
+    "clausthal-university-of-technology": {
+      "name_fa": "دانشگاه فنی کلاوستال",
+      "city_fa": "کلاوستال-تسلرفلد"
+    },
+    "constructor-university-bremen": {
+      "name_fa": "دانشگاه کانستراکتور برمن",
+      "city_fa": "برمن"
+    },
+    "ebs-universitat": {
+      "name_fa": "دانشگاه EBS اقتصاد و حقوق",
+      "city_fa": "اوستریش-وینکل"
+    },
+    "european-school-of-management-and-technology": {
+      "name_fa": "مدرسهٔ اروپایی مدیریت و فناوری برلین (ESMT)",
+      "city_fa": "برلین"
+    },
+    "european-university-viadrina": {
+      "name_fa": "دانشگاه اروپایی ویادرینا",
+      "city_fa": "فرانکفورت (اودر)"
+    },
+    "fernuniversitat-in-hagen": {
+      "name_fa": "دانشگاه آموزش از راه دور هاگن",
+      "city_fa": "هاگن"
+    },
+    "freiberg-university-of-mining-and-technology": {
+      "name_fa": "دانشگاه فنی معدن فرایبرگ",
+      "city_fa": "فرایبرگ"
+    },
+    "freie-universitat-berlin": {
+      "name_fa": "دانشگاه آزاد برلین",
+      "city_fa": "برلین"
+    },
+    "german-sport-university-cologne": {
+      "name_fa": "دانشگاه علوم ورزشی آلمان کلن",
+      "city_fa": "کلن"
+    },
+    "german-university-of-administrative-sciences-speyer": {
+      "name_fa": "دانشگاه علوم اداری آلمان اشپایر",
+      "city_fa": "اشپایر"
+    },
+    "goethe-university-frankfurt": {
+      "name_fa": "دانشگاه گوته فرانکفورت",
+      "city_fa": "فرانکفورت"
+    },
+    "hafencity-university-hamburg": {
+      "name_fa": "دانشگاه هافن‌سیتی هامبورگ",
+      "city_fa": "هامبورگ"
+    },
+    "hamburg-university-of-technology": {
+      "name_fa": "دانشگاه صنعتی هامبورگ (TUHH)",
+      "city_fa": "هامبورگ"
+    },
+    "helmut-schmidt-university": {
+      "name_fa": "دانشگاه هلموت اشمیت هامبورگ",
+      "city_fa": "هامبورگ"
+    },
+    "hertie-school": {
+      "name_fa": "مدرسهٔ حکمرانی هرتی برلین",
+      "city_fa": "برلین"
+    },
+    "humboldt-universitat-zu-berlin": {
+      "name_fa": "دانشگاه هومبولت برلین",
+      "city_fa": "برلین"
+    },
+    "johannes-gutenberg-university-mainz": {
+      "name_fa": "دانشگاه یوهانس گوتنبرگ ماینتس",
+      "city_fa": "ماینتس"
+    },
+    "kiel-university": {
+      "name_fa": "دانشگاه کیل",
+      "city_fa": "کیل"
+    },
+    "lmu-munich": {
+      "name_fa": "دانشگاه لودویگ ماکسیمیلیان مونیخ (LMU)",
+      "city_fa": "مونیخ"
+    },
+    "leibniz-university-hannover": {
+      "name_fa": "دانشگاه لایبنیتس هانوفر",
+      "city_fa": "هانوفر"
+    },
+    "leipzig-university": {
+      "name_fa": "دانشگاه لایپزیگ",
+      "city_fa": "لایپزیگ"
+    },
+    "leuphana-university-of-luneburg": {
+      "name_fa": "دانشگاه لویفانا لونبورگ",
+      "city_fa": "لونبورگ"
+    },
+    "martin-luther-university-halle-wittenberg": {
+      "name_fa": "دانشگاه مارتین لوتر هاله-ویتنبرگ",
+      "city_fa": "هاله (زاله)"
+    },
+    "osnabruck-university": {
+      "name_fa": "دانشگاه اسنابروک",
+      "city_fa": "اسنابروک"
+    },
+    "ruhr-university-bochum": {
+      "name_fa": "دانشگاه رور بوخوم",
+      "city_fa": "بوخوم"
+    },
+    "saarland-university": {
+      "name_fa": "دانشگاه زارلاند",
+      "city_fa": "زاربروکن"
+    },
+    "tu-braunschweig": {
+      "name_fa": "دانشگاه فنی براونشوایگ",
+      "city_fa": "براونشوایگ"
+    },
+    "technical-university-of-dortmund": {
+      "name_fa": "دانشگاه فنی دورتموند",
+      "city_fa": "دورتموند"
+    },
+    "technische-universitat-ilmenau": {
+      "name_fa": "دانشگاه فنی ایلمناو",
+      "city_fa": "ایلمناو"
+    },
+    "trier-university": {
+      "name_fa": "دانشگاه تری‌یر",
+      "city_fa": "تری‌یر"
+    },
+    "ulm-university": {
+      "name_fa": "دانشگاه اولم",
+      "city_fa": "اولم"
+    },
+    "university-of-augsburg": {
+      "name_fa": "دانشگاه آوگسبورگ",
+      "city_fa": "آوگسبورگ"
+    },
+    "university-of-bamberg": {
+      "name_fa": "دانشگاه بامبرگ",
+      "city_fa": "بامبرگ"
+    },
+    "university-of-bayreuth": {
+      "name_fa": "دانشگاه بایرویت",
+      "city_fa": "بایرویت"
+    },
+    "university-of-bremen": {
+      "name_fa": "دانشگاه برمن",
+      "city_fa": "برمن"
+    },
+    "university-of-duisburg-essen": {
+      "name_fa": "دانشگاه دویسبورگ-اسن",
+      "city_fa": "اسن"
+    },
+    "university-of-dusseldorf": {
+      "name_fa": "دانشگاه هاینریش هاینه دوسلدورف",
+      "city_fa": "دوسلدورف"
+    },
+    "university-of-erfurt": {
+      "name_fa": "دانشگاه ارفورت",
+      "city_fa": "ارفورت"
+    },
+    "university-of-flensburg": {
+      "name_fa": "دانشگاه فلنسبورگ",
+      "city_fa": "فلنسبورگ"
+    },
+    "university-of-giessen": {
+      "name_fa": "دانشگاه گیسن",
+      "city_fa": "گیسن"
+    },
+    "university-of-greifswald": {
+      "name_fa": "دانشگاه گرایفسوالد",
+      "city_fa": "گرایفسوالد"
+    },
+    "university-of-hildesheim": {
+      "name_fa": "دانشگاه هیلدس‌هایم",
+      "city_fa": "هیلدس‌هایم"
+    },
+    "university-of-hohenheim": {
+      "name_fa": "دانشگاه هوهنهایم",
+      "city_fa": "اشتوتگارت"
+    },
+    "university-of-jena": {
+      "name_fa": "دانشگاه فریدریش شیلر ینا",
+      "city_fa": "ینا"
+    },
+    "university-of-kaiserslautern-landau": {
+      "name_fa": "دانشگاه فنی کایزرسلاوترن-لانداو (RPTU)",
+      "city_fa": "کایزرسلاوترن"
+    },
+    "university-of-kassel": {
+      "name_fa": "دانشگاه کاسل",
+      "city_fa": "کاسل"
+    },
+    "university-of-koblenz": {
+      "name_fa": "دانشگاه کوبلنتس",
+      "city_fa": "کوبلنتس"
+    },
+    "university-of-konstanz": {
+      "name_fa": "دانشگاه کنستانتس",
+      "city_fa": "کنستانتس"
+    },
+    "university-of-lubeck": {
+      "name_fa": "دانشگاه لوبک",
+      "city_fa": "لوبک"
+    },
+    "university-of-magdeburg": {
+      "name_fa": "دانشگاه اتو فون گریک ماگدبورگ",
+      "city_fa": "ماگدبورگ"
+    },
+    "university-of-marburg": {
+      "name_fa": "دانشگاه ماربورگ",
+      "city_fa": "ماربورگ"
+    },
+    "university-of-munster": {
+      "name_fa": "دانشگاه مونستر",
+      "city_fa": "مونستر"
+    },
+    "university-of-oldenburg": {
+      "name_fa": "دانشگاه اولدنبورگ",
+      "city_fa": "الدنبورگ"
+    },
+    "university-of-paderborn": {
+      "name_fa": "دانشگاه پادربورن",
+      "city_fa": "پادربورن"
+    },
+    "university-of-passau": {
+      "name_fa": "دانشگاه پاساو",
+      "city_fa": "پاساو"
+    },
+    "university-of-potsdam": {
+      "name_fa": "دانشگاه پوتسدام",
+      "city_fa": "پوتسدام"
+    },
+    "university-of-regensburg": {
+      "name_fa": "دانشگاه رگنسبورگ",
+      "city_fa": "رگنسبورگ"
+    },
+    "university-of-rostock": {
+      "name_fa": "دانشگاه روستوک",
+      "city_fa": "روستوک"
+    },
+    "university-of-siegen": {
+      "name_fa": "دانشگاه زیگن",
+      "city_fa": "زیگن"
+    },
+    "university-of-technology-nuremberg": {
+      "name_fa": "دانشگاه فناوری نورنبرگ (UTN)",
+      "city_fa": "نورنبرگ"
+    },
+    "university-of-tubingen": {
+      "name_fa": "دانشگاه توبینگن",
+      "city_fa": "توبینگن"
+    },
+    "university-of-vechta": {
+      "name_fa": "دانشگاه فشتا",
+      "city_fa": "فشتا"
+    },
+    "university-of-veterinary-medicine-hannover": {
+      "name_fa": "دانشگاه دامپزشکی هانوفر",
+      "city_fa": "هانوفر"
+    },
+    "university-of-wuppertal": {
+      "name_fa": "دانشگاه ووپرتال",
+      "city_fa": "ووپرتال"
+    },
+    "university-of-wurzburg": {
+      "name_fa": "دانشگاه وورتسبورگ",
+      "city_fa": "وورتسبورگ"
+    },
+    "university-of-the-bundeswehr-munich": {
+      "name_fa": "دانشگاه بوندس‌ور مونیخ",
+      "city_fa": "مونیخ"
+    },
+    "whu-otto-beisheim-school-of-management": {
+      "name_fa": "دانشکدهٔ مدیریت WHU اتو بهایسهایم",
+      "city_fa": "والندار"
+    },
+    "zeppelin-university": {
+      "name_fa": "دانشگاه زپلین",
+      "city_fa": "فریدریشس‌هافن"
+    },
+    "bocconi-university": {
+      "name_fa": "دانشگاه بوکونی",
+      "city_fa": "میلان"
+    },
+    "ca-foscari-university-of-venice": {
+      "name_fa": "دانشگاه کا فوسکاری ونیز",
+      "city_fa": "ونیز"
+    },
+    "campus-bio-medico-university-of-rome": {
+      "name_fa": "دانشگاه بیومدیکو رم",
+      "city_fa": "رم"
+    },
+    "catholic-university-of-the-sacred-heart": {
+      "name_fa": "دانشگاه کاتولیک قلب مقدس میلان",
+      "city_fa": "میلان"
+    },
+    "d-annunzio-university-of-chietipescara": {
+      "name_fa": "دانشگاه دآنونزیو کیتی-پسکارا",
+      "city_fa": "کیتی"
+    },
+    "european-university-institute": {
+      "name_fa": "مؤسسهٔ دانشگاه اروپایی (EUI)",
+      "city_fa": "فیزوله"
+    },
+    "foreigners-university-of-siena": {
+      "name_fa": "دانشگاه خارجیان سیه‌نا",
+      "city_fa": "سیه‌نا"
+    },
+    "free-university-of-bozen-bolzano": {
+      "name_fa": "دانشگاه آزاد بولتسانو",
+      "city_fa": "بولزانو"
+    },
+    "humanitas-university": {
+      "name_fa": "دانشگاه هومانیتاس میلان",
+      "city_fa": "میلان"
+    },
+    "iuav-university-of-venice": {
+      "name_fa": "دانشگاه معماری و طراحی IUAV ونیز",
+      "city_fa": "ونیز"
+    },
+    "iulm-university-of-milan": {
+      "name_fa": "دانشگاه زبان و ارتباطات IULM میلان",
+      "city_fa": "میلان"
+    },
+    "international-school-for-advanced-studies": {
+      "name_fa": "مدرسهٔ بین‌المللی مطالعات پیشرفته (SISSA)",
+      "city_fa": "تریسته"
+    },
+    "kore-university-of-enna": {
+      "name_fa": "دانشگاه کره انا",
+      "city_fa": "انا"
+    },
+    "libera-universita-maria-ss-assunta": {
+      "name_fa": "دانشگاه آزاد لومسا (LUMSA) رم",
+      "city_fa": "رم"
+    },
+    "libera-universita-mediterranea": {
+      "name_fa": "دانشگاه آزاد مدیترانه‌ای (LUM)",
+      "city_fa": "کازاماسیما"
+    },
+    "link-campus-university": {
+      "name_fa": "دانشگاه لینک کمپس رم",
+      "city_fa": "رم"
+    },
+    "luiss-university": {
+      "name_fa": "دانشگاه لوئیس گیدو کارلی رم",
+      "city_fa": "رم"
+    },
+    "magna-grcia-university": {
+      "name_fa": "دانشگاه ماگنا گرتزیا کاتانزارو",
+      "city_fa": "کاتانزارو"
+    },
+    "mediterranea-university-of-reggio-calabria": {
+      "name_fa": "دانشگاه مدیترانه‌ای رجو کالابریا",
+      "city_fa": "رجو کالابریا"
+    },
+    "naples-eastern-university": {
+      "name_fa": "دانشگاه شرقی ناپل (L'Orientale)",
+      "city_fa": "ناپل"
+    },
+    "parthenope-university-of-naples": {
+      "name_fa": "دانشگاه پارتنوپه ناپل",
+      "city_fa": "ناپل"
+    },
+    "polytechnic-university-of-bari": {
+      "name_fa": "دانشگاه پلی‌تکنیک باری",
+      "city_fa": "باری"
+    },
+    "polytechnic-university-of-milan": {
+      "name_fa": "دانشگاه پلی‌تکنیک میلان",
+      "city_fa": "میلان"
+    },
+    "polytechnic-university-of-turin": {
+      "name_fa": "دانشگاه پلی‌تکنیک تورین",
+      "city_fa": "تورین"
+    },
+    "polytechnic-university-of-the-marches": {
+      "name_fa": "دانشگاه پلی‌تکنیک مارکه",
+      "city_fa": "آنکونا"
+    },
+    "sapienza-university-of-rome": {
+      "name_fa": "دانشگاه ساپینزا رم",
+      "city_fa": "رم"
+    },
+    "scuola-normale-superiore": {
+      "name_fa": "مدرسهٔ عالی نرماله پیزا",
+      "city_fa": "پیزا"
+    },
+    "scuola-superiore-studi-pavia-iuss": {
+      "name_fa": "مدرسهٔ عالی مطالعات پاویا (IUSS)",
+      "city_fa": "پاویا"
+    },
+    "suor-orsola-benincasa-university-of-naples": {
+      "name_fa": "دانشگاه سوئور اورسولا بنینکازا ناپل",
+      "city_fa": "ناپل"
+    },
+    "tor-vergata-university-of-rome": {
+      "name_fa": "دانشگاه تور ورگاتا رم",
+      "city_fa": "رم"
+    },
+    "university-carlo-cattaneo": {
+      "name_fa": "دانشگاه کارلو کاتانئو (LIUC)",
+      "city_fa": "کاستلانزا"
+    },
+    "university-of-bari": {
+      "name_fa": "دانشگاه باری آلدو مورو",
+      "city_fa": "باری"
+    },
+    "university-of-basilicata": {
+      "name_fa": "دانشگاه باسیلیکاتا",
+      "city_fa": "پوتنزا"
+    },
+    "university-of-bergamo": {
+      "name_fa": "دانشگاه برگامو",
+      "city_fa": "برگامو"
+    },
+    "university-of-bologna": {
+      "name_fa": "دانشگاه بولونیا",
+      "city_fa": "بولونیا"
+    },
+    "university-of-brescia": {
+      "name_fa": "دانشگاه برشا",
+      "city_fa": "برشا"
+    },
+    "university-of-cagliari": {
+      "name_fa": "دانشگاه کالیاری",
+      "city_fa": "کالیاری"
+    },
+    "university-of-calabria": {
+      "name_fa": "دانشگاه کالابریا",
+      "city_fa": "رنده"
+    },
+    "university-of-camerino": {
+      "name_fa": "دانشگاه کامرینو",
+      "city_fa": "کامرینو"
+    },
+    "university-of-campania-luigi-vanvitelli": {
+      "name_fa": "دانشگاه کامپانیا لوئیجی وانویتلی",
+      "city_fa": "کسرتا"
+    },
+    "university-of-cassino": {
+      "name_fa": "دانشگاه کازینو و لاتسیو جنوبی",
+      "city_fa": "کازینو"
+    },
+    "university-of-catania": {
+      "name_fa": "دانشگاه کاتانیا",
+      "city_fa": "کاتانیا"
+    },
+    "university-of-eastern-piedmont": {
+      "name_fa": "دانشگاه پیه‌مونت شرقی",
+      "city_fa": "ورچلی"
+    },
+    "university-of-ferrara": {
+      "name_fa": "دانشگاه فرارا",
+      "city_fa": "فرارا"
+    },
+    "university-of-florence": {
+      "name_fa": "دانشگاه فلورانس",
+      "city_fa": "فلورانس"
+    },
+    "university-of-foggia": {
+      "name_fa": "دانشگاه فوجیا",
+      "city_fa": "فوجیا"
+    },
+    "university-of-genoa": {
+      "name_fa": "دانشگاه جنوا",
+      "city_fa": "جنوا"
+    },
+    "university-of-insubria": {
+      "name_fa": "دانشگاه اینسوبریا",
+      "city_fa": "ورزه"
+    },
+    "university-of-l-aquila": {
+      "name_fa": "دانشگاه لاکوئیلا",
+      "city_fa": "لاکوئیلا"
+    },
+    "university-of-macerata": {
+      "name_fa": "دانشگاه ماچراتا",
+      "city_fa": "ماچراتا"
+    },
+    "university-of-messina": {
+      "name_fa": "دانشگاه مسینا",
+      "city_fa": "مسینا"
+    },
+    "university-of-milan": {
+      "name_fa": "دانشگاه میلان",
+      "city_fa": "میلان"
+    },
+    "university-of-milan-bicocca": {
+      "name_fa": "دانشگاه میلان-بیکوکا",
+      "city_fa": "میلان"
+    },
+    "university-of-modena-and-reggio-emilia": {
+      "name_fa": "دانشگاه مودنا و رجو امیلیا",
+      "city_fa": "مودنا"
+    },
+    "university-of-molise": {
+      "name_fa": "دانشگاه مولیزه",
+      "city_fa": "کامپوباسو"
+    },
+    "university-of-naples-federico-ii": {
+      "name_fa": "دانشگاه فدریکو دوم ناپل",
+      "city_fa": "ناپل"
+    },
+    "university-of-padua": {
+      "name_fa": "دانشگاه پادووا",
+      "city_fa": "پادووا"
+    },
+    "university-of-palermo": {
+      "name_fa": "دانشگاه پالرمو",
+      "city_fa": "پالرمو"
+    },
+    "university-of-parma": {
+      "name_fa": "دانشگاه پارما",
+      "city_fa": "پارما"
+    },
+    "university-of-pavia": {
+      "name_fa": "دانشگاه پاویا",
+      "city_fa": "پاویا"
+    },
+    "university-of-perugia": {
+      "name_fa": "دانشگاه پروجا",
+      "city_fa": "پروجا"
+    },
+    "university-of-pisa": {
+      "name_fa": "دانشگاه پیزا",
+      "city_fa": "پیزا"
+    },
+    "university-of-salento": {
+      "name_fa": "دانشگاه سالنتو",
+      "city_fa": "لچه"
+    },
+    "university-of-salerno": {
+      "name_fa": "دانشگاه سالرنو",
+      "city_fa": "سالرنو"
+    },
+    "university-of-sannio": {
+      "name_fa": "دانشگاه سانیو",
+      "city_fa": "بنونتو"
+    },
+    "university-of-sassari": {
+      "name_fa": "دانشگاه ساساری",
+      "city_fa": "ساساری"
+    },
+    "university-of-siena": {
+      "name_fa": "دانشگاه سیه‌نا",
+      "city_fa": "سیهنا"
+    },
+    "university-of-teramo": {
+      "name_fa": "دانشگاه ترامو",
+      "city_fa": "ترامو"
+    },
+    "university-of-trento": {
+      "name_fa": "دانشگاه ترنتو",
+      "city_fa": "ترنتو"
+    },
+    "university-of-trieste": {
+      "name_fa": "دانشگاه تریسته",
+      "city_fa": "تریسته"
+    },
+    "university-of-turin": {
+      "name_fa": "دانشگاه تورین",
+      "city_fa": "تورین"
+    },
+    "university-of-tuscia": {
+      "name_fa": "دانشگاه توشیا",
+      "city_fa": "ویتربو"
+    },
+    "university-of-udine": {
+      "name_fa": "دانشگاه اودینه",
+      "city_fa": "اودینه"
+    },
+    "university-of-urbino": {
+      "name_fa": "دانشگاه اوربینو",
+      "city_fa": "اوربینو"
+    },
+    "university-of-verona": {
+      "name_fa": "دانشگاه ورونا",
+      "city_fa": "ورونا"
+    },
+    "universita-europea-di-roma": {
+      "name_fa": "دانشگاه اروپایی رم",
+      "city_fa": "رم"
+    },
+    "universita-degli-studi-internazionali-di-roma-unint": {
+      "name_fa": "دانشگاه مطالعات بین‌المللی رم (UNINT)",
+      "city_fa": "رم"
+    },
+    "universita-degli-studi-roma-tre": {
+      "name_fa": "دانشگاه روما تره",
+      "city_fa": "رم"
+    },
+    "universita-per-stranieri-di-perugia": {
+      "name_fa": "دانشگاه خارجیان پروجا",
+      "city_fa": "پروجا"
+    },
+    "vita-salute-san-raffaele-university": {
+      "name_fa": "دانشگاه ویتا-سالوته سن رافائله میلان",
+      "city_fa": "میلان"
+    },
+    "university-of-humanistic-studies": {
+      "name_fa": "دانشگاه مطالعات انسانی اوترخت",
+      "city_fa": "اوترخت"
     }
   },
   "translations": {
@@ -121,6 +1035,253 @@
     "d66860684a502b75238dc470d23d92526878aaf9d8be3eb95018fcf7d9a427b7": "دانشگاه دولتی آلمانی",
     "4191fbf3dbc310427217fbe2ca95de6ac69d862494ec2b91ee4781d239f964f2": "دانشگاهی در هامبورگ، آلمان",
     "37023a6f0d92124e92cfdb4078e9dd83f2674e5190038d86ee64c607f13ce633": "دانشگاهی در آلمان",
-    "d9eeceed03730d790fe6ed50e497f94f603a7a4ce9e9b5aa4c3917349b484783": "دانشگاه پژوهشی دولتی در شهرهای ارلانگن و نورنبرگ در بایرن، آلمان، از 1961"
+    "d9eeceed03730d790fe6ed50e497f94f603a7a4ce9e9b5aa4c3917349b484783": "دانشگاه پژوهشی دولتی در شهرهای ارلانگن و نورنبرگ در بایرن، آلمان، از 1961",
+    "d381d1280e74ba7d516fe310053451bbf2b6107a15fe240cd3bf26fe7442fece": "دانشگاه پژوهشی دولتی در خرونینگن، هلند",
+    "d89056f931005e45a11963f78f29db362d4ca6a0fbf75269bacd1817865085f0": "دانشگاه پژوهشی دولتی در نایمخن، هلند",
+    "0999efc4d9a9348cff4a2b7a57768c6970c747eaec1fe1d35dbd9a0f99648215": "دانشگاهی در آمستردام، هلند",
+    "3dbbc2be20f30fc6b30d53f90cc3267401d6fcf9ec06f486e05b00cdf799cddb": "دانشگاه دولتی در هلند",
+    "4abf969a4df641532fe5fbe08901f2dfee3ce8b63684b07ece1be870c426c6f0": "دانشگاهی در آخن، آلمان",
+    "0e211f84c07e638dff9f951dc179b7e8397546e3a0163507c526afee5358ffc5": "مؤسسهٔ آموزش عالی در شهر درسدن، زاکسن، آلمان، تأسیس‌شده در ۱۸۲۸",
+    "ed48d3fb58646e979b6c2d4ea934d200a6aef5257a99212cc17ed80227de5867": "دانشگاه فنی و مرکز پژوهشی در کارلسروهه، آلمان",
+    "8d999f5684306588cb3703c669db709e2782a615f946f9c7f1a2b5f25faa4484": "دانشگاهی در فرایبورگ ایم برایسگاو، آلمان",
+    "a1b8a8644a0c4d6ef92777a9ee55224c94919f7861bf4d438265c6a9829534a4": "دانشگاهی در شهر گوتینگن، آلمان",
+    "188a694e59162483cd3963c7f82c142fccf8d1ce43dccdd510aaeb53942b12c9": "دانشگاه پژوهشی دولتی در بن، آلمان",
+    "c91c7cc54f1c849eb78e9590aaca7207fa86a2cb4a86b0a5c65ccc8f97cffa9c": "قدیمی‌ترین و بزرگ‌ترین دانشگاه فنی هلند در شهر دلفت که در حوزه‌های مهندسی، علوم کامپیوتر، هوافضا و طراحی شهرت دارد.",
+    "0310b67c04f08ec8ee7e7dc7bcb49d0afb5dab980f8ae5dfd6fd3760bba6c644": "دانشگاه پژوهشی دولتی جامع در مرکز آمستردام که برنامه‌های تحصیلی انگلیسی و هلندی در رشته‌های علوم کامپیوتر، علم داده، مدیریت و علوم پایه ارائه می‌دهد.",
+    "d8d2ba5734ebefc7c79686ac3db499b795758192f0c41faf10720db79396ea2b": "دانشگاه فنی دولتی در منطقهٔ فناوری Brainport آیندهوفن با تمرکز ویژه بر مهندسی، علوم کامپیوتر، علم داده و نوآوری صنعتی.",
+    "62edc9b6d3c1d36d98e4cd7b47918b5fe2bbfec2cb9c5c047c164ec5f8fb4457": "قدیمی‌ترین دانشگاه هلند (تأسیس ۱۵۷۵) با پردیس‌هایی در لیدن و لاهه و برنامه‌های قوی در علوم کامپیوتر، علم داده، حقوق و حکمرانی.",
+    "1f56ce078217d409489ecaa8d3febd70ede35760e70c6e56df4d8a9262eb97b0": "دانشگاه پژوهشی پیشرو در اوترخت که برنامه‌های پژوهش‌محور در علوم کامپیوتر، هوش مصنوعی، علم داده کاربردی و انفورماتیک کسب‌وکار ارائه می‌دهد.",
+    "3776facbeb4191cb7258020eea0588b4952142724397d61be221fd703f1347ed": "دانشگاه فنی پردیس‌محور در انسخده که مهندسی، علوم کامپیوتر، علم داده و مدیریت کسب‌وکار بین‌المللی را به‌هم پیوند می‌دهد.",
+    "e31a0a1b223db4778aa946f89b9eaa946b946431329e085ec8d9146fcedb13fd": "دانشگاه دولتی بین‌المللی در ماستریخت که به روش آموزش مسئله‌محور و دوره‌های انگلیسی‌زبان علوم کامپیوتر، هوش مصنوعی، علم داده و مدیریت شهرت دارد.",
+    "773e30e64e9ea91fc759240b1ed132ca0e77d7ea9addc692e158bd983b42557e": "دانشگاه دولتی تخصصی در واگنینگن با تمرکز بر علوم زیستی، سامانه‌های غذایی پایدار، علم داده و مدیریت محیط‌زیست.",
+    "38958ef2f2fce6118b3a9b734e1bd59afa8ec894d9b46bbee6a0eae3284221e8": "دانشگاه پژوهشی دولتی در روتردام که در اقتصاد، اقتصادسنجی، علم داده و دانشکدهٔ مدیریت روتردام (RSM) شهرت بین‌المللی دارد.",
+    "9573c638d0cce9352accd550bca0e6e2cb502e2349f9ac2a314aa9eaba0911bb": "دانشگاه دولتی آموزش از راه دور هلند با مرکزیت در هیرلن که دوره‌های پودمانی و آنلاین علوم کامپیوتر، مهندسی نرم‌افزار و مدیریت ارائه می‌دهد.",
+    "19c88abf230d836b4272cb20670efc113177fd0219b1abe7bf8542c7e6b49c84": "دانشگاه خصوصی کسب‌وکار در هلند (تأسیس ۱۹۴۶ در بروکلن / استیختسه‌فخت) با تمرکز بر مدیریت کسب‌وکار، حسابداری و دوره‌های MBA.",
+    "9dd1dd30b707a87577ed2ee2f41808613fe066053578b2664cd34ac77e6fff4d": "یکی از برترین دانشگاه‌های فنی اروپا در مونیخ (گارشینگ) با دوره‌های رایگان برای شهروندان اتحادیهٔ اروپا و شهریه‌دار برای دانشجویان غیراروپایی در انفورماتیک، مهندسی داده، مهندسی مکانیک و مدیریت.",
+    "a829b93f6234f8d0e3146e69a03879c86563d68ed9f3d3b2a932f593df0c724e": "قدیمی‌ترین دانشگاه آلمان (تأسیس ۱۳۸۶ در هایدلبرگ) که علوم پایه و انسانی اصیل را با برنامه‌های نوین علوم داده و علوم کامپیوتر ترکیب می‌کند.",
+    "fa6904351a948cbb653d20b74ed9f5c67c0698bd2c4613e9f0e8d0c8ae602711": "دانشگاه فنی بزرگ عضو TU9 در مرکز برلین که در علوم کامپیوتر، مهندسی مکانیک، سامانه‌های خودرو و مهندسی صنایع شناخته شده است.",
+    "446be7913d2f3db62f478150c50c22517afa7fa4a941bb0f343a10b478b9bdef": "دانشگاه فنی دولتی و بدون شهریه عضو TU9 در نزدیکی فرانکفورت با تمرکز بر علوم کامپیوتر، هوش مصنوعی و یادگیری ماشین، مهندسی مکانیک و سامانه‌های اطلاعاتی.",
+    "2bddd84200446054d0028f93e196ac7eef2f69a81bb191129e09912068b9be7d": "دانشگاه مهندسی عضو TU9 در قلب صنعتی ایالت بادن-وورتمبرگ با تخصص در مهندسی مکانیک، علوم کامپیوتر، هوش مصنوعی و علم داده و مدیریت فناوری.",
+    "7ae810893045d9e3c520d4375132da7d4be86ce0136ee0f8e9d9941d6bf03a51": "دانشگاه پژوهشی دولتی بزرگ در شمال آلمان که دوره‌های کارشناسی و کارشناسی ارشد بدون شهریه در انفورماتیک، علم داده و مدیریت کسب‌وکار ارائه می‌دهد.",
+    "590070ed7cc63af2ac65b40f82dc841505cb89e1e83511b7e103441cbaa98b31": "دانشگاه دولتی پیشرو در مانهایم آلمان که به‌ویژه به‌خاطر مدیریت کسب‌وکار، دورهٔ کارشناسی ارشد علم داده مانهایم و دانشکدهٔ کسب‌وکار آن شناخته می‌شود.",
+    "b6e133b9fe7da0f7da5e8ee460d04ed70f8a94f42ccf8b2b0bc924d236256e50": "دانشگاه پژوهشی دولتی بزرگ در دو شهر ارلانگن و نورنبرگ با برنامه‌های قوی در علوم کامپیوتر، هوش مصنوعی، علم داده، مهندسی مکانیک و مدیریت.",
+    "d3a7bfcc9c99231430801ba7ad4c1d1712c4cac2c8d4b7ff91e77f548c038a77": "دانشگاه پژوهشی دولتی جامع در شمال هلند (تأسیس ۱۶۱۴) با دوره‌های انگلیسی‌زبان در علوم کامپیوتر، هوش مصنوعی، مهندسی مکانیک و مدیریت.",
+    "890217851cc2d61a7c0bfa459de05ae587506d36f22f0f1b63e9a81c2895c9d5": "دانشگاه پژوهشی دولتی در نایمخن با برنامه‌های قدرتمند در علوم کامپیوتر، هوش مصنوعی، علم داده و مدیریت کسب‌وکار.",
+    "47a22b2bcd83a65394300f9c90fceeffbc9c67993aafe535ee0a2a2f9a8fe7d6": "دانشگاه پژوهشی دولتی در آمستردام که دوره‌های مشترک علوم کامپیوتر با UvA، مهندسی مکانیک مشترک با تونته، هوش مصنوعی و مدیریت کسب‌وکار بین‌المللی ارائه می‌دهد.",
+    "49731e2a7e0b1a6836874064be43da8245a478fbd6d1a14e9420636ea894c14e": "دانشگاه دولتی در تیلبورگ با تخصص در علوم اجتماعی، مدیریت کسب‌وکار، اقتصاد و دوره‌های مشترک علم داده با دانشگاه صنعتی آیندهوفن.",
+    "581014c6634c8f77705d0cfcd5be904df56acb8d668122abb8449511e9211bed": "بزرگ‌ترین دانشگاه فنی آلمان در آخن (عضو TU9) با شهرت جهانی در مهندسی مکانیک، علوم کامپیوتر، علم داده و مدیریت فناوری‌محور.",
+    "a3b4e959c6817578198c2b3dae55c857a42382e75f88c6ecbbc14ed3173f8a04": "دانشگاه برگزیده (University of Excellence) و عضو TU9 در ایالت زاکسن با تحصیل بدون شهریه در علوم کامپیوتر، سامانه‌های توزیع‌شده، مهندسی مکانیک و مدیریت کسب‌وکار.",
+    "57f4c58bd624d4f8965955a5cca718031b83946c5f40826351ee51a5be837da6": "دانشگاه فنی ملی عضو TU9 و مرکز پژوهشی هلمهولتز در کارلسروهه با جایگاه برتر در علوم کامپیوتر، علم داده محاسباتی، مهندسی مکانیک و مهندسی صنایع.",
+    "1c8c285a85c3f27d99dcf8642cf5e1340ee5127aa6d3ad290daa2e91936ece23": "دانشگاه پژوهشی تاریخی (تأسیس ۱۴۵۷ در فرایبورگ ایم برایسگاو) با دوره‌های علوم کامپیوتر، مهندسی سامانه‌های نهفته و رشته‌های میان‌رشته‌ای فنی.",
+    "211f05a398d34e6a8cbd0711e0f7213b22fc2e132188984dfd9e9cfe1289f21c": "دانشگاه پژوهشی دولتی در ایالت نیدرزاکسن (تأسیس ۱۷۳۴) که دوره‌های بدون شهریه در علوم کامپیوتر کاربردی، علم داده کاربردی و مدیریت ارائه می‌دهد.",
+    "b50607d6574b8570be09e96dd672d5a37d529d3c29a2c735a3337ff853234226": "دانشگاه برگزیدهٔ آلمان در بن با دوره‌های بدون شهریه در علوم کامپیوتر، امنیت سایبری، هوش مصنوعی و اقتصاد.",
+    "3e74d773253d71a2baba85e4e649bab56db6e95f8d8710696a44aa07cf774ec3": "یکی از بزرگ‌ترین دانشگاه‌های دولتی آلمان در کلن که به‌ویژه به‌خاطر دانشکدهٔ WiSo در رشته‌های مدیریت کسب‌وکار، سامانه‌های اطلاعاتی و تحلیل کسب‌وکار شناخته می‌شود.",
+    "f3609bd41d57a2c128a62f7c06b26f53bdb76021a5615cb993488f8c66072cad": "الگوریتم‌های پایه، سامانه‌های نرم‌افزاری و محاسبات علمی.",
+    "9bad5c6f866c4767906300b8308b7d2bbf1ae8e6d28ec2055099bb71f25bd26d": "یادگیری آماری، هوش مصنوعی، برنامه‌نویسی و مهندسی داده.",
+    "c756eae7356b7a0aaa66d8f19d6eb3882f9e46dd840b1645a478e4eb41ff8afb": "گرایش‌های پژوهش‌محور علوم کامپیوتر در الگوریتم‌ها، مبانی نظری و هوش مصنوعی.",
+    "c6f8bf0538580139936a83fc3516c4a24734e77916851f72e7c6c007f6732f48": "گرایشی ترکیبی از یادگیری ماشین، داده‌کاوی کلان‌داده و تحلیل آماری داده‌ها.",
+    "ea381e8fa3bf01402e5309d606d04ac94d59ae29295e69631a0bf6430d357f8d": "ترکیب دروس پیشرفتهٔ علوم کامپیوتر با مدیریت و کارآفرینی کسب‌وکار.",
+    "051e0966a14315a1e315b51334e6da367ff967ec66305b1845501bbba1ebc0fe": "طراحی الگوریتم، زبان‌های برنامه‌نویسی، سامانه‌های نرم‌افزاری و فناوری بازی.",
+    "3d4990ef687f4092ca45ff6ee236a9a4cbd1e990e1905cc4dfc201759f80b95b": "یادگیری ماشین، عامل‌های هوشمند، پردازش شناختی و منطق.",
+    "0ad728c3c7e122b5d55e4d39445e3bc631a90e3ead95b16f9beeaa8b0ace7b45": "دورهٔ کارشناسی ارشد یک‌ساله و چندرشته‌ای در علم داده کاربردی آماری و محاسباتی.",
+    "f738b669bff90ee59b4e97b769d70de855c457a7bccc6dd1875c9ccaef20bac3": "پیوند میان معماری فناوری اطلاعات سازمانی، مدیریت فرایندها و کسب‌وکار داده‌محور.",
+    "0216cd1479baca087c710ee7932b47ac27c7b2a300d455937bd2158264958418": "شامل گرایش‌های علم داده و فناوری، امنیت سایبری و فناوری نرم‌افزار.",
+    "803bce048690b7113d97744a0e661e9c70c1fe710748db4f23b97a767aa23f7a": "شامل گرایش‌های مهندسی مکانیک پایدار و فناوری تولید.",
+    "3876e331153507e36c31b79affa5bf7ad9a2997617cd2a0a406bdbbe36633d75": "شهریهٔ قانونی (EU/EEA)، سالانه",
+    "2dbda9d83afcc3f22dac281f85f9e3c02ec3f5a1475d739715a1b41465d6485a": "شهریهٔ کارشناسی ارشد (غیراروپایی)، سالانه",
+    "2c791b17ed82f05bdbbbe8f09edd24ea7f62f2ca6d14233dcc3d667a59925bb4": "شهریهٔ کارشناسی (غیراروپایی)، سالانه",
+    "e4d4acef47352c5adc0a383430155cd6b9e47629015f3615bd61afb691a5a058": "هزینهٔ بررسی درخواست (مدرک غیرهلندی)",
+    "730ac5532b58ea74668f37989b711c3eafc30da8eaa82fc6147c05ac63995dc8": "هزینهٔ درخواست",
+    "9d09828974d54a90990b65222757a6a4a04a00218c1f59cb734ceab2cec7b8b8": "حداقل تمکن مالی زندگی دانشجویی IND (سالانه)",
+    "562622efbbc162142f59690d24705599c192ddb2124238de39c8630d6adb36c6": "شهریهٔ قانونی (EU/EEA)، سالانه",
+    "c62fee094126b9d093264993731f8b0299b5e97f917a88cf7700698971817fbb": "شهریهٔ سازمانی کارشناسی (غیراروپایی)، سالانه",
+    "5db4efc0c99877594b93a5802d19ba94e3770e842c630894cf9edea2b27072d3": "شهریهٔ سازمانی کارشناسی ارشد (غیراروپایی)، سالانه",
+    "22e9793d63d6167111f6ea5009dcb3efc2ee1e28deb518d0e00ff3cf1fd84791": "شهریهٔ قانونی (معیار ۶۰ واحد درسی در سال)",
+    "8eaf068af630ca51a7ca4e6f1e09f9ecd8faa52aa2544e18122e8221e187fbad": "شهریهٔ سازمانی (معیار ۶۰ واحد کارشناسی ارشد در سال)",
+    "dbc5c8090949c31744a818b9ad5993671ebf5273d0ce25f13b045fcb099e3fd9": "شهریهٔ کل دورهٔ تمام‌وقت Impact MBA",
+    "806856a23632455209054dc5812da5b4bd2e48e45c2cc1b6b46b2e43cb323b48": "شهریهٔ مقاطع پیوسته (EU/EEA)، هر ترم",
+    "88361839e4eaba7f4f8d5d7dcfd28b7a5e17bc4b63ff4fb7cd6f74b2aba6c9eb": "شهریهٔ دانشجویان غیراروپایی، هر ترم",
+    "67247fb14724b4f52451029894660d1fa534c0f9775efcec6831a791eaf8a944": "کمک‌هزینهٔ ترمی (Semesterbeitrag)، هر ترم",
+    "56dd2b1dcb4ddd5388aaabd5e62e606fddbfb04e009b2f4890817570ec3a97c0": "حداقل مبلغ حساب مسدودشدهٔ ویزای دانشجویی آلمان (سالانه)",
+    "cc2633ed5adda6e023ee9ab2162fe03da40fd91365da06bd7cf2b613fd26c78b": "هزینهٔ بررسی مدارک بین‌المللی",
+    "42775461bed1af7072ef596303eb40eddbed1193910d28ad9214e677b9ac7c3d": "معادل ۱٬۱۳۰٫۷۷ یورو در ماه طبق الزام ادارهٔ مهاجرت هلند (IND) برای مجوز اقامت.",
+    "e53d0c2d72d46a72da24bc6ae4d96c733be5448769a3cd5002edd4383367beee": "نرخ قانونی سال تحصیلی ۲۰۲۷–۲۰۲۸ (نرخ سال ۲۰۲۶–۲۰۲۷ برابر با ۲٬۶۹۴ یورو است).",
+    "342dd36fd5ba1f96f0990d18e1bc050ffa9c170ec937f156a2115108abf2a67f": "۸۲ یورو به ازای هر واحد EC برای دانشجویان EU/EEA بدون مدرک هلندی قبلی (معادل ۶۰ واحد تمام‌وقت = ۴٬۹۲۰ یورو در سال؛ شامل منابع و آزمون‌ها).",
+    "266f54168b089770a850355ed50957e99b25e8f2fa74f92024c1878259818b00": "۱۸۰ یورو به ازای هر واحد EC در مقطع کارشناسی ارشد (معیار ۶۰ واحد = ۱۰٬۸۰۰ یورو در سال؛ نرخ سازمانی کارشناسی ۱۳۵ یورو به ازای هر واحد است).",
+    "16851fd76d5a26776feab64206f0a24836ec02d6a65402d89e2cd4f87cba8458": "شهریهٔ دانشگاه خصوصی کسب‌وکار برای کل دورهٔ تمام‌وقت MBA.",
+    "3cde3e9878a3f840b5860152a5ad67cb6facbff0a782c6770c175b777a55291e": "بدون شهریهٔ عمومی برای اولین دوره‌های کارشناسی و کارشناسی ارشد پیوسته.",
+    "f0d7fb2e70e9b91f7654711c83edc12da0c1bf80ea324e8fd506acc5c85d9a56": "دانشجویان غیراروپایی بسته به رشته، ۲٬۳۰۰ تا ۳٬۴۰۰ یورو در هر ترم (کارشناسی) یا ۴٬۶۰۰ تا ۶٬۸۰۰ یورو در هر ترم (کارشناسی ارشد) می‌پردازند.",
+    "62947edb70cb26c402f24c0c549d8432d009f672bad94e6c52fe6795af5d74f3": "هزینهٔ الزامی خدمات دانشجویی و اتحادیهٔ دانشجویان در هر ترم.",
+    "6dcc3e5bb999945c262fc6a909a7a2c8c0ee5696f534e27133fea423f8ee72ee": "معیار قانونی ۹۹۲ یورو در ماه برای حساب مسدودشده (Sperrkonto) جهت درخواست ویزای غیراروپایی.",
+    "5837a426f74cffefb39915baf783191cd6474583857d34809888907d1833c615": "شهریهٔ ایالت بادن-وورتمبرگ برای دانشجویان غیراروپایی ۱٬۵۰۰ یورو در هر ترم است.",
+    "75a0c40a5e0c83f5a69295bd20801c579d6a0ca612fc2cb34d4e1199320fedd8": "بدون شهریهٔ عمومی برای مقاطع کارشناسی و کارشناسی ارشد پیوسته؛ دوره‌های MBA و آموزش مداوم شهریهٔ جداگانه دارند.",
+    "c824b2dd8dcb1b25d384eede02a71166264fd5a43af16272a5cbf8cd60c9f306": "شامل سهم بلیت حمل‌ونقل ترمی با تخفیف / Deutschlandticket.",
+    "0c6a3ba38ba33a1027e89c705f494be8ac990f261506bd10649e5b9c7995faeb": "بدون شهریه برای دوره‌های تحصیلی پیوسته در ایالت هسن.",
+    "26fa24a0ec08d2226bedf75186efa4616c05deaf7ec9b5f4362ef7a319dba6e1": "شامل خدمات رفاهی دانشجویی (Studentenwerk)، AStA و بلیت حمل‌ونقل RMV / Deutschlandsemesterticket.",
+    "68935809c417d4eca64f56358e126ba213e0b7e6c6965f4e743d6af1268a1f98": "شهریهٔ ایالت بادن-وورتمبرگ برای دانشجویان غیراروپایی ۱٬۵۰۰ یورو در هر ترم است.",
+    "d5dd653c8d48ccafea6e3c9e893b4fde3000a31288a48c779d42c5b9654348f0": "بدون شهریه برای دانشجویان اروپایی و غیراروپایی در دوره‌های عادی کارشناسی و کارشناسی ارشد.",
+    "b6e0ff83c99c8fcadadaef0112c57d5771f3c00eff4f2f4a727f1fdfc9b51d81": "شامل بلیت حمل‌ونقل ترمی Deutschlandticket.",
+    "248ca7dd6b052e8f61fc0b7b289137cf2b92df78876c3abe4062a05b20dc2a46": "از ترم تابستان ۲۰۲۷، شهریهٔ دانشجویان غیراروپایی برای رشته‌های ارشد مهندسی/کامپیوتر/علم داده ۴٬۰۰۰ یورو در ترم است (۱٬۰۰۰ تا ۳٬۰۰۰ یورو در ترم برای کارشناسی).",
+    "da59d860219ac9123673050c8fa9101a75e81ba3dc7009904362bb23f2fec49a": "بدون شهریهٔ عمومی برای دوره‌های عادی و پیوستهٔ کارشناسی و کارشناسی ارشد در ایالت نوردراین-وستفالن (NRW).",
+    "f40bfe5ce6d4925ce926539807ed755d0ee977653102ca1df3293f695b263edf": "شامل هزینهٔ خدمات دانشجویی و بلیت حمل‌ونقل ترمی ایالت NRW.",
+    "7cad03a1f3a0ba8424e4f300fc09acba91d3a00599bbd9d59cc6a56defb24e8d": "بدون شهریهٔ عمومی برای اولین مقطع کارشناسی یا کارشناسی ارشد پیوسته در ایالت زاکسن.",
+    "85e81b13d8c1d0612c1e25662b57d672ee3a8bbc2ec373a0b183ace6065247c6": "شامل هزینهٔ Studentenwerk، شورای دانشجویی (StuRa) و بلیت حمل‌ونقل.",
+    "88dec335dc67e3bcfbad80404a19cddec7d0470b61326fec744ef9fe81b686cf": "بدون شهریه برای دوره‌های عادی کارشناسی و کارشناسی ارشد در ایالت نیدرزاکسن.",
+    "4ad926be6645314e9d22e04b3f118232c6732f2f2deffe96316159debe7692dc": "شامل بلیت حمل‌ونقل عمومی منطقه‌ای و حق عضویت خدمات دانشجویی.",
+    "8188092dfa7d98367fde61df5bea56a510ece0d010a72e0ace7e85d08868eb52": "بدون شهریه برای دوره‌های کارشناسی و کارشناسی ارشد پیوسته در ایالت نوردراین-وستفالن (NRW).",
+    "7e930d030d6a86d09a11e47fdea857bf48fb6e3f8a5f9740212fd10bb98b10d0": "شامل بلیت Deutschlandsemesterticket و هزینه‌های خدمات دانشجویی.",
+    "ac3c21f8d7f1d9bf88d4f8fa4ce3731e6b50b391a54d00f48b110eb5897267ca": "بدون شهریه برای دوره‌های عادی کارشناسی و کارشناسی ارشد دانشکده‌های WiSo و علوم پایه در ایالت NRW.",
+    "fd6c59ba1879770748bffcff9f66d96f12098af7c0bb5ec689c3829408df7c55": "شامل بلیت سراسری Deutschlandsemesterticket در کل آلمان.",
+    "f51d42ff594f2ac4c8900a07e784dd91b2cbf0df2ebc3e7a9757fce4c1b613cd": "حداقل نمرهٔ IELTS 7.0 یا TOEFL iBT 100 برای دوره‌های انگلیسی‌زبان (نمرهٔ دقیق هر مهارت بسته به رشته متفاوت است).",
+    "93474a1d5fb5ec615c465e48ccddf2c0df99e0f7ae76e04718d2dab9f0ba936e": "حداقل نمرهٔ IELTS 6.5 یا TOEFL iBT 92 برای دوره‌های انگلیسی‌زبان (نمرهٔ دقیق هر مهارت بسته به رشته متفاوت است).",
+    "ca6e5f5d967760c6cc8a3a7dfed0f459c27c3b6dfb3c9a468051db9c61eca5f9": "حداقل نمرهٔ IELTS 6.5 یا TOEFL iBT 90 برای دوره‌های انگلیسی‌زبان (نمرهٔ دقیق هر مهارت بسته به رشته متفاوت است).",
+    "aa4731db729a1a2218f5a5cd4d6efa0d94a6370499a73a0c556a868840ef0593": "حداقل نمرهٔ IELTS 6.0 یا TOEFL iBT 80 برای دوره‌های انگلیسی‌زبان (نمرهٔ دقیق هر مهارت بسته به رشته متفاوت است).",
+    "e5e2dc5ad7d71b7d33c920648f2c1c24b3c10c5c2e4e17ddca408b3b6311cb98": "مدرک دیپلم دبیرستان معتبر معادل VWO هلند (برای کارشناسی) یا مدرک کارشناسی پژوهشی مرتبط (برای کارشناسی ارشد).",
+    "325e16fffa41ca1a70ecc111f4b55d862ad9fa087c020df8fdd45a0206b95cd3": "دیپلم هلندی VWO (برای کارشناسی) یا مدرک کارشناسی دانشگاهی WO مرتبط (برای کارشناسی ارشد).",
+    "bdc855ff75e0400854ce3ac66b5be61ee0711d32f57d9e5de203e0ab45865b7f": "پذیرش آزاد برای واحدهای پودمانی؛ برای دریافت مدرک کامل کارشناسی، داشتن VWO یا پیش‌دانشگاهی HBO (یا مسیر معادل پذیرش) الزامی است.",
+    "1d2e48e038677d8e801b6fe602f5879595b0f90922e4f70178ed31c6cb9a110d": "بیشتر دوره‌های آموزش از راه دور عمدتاً به زبان هلندی ارائه می‌شوند؛ زبان هر درس را در صفحهٔ رشته بررسی کنید.",
+    "e6b150a354ce1f81e9b92c1b17de729e998a20e929d378e98e404c78638de776": "ارائهٔ مدرک زبان انگلیسی (IELTS 6.5 یا TOEFL iBT 90+) برای رشته‌های انگلیسی‌زبان BSc، MSc و MBA الزامی است.",
+    "33813f3eefff9c11d46ce75eaf3267bc567c6fafc362e7a5ac60b2ec7f9f8b3a": "آزمون GMAT/GRE یا آزمون ورودی نینرود؛ دورهٔ MBA نیازمند سابقهٔ کاری پس از فارغ‌التحصیلی است.",
+    "30094fbf133e6fc00e041b180ec19b633eedd6a72579ae613d21d72bcc8400c7": "برای گرایش‌های انگلیسی‌زبان معمولاً IELTS 6.5+ یا TOEFL iBT 88+ لازم است (گرایش‌های آلمانی‌زبان نیازمند TestDaF 4x4، DSH-2 یا مدرک C1 هستند).",
+    "f80aa96469511b09ee848deb2850c5741d79a561caa59f51a6ede582cdf78e9b": "برای گرایش‌های انگلیسی‌زبان معمولاً IELTS 6.5+ یا TOEFL iBT 87+ لازم است (گرایش‌های آلمانی‌زبان نیازمند TestDaF 4x4، DSH-2 یا مدرک C1 هستند).",
+    "5d00441c46c5ae69eeb4d531450318df94e2effd89e7b1486dffe76ee63e44ea": "مدرک معتبر صلاحیت ورود به دانشگاه معادل Abitur (اغلب از طریق ارزیابی VPD در uni-assist) برای کارشناسی، یا مدرک کارشناسی مرتبط برای کارشناسی ارشد.",
+    "81827afc122528ff8b38f591ed3faa59a72580f79c32126074e0da315eba30e0": "مدرک Abitur آلمان برای مقطع کارشناسی یا مدرک کارشناسی مرتبط برای مقطع کارشناسی ارشد.",
+    "117d90bf7b797b00361212af4a7bc7c4a912bc392e481cbc7137e377417a8146": "دانشگاه دولتی در ولف‌ویل، نوا اسکوشیا، کانادا",
+    "63f03643e2557f4497e37a3f275d2b5bd948f6d3079ddfacaffdbfe23ab589dd": "دانشگاهی در استان آلبرتا، کانادا",
+    "6e135c1c78f2a7b43a5002723c72f315e408baf565f3d90f83381841b5a9a75d": "دانشگاه دولتی در سنت کاترینز، انتاریو، کانادا",
+    "20c73a3388315cc83da97630e9087b25736409e90c71e91286ff39e6c50ba3be": "دانشگاهی در استان نوا اسکوشیا، کانادا",
+    "81d1313464eaf07177a895a6cfa3c19fa514f88239d77f2b5f1bee69ca2ff2d8": "دانشگاهی در اتاوا، انتاریو، کانادا",
+    "6a63b6de0625b6260d02aa5ae309525816130907e177c5bf2aa73c56be5c33b5": "دانشگاهی در مونترآل، کبک، کانادا",
+    "1d84938973b65612516d358e94798b9f01e7b110656100f5851aa54eaadccef4": "دانشگاه مستقل با بودجهٔ عمومی در ادمونتون، آلبرتا، کانادا",
+    "5d283a1510c30da164e9d786bbadedc146eed539d45301008613f98035025e68": "دانشگاه پژوهشی دولتی در نوا اسکوشیا، کانادا",
+    "66f459abccff8940b13f475209bc003b47c4afa922379671c4d04300a89aeb44": "مدرسهٔ عالی کسب‌وکار فرانسوی‌زبان در مونترآل، کانادا",
+    "6e77961cbaee4c1e8ebb6e8834e4f3589b306f3f09281819c3dedf96bd2ff44c": "دانشگاهی در تاندر بی و اوریلیا، انتاریو، کانادا",
+    "96c5f280493226c0dd674f2613566a9758890a3480ac4f032b7eae8ba46051c1": "دانشگاه دوزبانه در سادبری بزرگ، انتاریو، کانادا",
+    "6f93bb9f9a8a4d61b98f0b293f0c22518213f15dfee07c2dc05e3597f58de7cc": "دانشگاه پژوهشی دولتی در کبک‌سیتی، کبک، کانادا",
+    "25f6a6ff447c51f06c3d32af840ba7efae62f9526025183664a766e20e7c98f4": "دانشگاه پژوهشی دولتی انگلیسی‌زبان در مونترآل، کبک، کانادا",
+    "8038e6b462ed327e9387f1e152b4b667155a54edbc24c34588dbd2f741d0cc6d": "دانشگاه پژوهشی دولتی در همیلتون، انتاریو، کانادا",
+    "ceb9423ef2141a7476b552d7863b6ebd744cd9af9b12b9e3f161477248b10fd9": "دانشگاه دولتی در سنت جونز، نیوفاندلند، کانادا",
+    "54d865c388c380fd09333b51d2217750cd23ca1c9998460aab225fc716b19850": "دانشگاهی در نیوبرانزویک، کانادا",
+    "8ba3221c86adba301058fb964fb5d558b4a8257b011306836bb7aa6d98e0179d": "دانشگاه کانادایی",
+    "439bc933bd37835fe40a6ff2142864b519601586458136e9c9251f226acfd051": "شاخهٔ پژوهش‌محور مجموعه دانشگاه‌های کبک در کانادا",
+    "47381897d3749285313336aa0a30142330bf534e9b0adddd878e10f1fa7f0c36": "دانشگاهی در کانادا",
+    "66c81687817850f61b02104c1d07eab11a62e78669c8380b4bd94e4ddb1e139b": "دانشگاهی در مونترآل، کانادا",
+    "25f0330b0e4414868dc41e7a964374badc44b704023403eceb361a0473b38903": "دانشگاهی در کینگستون، انتاریو، کانادا",
+    "432c75706e494b518e84e3891a7ceeab95a284e1965dbf83edd466362e98328b": "دانشگاه دولتی در کولوود، بریتیش کلمبیا، کانادا",
+    "6d968a350cbe05e29f0e7e22b8b4fead059eb63fabea9b8ae4b5f1bc0904acd9": "دانشگاهی در هالیفاکس، نوا اسکوشیا، کانادا",
+    "44273c5e238e853b16bb5ab4f6c979194361b440794f3f1e41016ac8778cd884": "دانشگاه پژوهشی دولتی در ونکوور بزرگ، بریتیش کلمبیا، کانادا",
+    "a57ee1bb2ac0b6e9c57a815717741d9c0fa575b71d3545a57a5c0d990dd4f156": "دانشگاهی در آنتیگونیش، نوا اسکوشیا، کانادا",
+    "8a3ced1dbc1e00c0a857fa92ec378d7a2c6b1e8f1956fc1d0da3e439bf6882a7": "دانشگاهی در جنوب بریتیش کلمبیا، کانادا",
+    "2be24861549e0ce2e8feca170939bb233fbfa7cc5cd29f226d56fcef20f79ff4": "دانشگاه پژوهشی دولتی در تورنتو، انتاریو، کانادا",
+    "02bbc3bfde31c48d48abad297c4ad09a625e2c22446f22ced6a9ed5aef65ce34": "دانشگاه دولتی در انتاریو، کانادا",
+    "417426f7fca7cb98851accd52192b6cd1f8c7ad78ff6290404783c8902397b6a": "دانشگاه خصوصی مسیحی در کانادا",
+    "9bc26fc212ff075246bff634fc3864c3629122b55e618fc892657990cc96edab": "دانشگاه پژوهشی دولتی در ادمونتون، آلبرتا، کانادا",
+    "df10fd333d8c9e8c798b13ebb46ce427ebea4e7b4c1d4f393302fc1921ee0f8a": "دانشگاه پژوهشی دولتی در بریتیش کلمبیا، کانادا",
+    "ed12933543f1f2bb4c3e68b22d1e1fcc976d12b6e5a92849b23e4b16990561cd": "دانشگاه پژوهشی دولتی در کلگری، آلبرتا، کانادا",
+    "0d05367a06e00284ca561e19b1bf4dfde4d64968419445e67b9d6afb0f094de8": "دانشگاهی در انتاریو، کانادا",
+    "d65afeab4fbc10328579120877afdcbe5d3ac75ae484a5ffc0c6d7f0470c41fb": "دانشگاه پژوهشی دولتی در وینیپگ، منیتوبا، کانادا",
+    "dff92c4bfd7591a1268f3b69bed0179b7258afa9de6752fb189cc861552f5ab7": "دانشگاه پژوهشی دولتی در اتاوا، انتاریو، کانادا",
+    "682881fc75716d9b2552d507548ecfafeca1c2707ba53c70bfbfce76470d1e4f": "دانشگاهی در جزیرهٔ پرنس ادوارد، کانادا",
+    "5ce4b1439cfabba20e10c6bd82bad79ead6d4239de3a22eecfce72d5740f9d51": "دانشگاه دولتی در رجاینا، ساسکاچوان، کانادا",
+    "3786da337d780f0fedc4f533746db79dcfa66d7b071bab4de6aafe4d5ce1d085": "دانشگاه دولتی در ساسکاتون، ساسکاچوان، کانادا",
+    "f35152bbd4869d1e5baa93ff7c4e63de804f8f40160627db3e6fca191f397b65": "دانشگاهی در شربروک، کبک، کانادا",
+    "9bbfdffd19cb642fdad801955b7de2d73bf477e1d992dd5cbf03a2822fcfba56": "دانشگاه پژوهشی دولتی در انتاریو، کانادا",
+    "169dc93d1226d867a238ce80b82737adb053478a3c85472a8b723a683bed1282": "دانشگاهی در ویکتوریا، بریتیش کلمبیا، کانادا",
+    "3fa115d0d23ab0baa1f76af23d05de1cca27912edb33cacd5fa2e731d9f90b3a": "دانشگاه پژوهشی دولتی در واترلو، انتاریو، کانادا",
+    "a472bba079062f187d4df4c5deac3ffecd7fcd23ee71dcf383056c03baa0c3cb": "دانشگاه پژوهشی دولتی در لندن، انتاریو، کانادا",
+    "4ae8c31b851f5d8e412b98d089b01761829da0cef18d91afbc25eae6e82db97d": "دانشگاهی در ویندزور، انتاریو، کانادا",
+    "99eef49de34b9f96013ea8b12bd344c5e18d8c91d3c6e35de5265521a67daa93": "دانشگاهی در وینیپگ، منیتوبا، کانادا",
+    "2e683fc51ee043396c86f164a028ba9d0d0b8334f374862d406ad11d1659b055": "دانشگاه دولتی در بریتیش کلمبیا، کانادا",
+    "52105d2d79e6a32a4c7fb9163e35974c51e7c091663e1c1174f31a214f021ed5": "دانشگاه آموزش از راه دور در کبک، کانادا",
+    "a56cb92971dd07b1df963e55ff1c5974e8c6e9cfad9ae2e1a723ff4898f432cc": "دانشگاه دولتی در کبک، کانادا",
+    "74d74926d08fbd6458d6938154cad9c729a69f9a6744a11feeaa447b8beb7a7c": "دانشگاهی در گتینو، کبک، کانادا",
+    "946a38050bd0f9570a3a6d7f96c7273a249621a40efce26980256aebd79524d3": "دانشگاه کانادایی",
+    "2522fd8f4da40f15d0d6d490b9793f353630ad4ef01e27feb00273cc6270f4e8": "دانشگاهی مستقر در مونترآل، کبک، کانادا",
+    "abcacdf0aa16caf0bdfe7f9dbe8680b41284b4b369ce798b8e934019e2a1b10c": "دانشگاهی در تروا-ریویر، کبک، کانادا",
+    "0d9b5247e3715a29045969657a27b0f2e381c3da8e9a00931fdb2cd09d7d01e9": "دانشگاه دولتی کانادایی در جزیرهٔ ونکوور، بریتیش کلمبیا",
+    "4d3417c72512ad78e83baf0753c251add6e04e5c033391ac99dc55004edb704c": "دانشگاه دولتی در واترلو، انتاریو، کانادا",
+    "6e37b1394c160f43fdb09e3db59d84c95cea50d786779a8ea0fc858d1d26d5a4": "شهریهٔ داخلی (بومی)، سالانه",
+    "7caca5c614f570f6380e211575f92d0cf06fd51e12ad0e751a1a84c08f5c0842": "دانشکدهٔ مهندسی و فناوری در کبک، کانادا",
+    "6e30de11b06acba68ebcca32c10da16064ce91f3d58a1e3fe518d2b8d8b281df": "مؤسسهٔ آموزش عالی در کانادا",
+    "a56897fe8845a17671a944b0d0e9c161b494648e2667e950bca709d51a10759b": "دانشگاهی در بیله‌فلد، آلمان",
+    "69c960cb24dc11e21604148f410424e2f987782a62ab3880250dfa20334a6095": "تنها دانشگاه کاتولیک در کشورهای آلمانی‌زبان",
+    "42b7374a2582cb4fcacccec645a86ccd55bc9e562b6148a5e1d75cea1e73e12f": "دانشگاه دولتی در کمنیتس، آلمان",
+    "a0376396cd5d6f8fd780b02c2c603e0e1791d69421ca8bb5f494e459b1dba4ba": "دانشگاه آلمانی",
+    "b2cf3b629012b12e57415c1500d2f45021ddba574115d9954e9e7dbdd8cf2f13": "دانشگاه خصوصی در آلمان",
+    "4fc6192733c6369bf216086e3e079b4a0bfd8a3467e8dab406b888d495e54db8": "مدرسهٔ عالی کسب‌وکار و مدیریت",
+    "f69a0b1b0322c6595c07c495b4c0c1e34ee9a8e62b5cc43e12d4cbb316683c04": "دانشگاه پژوهشی دولتی متمرکز بر آموزش از راه دور در هاگن، آلمان",
+    "e413b00ec3f0ab3262ce65a7ae329490d1753237eb14da9de00cadf6ec19efd7": "دانشگاهی در شهر کلن، آلمان",
+    "bed11af6a98c2c61d34ca2b04d3db5f25faeaa581e7c94bc4c30c27556553a8a": "مدرسهٔ عالی ملی تحصیلات تکمیلی",
+    "02379b9d9e97ddcd80b0ff833bc653402e10d5470800174f01ba54439634dcdb": "دانشگاهی در فرانکفورت، آلمان",
+    "7a4bb3dbb1a5e2e09806674a45d63e39aa35ae12af423d27fdb9c2d56b5106dd": "دانشگاهی در آلمان",
+    "6d79328ed6e70e0cde7f8e3d20b9ba98b12f42bd2b05f30653e8cb6bf82db5cc": "دانشگاه نیروهای مسلح آلمان در هامبورگ",
+    "ab50804778f1661306067d9f9a4d9d746d8fa46c294402e5071dae82546e7b8f": "دانشگاه دولتی در ماینتس، آلمان",
+    "c287888d577644d4eda2d6ba89539c9bc437da91ec95ca1232faf3844d5616a5": "دانشگاه دولتی در مونیخ، آلمان",
+    "f08e806119219b4ad31879016ba287cdfa9bb5df5e1f1c9b61e2fef8bf70c6a8": "دانشگاه دولتی در هانوفر، آلمان",
+    "011daeae99714e3f0556f0a57308fb766787349d65701476135f0bd5a751bdaf": "دانشگاهی در لایپزیگ، زاکسن، آلمان (تأسیس ۱۴۰۹)",
+    "6efd50059bab72a076438d0b0805aa00f970dd4aa0f04a41a8e60c783a00f4a9": "دانشگاه دولتی در لونبورگ، نیدرزاکسن، آلمان",
+    "8b0cf5c3e283880ad1970f2acf9cac856d3c6b5c66d7e28753c649149d26b8c8": "دانشگاهی در شهرهای هاله و ویتنبرگ، آلمان",
+    "1419aa7a20b2eadd0e78938e9047c4636d39f123619cd17c138b5b9a369be6c9": "دانشگاهی در شهر اسنابروک، نیدرزاکسن، آلمان",
+    "5796223bf3975d46c1df3cb0b8af60c0f5a0d44cc048446b3d6b65a487e99f9b": "دانشگاه دولتی در ایالت زارلاند، آلمان",
+    "ef9c1eeacae8306683a5c34fc8ff97872e8191904745fc688703f0d4a5aeb4c5": "دانشگاهی در دورتموند، آلمان",
+    "ab8bb37bb4249604eec44f0e9d0cc00ae520b3ca3b7789fd78ecf440935cdbf2": "دانشگاه دولتی در آلمان",
+    "f87dd1f30ba77d9066b73c17732c3635f1de560901b3c84134113a3ed9dbaf25": "دانشگاهی در ایالت بایرن، آلمان",
+    "3b5f923c93e7de3f1213b902c7ff72a5b7b25b1b996aca81b4afa683c1c29078": "دانشگاه دولتی در ایالت تورینگن، آلمان",
+    "2d0847071e8a1784c0344e6494cc7be394cb1375d4468e44fcefde65ca641b2d": "دانشگاه دولتی در گیسن، هسن، آلمان",
+    "bf5a29539fd42e1a927d5590e456ccde14694fcfeb6fc00c88d1751049683aa7": "دانشگاهی در شهر ینا، تورینگن، آلمان",
+    "0157a035278cb3e4e167e1763b931a5adce1b1d27306e152ec666320d3ca456b": "دانشگاه فنی در کایزرسلاوترن و لانداو، آلمان",
+    "967a8b6b82a407a8718d3a7f8e24ed0aa7c04ed8af13fbaa0bd05d49162e5073": "دانشگاه کاسل در ایالت هسن، آلمان",
+    "8baade5280e8911f7cb8202adbff0a939252bf7771f381e2fd44e38c09e5da2f": "دانشگاهی در کوبلنتس، آلمان",
+    "9c908638c7678e069665fd0462e3b1e063150ebbabe316cf4610beae2a4212ff": "دانشگاهی در کنستانتس، آلمان",
+    "8ca721511dfa4354a9e6d129c7963f1fba5856ddf43de0f9a3c0f31365702370": "دانشگاهی در ایالت نوردراین-وستفالن، آلمان",
+    "1e491f956b4b37c0475fb044848f67104305d0d1efda492687e5e4c9350d8b66": "دانشگاهی در پاساو، بایرن، آلمان",
+    "35158f8b52dff486fbd510367b5443290d7db56f49f100b1b42b962b262f2942": "دانشگاهی در شهر پوتسدام، آلمان",
+    "75b43182ca7f061f55fcaeb4b8db74eb2c381bc3df5759a90ab2c1637fcd82f8": "دانشگاهی در بایرن، آلمان",
+    "c157f4e20aedf1e8d776bfa168547f5e434cabaef35b068bd472a4470a87f1c7": "دانشگاه جدید فناوری نورنبرگ، آلمان",
+    "317ff880673fdd7c1c767a82f8b4d55387716e0758b164bfe28e9a3c421c1ce3": "دانشگاه پژوهشی دولتی در توبینگن، آلمان",
+    "df0d27337c5cd75ca468b43dd640e0e7b294501cdcfd701c35f6a883ee8fd97a": "دانشگاه پژوهشی در شمال غرب آلمان",
+    "00c83a8fe2425d07df019405d3e14a455e2ca7031c9a77880aeb2af295ef83df": "مؤسسهٔ آموزش عالی و پژوهشی تخصصی دامپزشکی در هانوفر",
+    "9acc17e154a2b1b7cde0a0a874b7714889cccb2e5bff9285fb6b435080cb1ba1": "دانشگاه ملی نیروهای مسلح آلمان در مونیخ",
+    "c5009b44e3e106c2a654446a356c1ac769604dc8fdcdb6899192f82c9e9caee0": "دانشگاه خصوصی در بادن-وورتمبرگ، آلمان",
+    "ec12e1011b33a4465c0804555c5aa7fe6a0eb0bb3040942251e6b3bd3767f75d": "دانشگاه خصوصی در میلان، ایتالیا",
+    "4de66392a83d047d5fa6e308ecd077616b22c558c9a0da33f5eb54e955560a53": "دانشگاه دولتی در ونیز، ایتالیا",
+    "7bd499be95a5c90e25acdafd408629f56e1cfbc6291b1fb2dc6184547d310d52": "دانشگاه کاتولیک در ایتالیا",
+    "03d5aab234e5145fb15a88f1121f369674de69627841dd52e2f8630410d0f8b4": "دانشگاه ایتالیایی",
+    "2dd79513b2cc36a4b00316e227983d2402dd1bf0af75727016ca0bb630e48c43": "دانشگاهی مستقر در کیتی و پسکارا، ایتالیا",
+    "a4110a0110751acade059be53ab4082bf42c1a83383cbe14c9cf28754d2c284b": "مؤسسهٔ بین‌المللی تحصیلات تکمیلی و پسادکتری علوم اجتماعی تأسیس‌شده توسط کشورهای عضو اتحادیهٔ اروپا",
+    "61d7fdd41d57caa59bae9296e437ccde051fe8354ce3fba79c259863d4265d54": "دانشگاه خصوصی ایتالیایی تخصصی علوم پزشکی",
+    "e821df9e5813ac1ab9bd278d61c594796b1861b305ec4a6c273cf584865799e7": "دانشگاه تخصصی زبان و ارتباطات در میلان، ایتالیا",
+    "92a20ee89e16a3b3b91f7aaaf0197e0c3974c994fc6a84e787410b5f44835fdc": "مؤسسهٔ بین‌المللی آموزش و پژوهش در تریسته، ایتالیا",
+    "45b1fad36ceb03f7991ca6f204ba55c03f9fc646578d6301daafdd9cec86af13": "دانشگاه خصوصی در ایتالیا",
+    "bc5f74d119713d5910cf3559d78a72c56c42a21235c30dbbe12371504acecbd3": "دانشگاه خصوصی کاتولیک در رم، ایتالیا",
+    "225d0787630f4234849ab2dbf858e88ddf51850238e85341c9af3e1c1ab54234": "دانشگاهی در ایتالیا",
+    "bf5d83231f9c3e638e33a875991dabfa635a0197f3ce5b8e3111eb260fbeaeb4": "دانشگاه خصوصی مستقل در رم، ایتالیا",
+    "802ca8823d44d92719800831972ed54d21d00b89b9028955fd03fdee823f2e0f": "دانشگاهی در رجو کالابریا، ایتالیا",
+    "502d2c10603b7f8788678be7b06bcf382063d900979513fa41a130a5d7cb9243": "دانشگاهی در ایتالیا",
+    "fd5deb051915c944a14d421a93e5c606a2d4aec4625ee19b483b1b0bdc8e241d": "دانشگاه فنی در میلان، ایتالیا",
+    "b03bced52d575b0d801ea23dde6f3021a3573c57978f6c412c0ba91eddc4fabf": "دانشگاه فنی در تورین، ایتالیا",
+    "ff5ffbc14ccc075f5134e0a82d1c1fdfdf96d57990350992f9bdc8b19a0b50cf": "دانشگاه ایتالیایی تأسیس‌شده در رم در سال ۱۳۰۳",
+    "ae1603f8fc29b28f451ce5b06faeacf02f10b776da1ed8a9fd851923747f1127": "مؤسسهٔ آموزش عالی دولتی در ایتالیا",
+    "a5159bfb5886f655d06c409b046b48fbb912754955a7faf51acd21370e41ff18": "دانشگاهی در ناپل، ایتالیا",
+    "5519050c4c5b9da975651087a85ec97a1321c0808a31765bd2666d65f199ec20": "دانشگاه خصوصی در کاستلانزا، ایتالیا",
+    "5c459f7f325de928a8a438272ee6d7fc30081c95ff54566aa8b4149878e87b8b": "دانشگاه پژوهشی دولتی ایتالیا",
+    "8567fa972c98e7fb4d80c7eaa6ff1c2c8c5afc1d2660838fec66b8daef4c6009": "دانشگاهی در بولونیا، ایتالیا",
+    "dcc57819a52a7a025c0852bb58f5004822421bb492ec57a2dcb8e4016704cf0b": "دانشگاه پژوهشی پردیس‌محور در رنده، کالابریا، ایتالیا",
+    "b4805902a276fef76bf1a6b0aaaeb967e56427f35fa0b0e685e82baefe89673c": "دانشگاهی در آلساندریا، نوارا و ورچلی، ایتالیا",
+    "148d87be082c96d5cc522d5315af8d00c2e845a981e64a78d42bdb36a7832a70": "دانشگاهی در فرارا، ایتالیا",
+    "441ce13dcb33d4af5ba160196e85ea52520bc5daacba99c2a8b7b2ebd5300dc4": "دانشگاهی در جنوا، ایتالیا",
+    "0005923126f42a8a7c354312982d0d2854eae98fca2565a6283d67309ffa7757": "دانشگاهی در ارزه و کومو، ایتالیا",
+    "9d5c709f1689e9c43fb3cab6426d06a0c03f22d75387658dd4cf7f842cab0ce1": "دانشگاه دولتی در مسینا، ایتالیا (تأسیس ۱۵۴۸)",
+    "957502d80e46b9799823479b64432a96daff6657d5040509ccb5382066aa8764": "دانشگاهی در میلان، ایتالیا",
+    "d6f4f1493a82e9680cab7d752f08593254a0ad028cc89c110682a2b69f77608d": "دانشگاه دولتی در میلان، ایتالیا",
+    "5d6025f6d8d19472fb71b21fe46c2193db7641745670c4b4ca91a2337128bbe7": "دانشگاهی در ناپل، ایتالیا",
+    "ecdb25f4a692126dd19fbd23bc67aeabe266dce3b932a6b628d46603d400f644": "دانشگاه دولتی ایتالیا",
+    "4d7278e3354f4723fcbcc14c953de4a25aeee084b20cd990d23415f557a12cee": "دانشگاه پژوهشی دولتی در پیزا، ایتالیا",
+    "6a6a0ac33bafb4055c509a8912c379aee305ad2221849ec9f4665078952c88c5": "دانشگاهی در ساساری، ایتالیا",
+    "d792063abc2d0a344203b42bc4f3ae6848736114490dcdf2eaacaae024bfe409": "دانشگاه دولتی در تریسته، ایتالیا",
+    "f77756229723cbe9d6a0c0c92e0adae6cc9b9cc36c48415e9ccdcab7c0509869": "دانشگاهی در تورین، ایتالیا",
+    "f1215e46d3ca3f69348c41225cb31c6b917e2d70604e67bd6bd894b735513548": "دانشگاهی در ویتربو، لاتسیو، ایتالیا",
+    "9907c053695556ab8027e52a6347ce9fe6a23f88eef26f23bab1764fb60100ae": "دانشگاهی در پروجا، ایتالیا",
+    "d3841de3fee44287df7529cd6d3fd9e0438db6916549870607abf77bd6435165": "دانشگاهی در هلند"
   }
 }

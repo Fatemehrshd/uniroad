@@ -19,13 +19,12 @@
     "db:seed": "node --env-file=.env --import tsx scripts/seed.ts",
     "db:import": "node --env-file=.env --import tsx scripts/import-data.ts",
     "db:verify": "node --env-file=.env --import tsx scripts/verify-record.ts",
+    "db:sync": "node --use-system-ca --env-file=.env --import tsx scripts/sync-sources.ts",
     "db:embed": "node --env-file=.env --import tsx scripts/embed.ts",
     "chat:eval": "node --env-file=.env --import tsx scripts/eval-chat.ts",
     "photos:fetch": "node scripts/fetch-commons-photos.mjs"
   },
   "dependencies": {
-    "@ai-sdk/google": "^4.0.96",
-    "ai": "^7.0.141",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",

@@ -43,6 +43,8 @@ const IMAGES_DIR = path.join(process.cwd(), "public", "images", "universities");
 const COUNTRY_NAMES_EN: Record<string, { slug: string; nameEn: string }> = {
   NL: { slug: "netherlands", nameEn: "Netherlands" },
   DE: { slug: "germany", nameEn: "Germany" },
+  CA: { slug: "canada", nameEn: "Canada" },
+  IT: { slug: "italy", nameEn: "Italy" },
 };
 
 const url = process.env.DIRECT_URL ?? process.env.DATABASE_URL;
@@ -366,9 +368,8 @@ async function main() {
           audience: cost.audience,
           category: cost.category,
           labelEn: cost.label_en,
-          // §4 Q5: a cost label is a dictionary entry (category + period), not translated prose, so
-          // both languages come from the same place and can never disagree about what a row is.
-          labelFa: COST_LABELS_FA[cost.category] ?? cost.label_en,
+          // §4 Q5: a cost label is a dictionary entry (per-label or category), never machine guesswork.
+          labelFa: persian.translations[sha256(cost.label_en)] ?? COST_LABELS_FA[cost.category] ?? cost.label_en,
           amount: cost.amount.toFixed(2),
           currency: cost.currency,
           period: cost.period,
@@ -383,18 +384,18 @@ async function main() {
       }
 
       for (const [index, rule] of university.admission.entries()) {
+        const admHash = sha256(rule.description_en);
+        const translatedAdm = persian.translations[admHash];
         await tx.insert(schema.admissionRequirements).values({
           universityId,
           audience: rule.audience,
           degreeLevel: rule.degree_level,
           titleEn: rule.title_en,
           titleFa: ADMISSION_TITLES_FA[rule.title_en] ?? rule.title_en,
-          // A language requirement is data, not prose: `IELTS 6.5` is copied into both languages
-          // unchanged, so there is nothing here to translate and nothing to get wrong.
           descriptionEn: rule.description_en,
-          descriptionFa: rule.description_en,
-          textTranslated: false,
-          translatedFromHash: null,
+          descriptionFa: translatedAdm ?? rule.description_en,
+          textTranslated: Boolean(translatedAdm),
+          translatedFromHash: translatedAdm ? admHash : null,
           isRequired: rule.is_required,
           minGpa: rule.min_gpa === null ? null : rule.min_gpa.toFixed(2),
           languageTest: rule.language_test,
@@ -478,9 +479,11 @@ async function main() {
             set: {
               title: source.title,
               publisher: nameByQid.get(source.qid) ?? null,
+              language: source.language,
               textContent: source.text,
               contentHash: source.content_hash,
               fetchedAt: new Date(source.fetched_at),
+              isActive: true,
             },
           });
         counts.sources += 1;
@@ -569,6 +572,10 @@ const COST_LABELS_FA: Record<string, string> = {
 /** Persian titles for the admission rows this phase can source. */
 const ADMISSION_TITLES_FA: Record<string, string> = {
   "English language requirement": "شرط زبان انگلیسی",
+  "Academic qualification": "صلاحیت تحصیلی",
+  "Prior education": "تحصیلات پیشین",
+  "Dutch proficiency": "تسلط به زبان هلندی",
+  "Admissions test & experience": "آزمون ورودی و سابقهٔ کاری",
 };
 
 await main().catch((error) => {

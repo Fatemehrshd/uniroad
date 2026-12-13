@@ -7,11 +7,11 @@ international students). Users can compare and save universities (browser-only f
 AI assistant about one university (refunds, insurance, fees, visas). The UI is bilingual: English (LTR)
 and Persian (RTL).
 
-**MVP scope:** 1–2 countries, ~30 universities, 3–5 fields. No login, no payments, no mobile app.
+**MVP scope:** 4 countries (NL, DE, CA, IT), Master+PhD research universities (~247 institutions), 3–5 fields, Bachelor/Master/PhD levels, official website sync & RAG chatbot. No login, no payments, no mobile app.
 
 ## Stack (do not add more without asking)
 Next.js + TypeScript + Tailwind + shadcn/ui · next-intl (fa/en + RTL) · Zod · Drizzle ORM ·
-PostgreSQL + pgvector (local Docker in development, see `docker-compose.yml`) · Vercel AI SDK (chatbot) ·
+PostgreSQL + pgvector (local Docker in development, see `docker-compose.yml`) · OpenAI-compatible AI client (chatbot & embeddings) ·
 Python only for the data pipeline. One modular monolith with clean folders. No microservices, no Redis, no
 MinIO. Free tiers only.
 

@@ -1,6 +1,19 @@
 # Uniroad — progress log
 
-Updated: 2026-10-16 · Current phase: **Phase 3 complete — the assistant is live and grounded** · Branch: `phase-3-chat`
+Updated: 2026-12-13 · Current state: **4-country expansion (NL/DE/CA/IT), PhD support, official-site sync, & 1,039-page RAG corpus imported** · Branch: `phase-4-extras`
+
+## Latest update (2026-12-13 — 4-country Master+PhD coverage, live official sync & RAG corpus)
+
+- **4-country research university dataset (`247` universities):** expanded coverage across Netherlands (`16`), Germany (`88`), Canada (`63`), and Italy (`80`) — filtered strictly to Master+PhD research universities (excluding applied sciences/FH/HBO/colleges) while retaining `bachelor`, `master`, and `phd` programmes (`1,138` total programmes: `215` PhD, `570` Master, `353` Bachelor), `137` costs (including `CAD`), `92` admission rules, `92` upcoming deadlines, `28` QS 2027 rankings, and `191` licensed Wikimedia Commons photos (credits in `src/lib/db/commons-photos.ts`).
+- **Official website corpus for RAG & direct Sync:** crawled `1,039` live official university website pages into `data/raw/sources.json` and Postgres `sources` (`db:embed -- --dry-run` verified `1,039` pages -> `17,866` chunks ready for embedding once `.env` AI keys are populated). Added direct website re-sync (`src/lib/db/sync.ts`, `POST /api/admin/universities/[slug]/sync`, Admin UI Sync button, and `npm run db:sync`) with SSRF guard, system-CA TLS fallback, and SHA-256 change detection.
+- **Languages & UI:** added `CAD` currency and French (`fr`) / Italian (`it`) programme language support across `src/lib/format.ts`, filters, cards, and `src/messages/{en,fa}.json`; added `CA`/`IT` and `247` Persian university/city names + summary translations to `data/staged/persian.json`.
+- **Database import:** `npm run db:import` ran twice consecutively against local Docker Postgres (`127.0.0.1:5433`) with identical digest `6b7d8c6c27fd629cd96da3c67ff2f1fa5a31a3a6ee30763532b3eb67530b7073`.
+
+## Earlier update (2026-12-13 — MVP hardening & 30-university NL+DE baseline)
+
+- **Codebase fixes completed:** fixed past-deadline selection (`pickNextDeadline`), reset `verified` + added MVP `DELETE /api/admin/universities/[slug]/verify` unverify endpoint/UI, enforced `sources.is_active` in retrieval/embedding, batched multi-query embeddings + added conversational context queries, hardened rate-limit IP extraction (`cf-connecting-ip`/`x-vercel-forwarded-for`/`x-real-ip` before `x-forwarded-for`), sanitized chat error responses, removed fabricated `EUR`/`year` compare/query fallbacks, improved `pipeline/extract.py` event/navigation filtering & `FIELD_KEYWORDS`, chunked `/saved` slugs >24, switched pgvector ordering to `asc(distance)` for HNSW index usage, deferred `sources` stream event until non-refusal answer, added signed expiry + login rate limiting to admin sessions, removed unused Vercel AI SDK packages, and restored explicit `notFound()` + `connection()` handling in `/universities/[slug]`.
+- **Full 30-university dataset integrated (`15 NL + 15 DE`):** updated `data/staged/universities.json` (409 programmes, 132 costs, 88 admission rules, 72 upcoming 2027/2028 deadlines, 28 QS 2027 rankings, 53 licensed Wikimedia Commons photos), normalized all 30 official `https://` `website_url`s, populated `institution_type` + `description_en`/`description_fa` + `city_fa` across all rows, and updated `data/staged/persian.json` + `scripts/import-data.ts` (`ADMISSION_TITLES_FA`).
+- **Database import:** `npm run db:import` ran twice consecutively against local Docker Postgres with identical digest `51e593ee9d1b891687ce95cd40e993aa9811076f68a052a633cf273f9b03118a`.
 
 ## Local database (changed 2026-10-13)
 

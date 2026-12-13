@@ -1,5 +1,6 @@
-import { and, desc, eq, isNotNull, sql } from "drizzle-orm";
-import { embedQuestion } from "./embed";
+import { and, asc, eq, isNotNull, sql } from "drizzle-orm";
+import { embedQuestions } from "./embed";
+import type { PromptMessage } from "./prompt";
 import { getDb } from "@/lib/db";
 import { docChunks, sources, universities } from "@/lib/db/schema";
 
@@ -208,36 +209,59 @@ export function mergeChunks(lists: RetrievedChunk[][], limit = RETRIEVAL_TOP_K):
   return merged.sort((a, b) => b.similarity - a.similarity).slice(0, limit);
 }
 
-/** One search per clause of the question, in parallel, unfiltered. */
+/**
+ * Expands a short follow-up question with the previous user question so retrieval keeps the
+ * conversation's topic (e.g. "And for master's?" after "What is the CS tuition?"), while keeping the
+ * standalone question first and staying within `MAX_SUB_QUERIES` in a single batch embedding call.
+ */
+export function conversationSearchQueries(messages: PromptMessage[]): string[] {
+  const userMessages = messages
+    .filter((message) => message.role === "user")
+    .map((message) => message.content.replace(/\s+/g, " ").trim())
+    .filter((content) => content.length > 0);
+  const current = userMessages.at(-1);
+  if (!current) return [];
+
+  const queries = searchQueries(current);
+  const previous = userMessages.at(-2);
+  if (!previous) return queries;
+
+  const contentWords = current.match(CONTENT_WORD) ?? [];
+  const looksLikeFollowUp = contentWords.length <= 4 || current.length < 60;
+  if (!looksLikeFollowUp || queries.length >= MAX_SUB_QUERIES) return queries;
+
+  const combined = `${trimClause(previous)} — ${current}`;
+  if (!queries.some((query) => query.toLowerCase() === combined.toLowerCase())) {
+    return [...queries, combined].slice(0, MAX_SUB_QUERIES);
+  }
+  return queries;
+}
+
+/** One search per query string, embedded in a single batch request, unfiltered. */
 export async function searchEach(
   universityId: string,
-  question: string,
+  questionOrMessages: string | PromptMessage[],
 ): Promise<RetrievedChunk[][]> {
-  const queries = searchQueries(question);
+  const queries =
+    typeof questionOrMessages === "string"
+      ? searchQueries(questionOrMessages)
+      : conversationSearchQueries(questionOrMessages);
   if (queries.length === 0) return [];
-  return Promise.all(queries.map((query) => searchChunks(universityId, query)));
+  const embeddings = await embedQuestions(queries);
+  return Promise.all(
+    embeddings.map((embedding) => searchChunksByVector(universityId, embedding)),
+  );
 }
 
 /**
- * The chunks closest to `question`, from `universityId`'s pages only, with their scores.
- *
- * The unfiltered result: the top `RETRIEVAL_TOP_K` whatever they score. `retrieve` is this plus the
- * floor, and the split exists so the floor can be *measured* — `npm run chat:eval` needs the raw
- * similarity of a question the corpus cannot answer in order to know where the floor belongs.
- *
- * The question is embedded as a **query**, against pages embedded as **documents**: every model this
- * project has measured retrieves worse when both sides are embedded the same way, and the pair lives
- * in `embed.ts`'s `convention()`.
+ * The chunks closest to `embedding`, from `universityId`'s active pages only, with their scores.
+ * Orders by cosine distance ascending (`<=>`) so pgvector can use the HNSW index.
  */
-export async function searchChunks(
+async function searchChunksByVector(
   universityId: string,
-  question: string,
+  embedding: number[],
 ): Promise<RetrievedChunk[]> {
-  const embedding = await embedQuestion(question);
-
   const db = getDb();
-  // `<=>` is pgvector's cosine *distance*; similarity is its complement, so ordering by the distance
-  // ascending and by the similarity descending are the same order — this spells out the one we store.
   const distance = sql<number>`${docChunks.embedding} <=> ${JSON.stringify(embedding)}::vector`;
   const similarity = sql<number>`(1 - (${distance}))::float8`;
 
@@ -253,9 +277,31 @@ export async function searchChunks(
     })
     .from(docChunks)
     .innerJoin(sources, eq(sources.id, docChunks.sourceId))
-    .where(and(eq(docChunks.universityId, universityId), isNotNull(docChunks.embedding)))
-    .orderBy(desc(similarity))
+    .where(
+      and(
+        eq(docChunks.universityId, universityId),
+        eq(sources.isActive, true),
+        isNotNull(docChunks.embedding),
+      ),
+    )
+    .orderBy(asc(distance))
     .limit(RETRIEVAL_TOP_K);
+}
+
+/**
+ * The chunks closest to `question`, from `universityId`'s active pages only, with their scores.
+ *
+ * The unfiltered result: the top `RETRIEVAL_TOP_K` whatever they score. `retrieve` is this plus the
+ * floor, and the split exists so the floor can be *measured* — `npm run chat:eval` needs the raw
+ * similarity of a question the corpus cannot answer in order to know where the floor belongs.
+ */
+export async function searchChunks(
+  universityId: string,
+  question: string,
+): Promise<RetrievedChunk[]> {
+  const [embedding] = await embedQuestions([question]);
+  if (!embedding) return [];
+  return searchChunksByVector(universityId, embedding);
 }
 
 /**
@@ -267,9 +313,9 @@ export async function searchChunks(
  */
 export async function retrieve(
   universityId: string,
-  question: string,
+  questionOrMessages: string | PromptMessage[],
   floor: number = SIMILARITY_FLOOR,
 ): Promise<RetrievedChunk[]> {
-  const lists = await searchEach(universityId, question);
+  const lists = await searchEach(universityId, questionOrMessages);
   return mergeChunks(lists.map((list) => list.filter((chunk) => passesFloor(chunk.similarity, floor))));
 }

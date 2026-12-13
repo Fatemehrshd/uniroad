@@ -142,8 +142,8 @@ export function buildCompareRows(
       key: "applicationFee",
       title: labels.applicationFee,
       value:
-        fee && fee.amount !== null
-          ? formatAmount(fee.amount, fee.currency ?? "EUR", locale)
+        fee && fee.amount !== null && fee.currency !== null
+          ? formatAmount(fee.amount, fee.currency, locale)
           : null,
       sourceUrl: fee?.trust.sourceUrl ?? null,
       trust: fee?.trust ?? null,

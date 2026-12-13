@@ -69,7 +69,7 @@
     },
     "places": {
       "title": "A few places to begin",
-      "region": "Europe",
+      "region": "Selected destinations",
       "seeAll": "See all results"
     }
   },
@@ -96,7 +96,9 @@
     "languages": {
       "en": "English",
       "de": "German",
-      "nl": "Dutch"
+      "nl": "Dutch",
+      "fr": "French",
+      "it": "Italian"
     },
     "submit": "Find universities",
     "helper": "Start broad. You can refine your choices next.",
@@ -186,7 +188,16 @@
     },
     "verify": {
       "action": "Verify",
-      "done": "Verified. The page now reads “Last verified” under each block."
+      "unverify": "Unverify",
+      "done": "Verified. The page now reads “Last verified” under each block.",
+      "undone": "Verification cleared. Re-verify after checking the source."
+    },
+    "sync": {
+      "action": "Sync site",
+      "running": "Syncing…",
+      "done": "Synced {pages, number} official pages ({updated, number} updated).",
+      "unchanged": "Official pages checked — no changes detected.",
+      "failed": "Could not reach official pages to sync."
     },
     "edit": {
       "back": "Back to the list",

@@ -69,8 +69,7 @@ export async function POST(request: Request) {
       return apiErrorResponse("NOT_FOUND", "No university with that slug.");
     }
 
-    const question = messages.at(-1)!.content;
-    const chunks = await retrieveContext(university.id, question);
+    const chunks = await retrieveContext(university.id, messages);
 
     const stream = createAnswerStream({
       universityName: university.name,
@@ -94,7 +93,10 @@ export async function POST(request: Request) {
     // side; anything else is ours and is logged without leaking it to the user.
     if (error instanceof UpstreamError) {
       console.error("[chat] upstream:", error.message);
-      return apiErrorResponse("UPSTREAM_ERROR", error.message.slice(0, 300));
+      return apiErrorResponse(
+        "UPSTREAM_ERROR",
+        "The assistant could not answer right now. Please try again.",
+      );
     }
     return handleRouteError(error);
   }

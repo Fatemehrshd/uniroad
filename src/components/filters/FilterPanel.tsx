@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import type { FilterOptions } from "@/lib/db/queries";
 import type { SearchFilters } from "@/lib/filters";
 import { TUITION_BANDS } from "@/lib/filters";
+import { SUPPORTED_LANGUAGES } from "@/lib/format";
 import type { DegreeLevel, Locale } from "@/lib/schemas";
 import { cn } from "@/lib/utils";
 
@@ -160,10 +161,11 @@ export async function FilterPanel({
               className="h-11 w-full rounded-md border border-border bg-surface px-3 text-body text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <option value="">{t("languageAny")}</option>
-              {/* Every language the corpus contains: Dutch programmes were filterable by nothing. */}
-              <option value="en">{t("languages.en")}</option>
-              <option value="de">{t("languages.de")}</option>
-              <option value="nl">{t("languages.nl")}</option>
+              {SUPPORTED_LANGUAGES.map((code) => (
+                <option key={code} value={code}>
+                  {t(`languages.${code}`)}
+                </option>
+              ))}
             </select>
           </fieldset>
 

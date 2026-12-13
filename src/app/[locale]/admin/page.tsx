@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { AdminSignIn } from "@/components/admin/AdminSignIn";
 import { AdminSignOut } from "@/components/admin/AdminSignOut";
+import { AdminSyncButton } from "@/components/admin/AdminSyncButton";
 import { AdminVerifyButton } from "@/components/admin/AdminVerifyButton";
 import { Badge } from "@/components/ui/badge";
 import { adminToken, isAdminRequest } from "@/lib/admin/session";
@@ -94,7 +95,9 @@ export default async function AdminPage({ params }: PageProps<"/[locale]/admin">
                 {t("list.edit")}
               </Link>
 
-              <AdminVerifyButton slug={row.slug} disabled={!row.hasSource} />
+              <AdminSyncButton slug={row.slug} />
+
+              <AdminVerifyButton slug={row.slug} disabled={!row.hasSource} verified={row.verified} />
             </li>
           ))}
         </ul>

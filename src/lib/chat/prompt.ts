@@ -68,7 +68,7 @@ export function buildSystemPrompt({
     "   anything you remember about this or any other university, and do not guess.",
     `2. If the numbered pages do not contain the answer, reply with exactly ${NO_ANSWER_TOKEN} and`,
     "   nothing else — no explanation, no apology, no partial answer.",
-    `3. Write the answer in ${LANGUAGE_NAME[locale]}, even though the pages are in English.`,
+    `3. Write the answer in ${LANGUAGE_NAME[locale]}, even if the pages are in another language (such as English, Dutch, or German).`,
     "4. Copy numbers, dates and currency codes exactly as the pages write them. Never convert a",
     "   currency, never round a figure, never translate a number.",
     "5. Never state a fee, a deadline, a requirement or a language score that is not in the pages.",

@@ -192,4 +192,23 @@ describe("the compare rows", () => {
       "applicationFee",
     ]);
   });
+
+  it("leaves application fee empty when currency is missing instead of inventing EUR", () => {
+    const missingCurrency = detail({
+      costs: [
+        {
+          id: "c1",
+          category: "application_fee",
+          audience: null,
+          label: "Application fee",
+          amount: 100,
+          currency: null,
+          period: "one_time",
+          notes: null,
+          trust: { ...UNI_TRUST, sourceUrl: "https://uni.example/fees" },
+        },
+      ],
+    });
+    expect(row(missingCurrency, "applicationFee").value).toBeNull();
+  });
 });

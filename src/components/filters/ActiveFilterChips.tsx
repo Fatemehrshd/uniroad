@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import type { FilterOptions } from "@/lib/db/queries";
 import { activeFilterCount, buildFilterChips, filtersToSearchString } from "@/lib/filters";
 import type { SearchFilters } from "@/lib/filters";
+import { formatLanguageName } from "@/lib/format";
 import type { Locale } from "@/lib/schemas";
 
 /**
@@ -35,8 +36,7 @@ export async function ActiveFilterChips({
         : band === "lt25000"
           ? t("tuitionLt25000")
           : t("tuitionGt25000"),
-    language: (code) =>
-      code === "en" ? t("languages.en") : code === "de" ? t("languages.de") : code.toUpperCase(),
+    language: (code) => formatLanguageName(code, (key) => t(key)),
   });
 
   if (chips.length === 0) return null;

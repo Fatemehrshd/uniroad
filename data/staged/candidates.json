@@ -1,104 +1,1984 @@
 {
-  "note": "The universities this phase covers, in the order they are staged (phase-2 spec §4 Q2). Fifteen Dutch and fifteen German universities were selected by the data criterion — an official website and English-taught programmes in our four fields — and this file now holds the nineteen whose own pages actually yielded a programme list. The eleven below yielded none and are deferred rather than dropped: their reason is in data/staged/rejects.json, and Q16's rule (replace a university we cannot source) is a decision recorded in docs/progress.md, not taken silently here.",
-  "criterion": "Has an official website on Wikidata (P856) and publishes English-taught bachelor's or master's programmes in computer science, data science, mechanical engineering or business administration. Whether a university can be sourced is settled by the run, and eleven failed it: their catalogues are JavaScript search applications (TU Dresden's SINS, Utrecht, Groningen, Twente, the VU, Tilburg, RWTH, KIT, Freiburg, Göttingen, Bonn, Cologne) rather than pages a stdlib parser can read.",
+  "generated_at": "2026-12-13T12:09:15+00:00",
+  "count": 247,
   "qids": [
-    "Q752663",
-    "Q214341",
-    "Q280824",
-    "Q156598",
-    "Q221653",
-    "Q1547084",
-    "Q1137652",
-    "Q422208",
-    "Q633529",
-    "Q1407397",
-    "Q1516779",
-    "Q157808",
+    "Q337382",
+    "Q754656",
+    "Q923624",
+    "Q3551748",
+    "Q1041737",
+    "Q326342",
+    "Q5159003",
+    "Q579321",
+    "Q273527",
+    "Q1165215",
+    "Q3551432",
+    "Q1067935",
+    "Q201492",
+    "Q632891",
+    "Q1895354",
+    "Q742150",
+    "Q3551457",
+    "Q3152403",
+    "Q2495899",
+    "Q273619",
+    "Q1420038",
+    "Q1813315",
+    "Q2212977",
+    "Q201603",
+    "Q2038889",
+    "Q3551501",
+    "Q611723",
+    "Q3075124",
+    "Q6569551",
+    "Q640694",
+    "Q391028",
+    "Q1067471",
+    "Q795988",
+    "Q1689439",
+    "Q1191833",
+    "Q1112515",
+    "Q1165458",
+    "Q627969",
+    "Q1030305",
+    "Q3104287",
+    "Q1514848",
+    "Q2579532",
+    "Q180865",
+    "Q1458113",
+    "Q1049470",
+    "Q1144262",
+    "Q2065769",
+    "Q472167",
+    "Q2495961",
+    "Q288006",
+    "Q2557355",
+    "Q392189",
+    "Q2077260",
+    "Q2562148",
+    "Q2562289",
+    "Q1634522",
+    "Q170288",
+    "Q919256",
+    "Q7914214",
+    "Q2166701",
+    "Q849751",
+    "Q3577916",
+    "Q3578074",
+    "Q573975",
+    "Q24382",
+    "Q149433",
+    "Q315161",
+    "Q159630",
+    "Q447354",
+    "Q59114",
+    "Q316272",
+    "Q569528",
+    "Q149481",
+    "Q687017",
+    "Q689854",
+    "Q153006",
+    "Q315229",
+    "Q22963",
+    "Q50662",
+    "Q1567759",
+    "Q1060",
     "Q151510",
-    "Q51985",
+    "Q530991",
+    "Q317156",
+    "Q152087",
+    "Q161982",
+    "Q309988",
+    "Q156737",
+    "Q55044",
+    "Q678982",
+    "Q154804",
+    "Q505170",
+    "Q32120",
+    "Q702499",
+    "Q273263",
+    "Q309948",
+    "Q700758",
+    "Q734324",
+    "Q158158",
     "Q310695",
-    "Q122453",
+    "Q685557",
+    "Q157808",
+    "Q51985",
+    "Q129195",
+    "Q702486",
+    "Q835662",
+    "Q616905",
+    "Q707272",
+    "Q702482",
+    "Q152171",
+    "Q500692",
+    "Q54096",
+    "Q696757",
+    "Q317032",
+    "Q702524",
+    "Q40025",
+    "Q506436",
+    "Q153987",
+    "Q317053",
+    "Q165528",
+    "Q152838",
     "Q156725",
+    "Q319333",
+    "Q690912",
+    "Q154561",
+    "Q111020102",
+    "Q833822",
+    "Q113633597",
+    "Q835440",
+    "Q317087",
+    "Q655866",
     "Q317070",
-    "Q40025"
+    "Q155354",
+    "Q168426",
+    "Q597758",
+    "Q679134",
+    "Q704468",
+    "Q153012",
+    "Q574571",
+    "Q159895",
+    "Q504723",
+    "Q122453",
+    "Q56187114",
+    "Q153978",
+    "Q2496174",
+    "Q1607255",
+    "Q447953",
+    "Q161976",
+    "Q283099",
+    "Q316595",
+    "Q191426",
+    "Q959524",
+    "Q1546906",
+    "Q1440288",
+    "Q229022",
+    "Q2261128",
+    "Q1378099",
+    "Q600924",
+    "Q1231433",
+    "Q59386762",
+    "Q727492",
+    "Q1077639",
+    "Q2424299",
+    "Q1481995",
+    "Q1454044",
+    "Q3831607",
+    "Q3833046",
+    "Q1122851",
+    "Q266537",
+    "Q1780716",
+    "Q1632525",
+    "Q3551650",
+    "Q1054324",
+    "Q392904",
+    "Q392897",
+    "Q1084409",
+    "Q209344",
+    "Q672416",
+    "Q3803694",
+    "Q3551499",
+    "Q1031803",
+    "Q3551385",
+    "Q1236136",
+    "Q1084383",
+    "Q45855",
+    "Q131262",
+    "Q1781263",
+    "Q2067315",
+    "Q1752540",
+    "Q676817",
+    "Q3551649",
+    "Q504263",
+    "Q1248821",
+    "Q1235561",
+    "Q955609",
+    "Q820887",
+    "Q617446",
+    "Q593321",
+    "Q1309998",
+    "Q1494671",
+    "Q1742507",
+    "Q1245318",
+    "Q46210",
+    "Q1073674",
+    "Q1243705",
+    "Q1093340",
+    "Q691851",
+    "Q193510",
+    "Q1641504",
+    "Q1758474",
+    "Q219317",
+    "Q748085",
+    "Q645663",
+    "Q1230902",
+    "Q1633215",
+    "Q3551769",
+    "Q532822",
+    "Q1245999",
+    "Q2303527",
+    "Q930528",
+    "Q1751060",
+    "Q499911",
+    "Q1780458",
+    "Q2307935",
+    "Q2119752",
+    "Q2531629",
+    "Q1274578",
+    "Q939801",
+    "Q2297486",
+    "Q779549",
+    "Q3551506",
+    "Q752663",
+    "Q280824",
+    "Q633529",
+    "Q156598",
+    "Q1137652",
+    "Q1516779",
+    "Q1407397",
+    "Q632004",
+    "Q595668",
+    "Q214341",
+    "Q850730",
+    "Q1711630",
+    "Q1547084",
+    "Q221653",
+    "Q1065414",
+    "Q422208"
   ],
-  "deferred": [
+  "institutions": [
     {
-      "qid": "Q850730",
-      "name_en": "University of Groningen",
-      "reason": "no programme list reachable"
+      "qid": "Q337382",
+      "country_code": "CA",
+      "name_en": "Acadia University",
+      "website_url": "https://acadiau.ca/",
+      "sitelink_count": 0
     },
     {
-      "qid": "Q632004",
-      "name_en": "Radboud University",
-      "reason": "no programme list reachable"
+      "qid": "Q754656",
+      "country_code": "CA",
+      "name_en": "Athabasca University",
+      "website_url": "https://www.athabascau.ca/",
+      "sitelink_count": 0
     },
     {
-      "qid": "Q1065414",
-      "name_en": "Vrije Universiteit Amsterdam",
-      "reason": "no programme list reachable"
+      "qid": "Q923624",
+      "country_code": "CA",
+      "name_en": "Brock University",
+      "website_url": "https://www.brocku.ca/",
+      "sitelink_count": 0
     },
     {
-      "qid": "Q595668",
-      "name_en": "Tilburg University",
-      "reason": "no programme list reachable"
+      "qid": "Q3551748",
+      "country_code": "CA",
+      "name_en": "Cape Breton University",
+      "website_url": "https://cbu.ca/",
+      "sitelink_count": 0
     },
     {
-      "qid": "Q273263",
-      "name_en": "RWTH Aachen University",
-      "reason": "no programme list reachable"
+      "qid": "Q1041737",
+      "country_code": "CA",
+      "name_en": "Carleton University",
+      "website_url": "https://carleton.ca/",
+      "sitelink_count": 0
     },
     {
-      "qid": "Q158158",
-      "name_en": "TU Dresden",
-      "reason": "no programme list reachable"
+      "qid": "Q326342",
+      "country_code": "CA",
+      "name_en": "Concordia University",
+      "website_url": "https://www.concordia.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q5159003",
+      "country_code": "CA",
+      "name_en": "Concordia University of Edmonton",
+      "website_url": "https://concordia.ab.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q579321",
+      "country_code": "CA",
+      "name_en": "Dalhousie University",
+      "website_url": "https://www.dal.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q273527",
+      "country_code": "CA",
+      "name_en": "HEC Montréal",
+      "website_url": "https://www.hec.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1165215",
+      "country_code": "CA",
+      "name_en": "Lakehead University",
+      "website_url": "https://www.lakeheadu.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q3551432",
+      "country_code": "CA",
+      "name_en": "Laurentian University",
+      "website_url": "https://www.laurentian.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1067935",
+      "country_code": "CA",
+      "name_en": "Laval University",
+      "website_url": "https://www.ulaval.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q201492",
+      "country_code": "CA",
+      "name_en": "McGill University",
+      "website_url": "https://www.mcgill.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q632891",
+      "country_code": "CA",
+      "name_en": "McMaster University",
+      "website_url": "https://www.mcmaster.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1895354",
+      "country_code": "CA",
+      "name_en": "Memorial University of Newfoundland",
+      "website_url": "https://www.mun.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q742150",
+      "country_code": "CA",
+      "name_en": "Mount Allison University",
+      "website_url": "https://mta.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q3551457",
+      "country_code": "CA",
+      "name_en": "Mount Saint Vincent University",
+      "website_url": "https://www.msvu.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q3152403",
+      "country_code": "CA",
+      "name_en": "National Institute of Scientific Research",
+      "website_url": "https://inrs.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2495899",
+      "country_code": "CA",
+      "name_en": "Ontario Tech University",
+      "website_url": "https://ontariotechu.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q273619",
+      "country_code": "CA",
+      "name_en": "Polytechnic School of Montreal",
+      "website_url": "https://polymtl.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1420038",
+      "country_code": "CA",
+      "name_en": "Queen's University",
+      "website_url": "https://www.queensu.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1813315",
+      "country_code": "CA",
+      "name_en": "Royal Roads University",
+      "website_url": "https://royalroads.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2212977",
+      "country_code": "CA",
+      "name_en": "Saint Mary's University",
+      "website_url": "https://www.smu.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q201603",
+      "country_code": "CA",
+      "name_en": "Simon Fraser University",
+      "website_url": "https://www.sfu.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2038889",
+      "country_code": "CA",
+      "name_en": "St. Francis Xavier University",
+      "website_url": "https://stfx.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q3551501",
+      "country_code": "CA",
+      "name_en": "Thompson Rivers University",
+      "website_url": "https://www.tru.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q611723",
+      "country_code": "CA",
+      "name_en": "Toronto Metropolitan University",
+      "website_url": "https://www.torontomu.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q3075124",
+      "country_code": "CA",
+      "name_en": "Trent University",
+      "website_url": "https://www.trentu.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q6569551",
+      "country_code": "CA",
+      "name_en": "Trinity Western University",
+      "website_url": "https://www.twu.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q640694",
+      "country_code": "CA",
+      "name_en": "University of Alberta",
+      "website_url": "https://www.ualberta.ca/en/index.html",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q391028",
+      "country_code": "CA",
+      "name_en": "University of British Columbia",
+      "website_url": "https://www.ubc.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1067471",
+      "country_code": "CA",
+      "name_en": "University of Calgary",
+      "website_url": "https://www.ucalgary.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q795988",
+      "country_code": "CA",
+      "name_en": "University of Guelph",
+      "website_url": "https://www.uoguelph.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1689439",
+      "country_code": "CA",
+      "name_en": "University of Lethbridge",
+      "website_url": "https://uleth.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1191833",
+      "country_code": "CA",
+      "name_en": "University of Manitoba",
+      "website_url": "https://umanitoba.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1112515",
+      "country_code": "CA",
+      "name_en": "University of New Brunswick",
+      "website_url": "https://www.unb.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1165458",
+      "country_code": "CA",
+      "name_en": "University of Northern British Columbia",
+      "website_url": "https://www.unbc.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q627969",
+      "country_code": "CA",
+      "name_en": "University of Ottawa",
+      "website_url": "https://www.uottawa.ca/en",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1030305",
+      "country_code": "CA",
+      "name_en": "University of Prince Edward Island",
+      "website_url": "https://www.upei.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q3104287",
+      "country_code": "CA",
+      "name_en": "University of Regina",
+      "website_url": "https://www.uregina.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1514848",
+      "country_code": "CA",
+      "name_en": "University of Saskatchewan",
+      "website_url": "https://www.usask.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2579532",
+      "country_code": "CA",
+      "name_en": "University of Sherbrooke",
+      "website_url": "https://www.usherbrooke.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q180865",
+      "country_code": "CA",
+      "name_en": "University of Toronto",
+      "website_url": "https://www.utoronto.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1458113",
+      "country_code": "CA",
+      "name_en": "University of Victoria",
+      "website_url": "https://www.uvic.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1049470",
+      "country_code": "CA",
+      "name_en": "University of Waterloo",
+      "website_url": "https://uwaterloo.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1144262",
+      "country_code": "CA",
+      "name_en": "University of Western Ontario",
+      "website_url": "https://www.uwo.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2065769",
+      "country_code": "CA",
+      "name_en": "University of Windsor",
+      "website_url": "https://www.uwindsor.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q472167",
+      "country_code": "CA",
+      "name_en": "University of Winnipeg",
+      "website_url": "https://www.uwinnipeg.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2495961",
+      "country_code": "CA",
+      "name_en": "University of the Fraser Valley",
+      "website_url": "https://www.ufv.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q288006",
+      "country_code": "CA",
+      "name_en": "Université TÉLUQ",
+      "website_url": "https://www.teluq.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2557355",
+      "country_code": "CA",
+      "name_en": "Université de Moncton",
+      "website_url": "https://www.umoncton.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q392189",
+      "country_code": "CA",
+      "name_en": "Université de Montréal",
+      "website_url": "https://www.umontreal.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2077260",
+      "country_code": "CA",
+      "name_en": "Université du Québec en Abitibi-Témiscamingue",
+      "website_url": "https://www.uqat.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2562148",
+      "country_code": "CA",
+      "name_en": "Université du Québec en Outaouais",
+      "website_url": "https://uqo.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2562289",
+      "country_code": "CA",
+      "name_en": "Université du Québec à Chicoutimi",
+      "website_url": "https://www.uqac.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1634522",
+      "country_code": "CA",
+      "name_en": "Université du Québec à Montréal",
+      "website_url": "https://uqam.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q170288",
+      "country_code": "CA",
+      "name_en": "Université du Québec à Rimouski",
+      "website_url": "https://www.uqar.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q919256",
+      "country_code": "CA",
+      "name_en": "Université du Québec à Trois-Rivières",
+      "website_url": "https://www.uqtr.ca/index.shtml",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q7914214",
+      "country_code": "CA",
+      "name_en": "Vancouver Island University",
+      "website_url": "https://www.viu.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2166701",
+      "country_code": "CA",
+      "name_en": "Wilfrid Laurier University",
+      "website_url": "https://www.wlu.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q849751",
+      "country_code": "CA",
+      "name_en": "York University",
+      "website_url": "https://yorku.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q3577916",
+      "country_code": "CA",
+      "name_en": "École de technologie supérieure",
+      "website_url": "https://www.etsmtl.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q3578074",
+      "country_code": "CA",
+      "name_en": "École nationale d'administration publique",
+      "website_url": "https://enap.ca/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q573975",
+      "country_code": "DE",
+      "name_en": "Bauhaus-Universität Weimar",
+      "website_url": "https://www.uni-weimar.de/de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q24382",
+      "country_code": "DE",
+      "name_en": "Bielefeld University",
+      "website_url": "https://www.uni-bielefeld.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q149433",
+      "country_code": "DE",
+      "name_en": "Brandenburg University of Technology Cottbus-Senftenberg",
+      "website_url": "https://www.b-tu.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q315161",
+      "country_code": "DE",
+      "name_en": "Catholic University of Eichstätt-Ingolstadt",
+      "website_url": "https://ku.de/en/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q159630",
+      "country_code": "DE",
+      "name_en": "Chemnitz University of Technology",
+      "website_url": "https://www.tu-chemnitz.de/index.html.en",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q447354",
+      "country_code": "DE",
+      "name_en": "Clausthal University of Technology",
+      "website_url": "https://www.tu-clausthal.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q59114",
+      "country_code": "DE",
+      "name_en": "Constructor University Bremen",
+      "website_url": "https://constructor.university/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q316272",
+      "country_code": "DE",
+      "name_en": "EBS Universität",
+      "website_url": "https://www.ebs.edu/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q569528",
+      "country_code": "DE",
+      "name_en": "European School of Management and Technology",
+      "website_url": "https://esmt.berlin/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q149481",
+      "country_code": "DE",
+      "name_en": "European University Viadrina",
+      "website_url": "https://www.europa-uni.de/en/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q687017",
+      "country_code": "DE",
+      "name_en": "FernUniversität in Hagen",
+      "website_url": "https://fernuni-hagen.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q689854",
+      "country_code": "DE",
+      "name_en": "Freiberg University of Mining and Technology",
+      "website_url": "https://tu-freiberg.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q153006",
+      "country_code": "DE",
+      "name_en": "Freie Universität Berlin",
+      "website_url": "https://fu-berlin.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q315229",
+      "country_code": "DE",
+      "name_en": "German Sport University Cologne",
+      "website_url": "https://www.dshs-koeln.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q22963",
+      "country_code": "DE",
+      "name_en": "German University of Administrative Sciences Speyer",
+      "website_url": "https://www.uni-speyer.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q50662",
+      "country_code": "DE",
+      "name_en": "Goethe University Frankfurt",
+      "website_url": "https://www.uni-frankfurt.de/en",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1567759",
+      "country_code": "DE",
+      "name_en": "HafenCity University Hamburg",
+      "website_url": "https://www.hcu-hamburg.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1060",
+      "country_code": "DE",
+      "name_en": "Hamburg University of Technology",
+      "website_url": "https://www.tuhh.de/tuhh/startseite",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q151510",
+      "country_code": "DE",
+      "name_en": "Heidelberg University",
+      "website_url": "https://www.uni-heidelberg.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q530991",
+      "country_code": "DE",
+      "name_en": "Helmut Schmidt University",
+      "website_url": "https://www.hsu-hh.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q317156",
+      "country_code": "DE",
+      "name_en": "Hertie School",
+      "website_url": "https://hertie-school.org/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q152087",
+      "country_code": "DE",
+      "name_en": "Humboldt-Universität zu Berlin",
+      "website_url": "https://www.hu-berlin.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q161982",
+      "country_code": "DE",
+      "name_en": "Johannes Gutenberg University Mainz",
+      "website_url": "https://www.uni-mainz.de/",
+      "sitelink_count": 0
     },
     {
       "qid": "Q309988",
+      "country_code": "DE",
       "name_en": "Karlsruhe Institute of Technology",
-      "reason": "no programme list reachable"
+      "website_url": "https://www.kit.edu/english/",
+      "sitelink_count": 0
     },
     {
-      "qid": "Q153987",
-      "name_en": "University of Freiburg",
-      "reason": "no programme list reachable"
+      "qid": "Q156737",
+      "country_code": "DE",
+      "name_en": "Kiel University",
+      "website_url": "https://www.uni-kiel.de/de/",
+      "sitelink_count": 0
     },
     {
-      "qid": "Q152838",
-      "name_en": "University of Göttingen",
-      "reason": "no programme list reachable"
+      "qid": "Q55044",
+      "country_code": "DE",
+      "name_en": "LMU Munich",
+      "website_url": "https://www.lmu.de/de/index.html",
+      "sitelink_count": 0
     },
     {
-      "qid": "Q152171",
-      "name_en": "University of Bonn",
-      "reason": "no programme list reachable"
+      "qid": "Q678982",
+      "country_code": "DE",
+      "name_en": "Leibniz University Hannover",
+      "website_url": "https://www.uni-hannover.de/",
+      "sitelink_count": 0
     },
     {
-      "qid": "Q54096",
-      "name_en": "University of Cologne",
-      "reason": "no programme list reachable"
-    }
-  ],
-  "below_the_two_programme_bar": [
+      "qid": "Q154804",
+      "country_code": "DE",
+      "name_en": "Leipzig University",
+      "website_url": "https://uni-leipzig.de/en",
+      "sitelink_count": 0
+    },
     {
-      "qid": "Q1547084",
-      "name_en": "University of Twente",
-      "programmes": 1
+      "qid": "Q505170",
+      "country_code": "DE",
+      "name_en": "Leuphana University of Lüneburg",
+      "website_url": "https://www.leuphana.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q32120",
+      "country_code": "DE",
+      "name_en": "Martin Luther University Halle-Wittenberg",
+      "website_url": "https://www.uni-halle.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q702499",
+      "country_code": "DE",
+      "name_en": "Osnabrück University",
+      "website_url": "https://www.uni-osnabrueck.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q273263",
+      "country_code": "DE",
+      "name_en": "RWTH Aachen University",
+      "website_url": "https://www.rwth-aachen.de/go/id/a/?lidx=1",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q309948",
+      "country_code": "DE",
+      "name_en": "Ruhr University Bochum",
+      "website_url": "https://www.ruhr-uni-bochum.de/de",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q700758",
+      "country_code": "DE",
+      "name_en": "Saarland University",
+      "website_url": "https://www.uni-saarland.de/en/home.html",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q734324",
+      "country_code": "DE",
+      "name_en": "TU Braunschweig",
+      "website_url": "https://www.tu-braunschweig.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q158158",
+      "country_code": "DE",
+      "name_en": "TU Dresden",
+      "website_url": "https://tu-dresden.de/?set_language=en",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q310695",
+      "country_code": "DE",
+      "name_en": "Technical University of Darmstadt",
+      "website_url": "https://www.tu-darmstadt.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q685557",
+      "country_code": "DE",
+      "name_en": "Technical University of Dortmund",
+      "website_url": "https://www.tu-dortmund.de/",
+      "sitelink_count": 0
     },
     {
       "qid": "Q157808",
+      "country_code": "DE",
       "name_en": "Technical University of Munich",
-      "programmes": 1
+      "website_url": "https://www.tum.de/",
+      "sitelink_count": 0
     },
     {
-      "qid": "Q317070",
-      "name_en": "University of Mannheim",
-      "programmes": 1
+      "qid": "Q51985",
+      "country_code": "DE",
+      "name_en": "Technische Universität Berlin",
+      "website_url": "https://www.tu.berlin/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q129195",
+      "country_code": "DE",
+      "name_en": "Technische Universität Ilmenau",
+      "website_url": "https://www.tu-ilmenau.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q702486",
+      "country_code": "DE",
+      "name_en": "Trier University",
+      "website_url": "https://www.uni-trier.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q835662",
+      "country_code": "DE",
+      "name_en": "Ulm University",
+      "website_url": "https://www.uni-ulm.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q616905",
+      "country_code": "DE",
+      "name_en": "University of Augsburg",
+      "website_url": "https://www.uni-augsburg.de/en/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q707272",
+      "country_code": "DE",
+      "name_en": "University of Bamberg",
+      "website_url": "https://www.uni-bamberg.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q702482",
+      "country_code": "DE",
+      "name_en": "University of Bayreuth",
+      "website_url": "https://www.uni-bayreuth.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q152171",
+      "country_code": "DE",
+      "name_en": "University of Bonn",
+      "website_url": "https://www.uni-bonn.de/en",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q500692",
+      "country_code": "DE",
+      "name_en": "University of Bremen",
+      "website_url": "https://www.uni-bremen.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q54096",
+      "country_code": "DE",
+      "name_en": "University of Cologne",
+      "website_url": "https://portal.uni-koeln.de/en/home",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q696757",
+      "country_code": "DE",
+      "name_en": "University of Duisburg-Essen",
+      "website_url": "https://www.uni-due.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q317032",
+      "country_code": "DE",
+      "name_en": "University of Düsseldorf",
+      "website_url": "https://www.hhu.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q702524",
+      "country_code": "DE",
+      "name_en": "University of Erfurt",
+      "website_url": "https://www.uni-erfurt.de/en/",
+      "sitelink_count": 0
     },
     {
       "qid": "Q40025",
+      "country_code": "DE",
       "name_en": "University of Erlangen–Nuremberg",
-      "programmes": 1
+      "website_url": "https://www.fau.eu/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q506436",
+      "country_code": "DE",
+      "name_en": "University of Flensburg",
+      "website_url": "https://www.uni-flensburg.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q153987",
+      "country_code": "DE",
+      "name_en": "University of Freiburg",
+      "website_url": "https://uni-freiburg.de/en/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q317053",
+      "country_code": "DE",
+      "name_en": "University of Giessen",
+      "website_url": "https://www.uni-giessen.de/de",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q165528",
+      "country_code": "DE",
+      "name_en": "University of Greifswald",
+      "website_url": "https://uni-greifswald.de/en/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q152838",
+      "country_code": "DE",
+      "name_en": "University of Göttingen",
+      "website_url": "https://www.uni-goettingen.de/en/1.html",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q156725",
+      "country_code": "DE",
+      "name_en": "University of Hamburg",
+      "website_url": "https://www.uni-hamburg.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q319333",
+      "country_code": "DE",
+      "name_en": "University of Hildesheim",
+      "website_url": "https://uni-hildesheim.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q690912",
+      "country_code": "DE",
+      "name_en": "University of Hohenheim",
+      "website_url": "https://www.uni-hohenheim.de/en",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q154561",
+      "country_code": "DE",
+      "name_en": "University of Jena",
+      "website_url": "https://www.uni-jena.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q111020102",
+      "country_code": "DE",
+      "name_en": "University of Kaiserslautern-Landau",
+      "website_url": "https://rptu.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q833822",
+      "country_code": "DE",
+      "name_en": "University of Kassel",
+      "website_url": "https://www.uni-kassel.de/uni/index.html",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q113633597",
+      "country_code": "DE",
+      "name_en": "University of Koblenz",
+      "website_url": "https://www.uni-koblenz.de/de",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q835440",
+      "country_code": "DE",
+      "name_en": "University of Konstanz",
+      "website_url": "https://www.uni-konstanz.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q317087",
+      "country_code": "DE",
+      "name_en": "University of Lübeck",
+      "website_url": "https://www.uni-luebeck.de/universitaet/universitaet.html",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q655866",
+      "country_code": "DE",
+      "name_en": "University of Magdeburg",
+      "website_url": "https://www.ovgu.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q317070",
+      "country_code": "DE",
+      "name_en": "University of Mannheim",
+      "website_url": "https://www.uni-mannheim.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q155354",
+      "country_code": "DE",
+      "name_en": "University of Marburg",
+      "website_url": "https://uni-marburg.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q168426",
+      "country_code": "DE",
+      "name_en": "University of Münster",
+      "website_url": "https://www.uni-muenster.de/de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q597758",
+      "country_code": "DE",
+      "name_en": "University of Oldenburg",
+      "website_url": "https://uol.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q679134",
+      "country_code": "DE",
+      "name_en": "University of Paderborn",
+      "website_url": "https://www.uni-paderborn.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q704468",
+      "country_code": "DE",
+      "name_en": "University of Passau",
+      "website_url": "https://www.uni-passau.de/en/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q153012",
+      "country_code": "DE",
+      "name_en": "University of Potsdam",
+      "website_url": "https://www.uni-potsdam.de/de",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q574571",
+      "country_code": "DE",
+      "name_en": "University of Regensburg",
+      "website_url": "https://www.uni-regensburg.de/en",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q159895",
+      "country_code": "DE",
+      "name_en": "University of Rostock",
+      "website_url": "https://uni-rostock.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q504723",
+      "country_code": "DE",
+      "name_en": "University of Siegen",
+      "website_url": "https://www.uni-siegen.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q122453",
+      "country_code": "DE",
+      "name_en": "University of Stuttgart",
+      "website_url": "https://www.uni-stuttgart.de/en/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q56187114",
+      "country_code": "DE",
+      "name_en": "University of Technology Nuremberg",
+      "website_url": "https://www.utn.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q153978",
+      "country_code": "DE",
+      "name_en": "University of Tübingen",
+      "website_url": "https://www.uni-tuebingen.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2496174",
+      "country_code": "DE",
+      "name_en": "University of Vechta",
+      "website_url": "https://www.uni-vechta.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1607255",
+      "country_code": "DE",
+      "name_en": "University of Veterinary Medicine Hannover",
+      "website_url": "https://tiho-hannover.de/en/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q447953",
+      "country_code": "DE",
+      "name_en": "University of Wuppertal",
+      "website_url": "https://www.uni-wuppertal.de/de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q161976",
+      "country_code": "DE",
+      "name_en": "University of Würzburg",
+      "website_url": "https://www.uni-wuerzburg.de/en/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q283099",
+      "country_code": "DE",
+      "name_en": "University of the Bundeswehr Munich",
+      "website_url": "https://www.unibw.de/home",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q316595",
+      "country_code": "DE",
+      "name_en": "WHU – Otto Beisheim School of Management",
+      "website_url": "https://www.whu.edu/de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q191426",
+      "country_code": "DE",
+      "name_en": "Zeppelin University",
+      "website_url": "https://www.zu.de/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q959524",
+      "country_code": "IT",
+      "name_en": "Bocconi University",
+      "website_url": "https://www.unibocconi.it/en",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1546906",
+      "country_code": "IT",
+      "name_en": "Ca' Foscari University of Venice",
+      "website_url": "https://www.unive.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1440288",
+      "country_code": "IT",
+      "name_en": "Campus Bio Medico University of Rome",
+      "website_url": "https://www.unicampus.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q229022",
+      "country_code": "IT",
+      "name_en": "Catholic University of the Sacred Heart",
+      "website_url": "https://unicatt.it/en",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2261128",
+      "country_code": "IT",
+      "name_en": "D'Annunzio University of Chieti–Pescara",
+      "website_url": "https://unich.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1378099",
+      "country_code": "IT",
+      "name_en": "European University Institute",
+      "website_url": "https://eui.eu/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q600924",
+      "country_code": "IT",
+      "name_en": "Foreigners University of Siena",
+      "website_url": "https://www.unistrasi.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1231433",
+      "country_code": "IT",
+      "name_en": "Free University of Bozen-Bolzano",
+      "website_url": "https://www.unibz.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q59386762",
+      "country_code": "IT",
+      "name_en": "Humanitas University",
+      "website_url": "https://hunimed.eu/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q727492",
+      "country_code": "IT",
+      "name_en": "IUAV University of Venice",
+      "website_url": "https://iuav.it/homepage",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1077639",
+      "country_code": "IT",
+      "name_en": "IULM University of Milan",
+      "website_url": "https://iulm.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2424299",
+      "country_code": "IT",
+      "name_en": "International School for Advanced Studies",
+      "website_url": "https://www.sissa.it/en",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1481995",
+      "country_code": "IT",
+      "name_en": "Kore University of Enna",
+      "website_url": "https://uke.it/index.php",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1454044",
+      "country_code": "IT",
+      "name_en": "Libera Università Maria SS. Assunta",
+      "website_url": "https://lumsa.it/it/home",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q3831607",
+      "country_code": "IT",
+      "name_en": "Libera Università Mediterranea",
+      "website_url": "https://lum.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q3833046",
+      "country_code": "IT",
+      "name_en": "Link Campus University",
+      "website_url": "https://www2.unilink.it/en/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1122851",
+      "country_code": "IT",
+      "name_en": "Luiss University",
+      "website_url": "https://www.luiss.it/en",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q266537",
+      "country_code": "IT",
+      "name_en": "Magna Græcia University",
+      "website_url": "https://web.unicz.it/it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1780716",
+      "country_code": "IT",
+      "name_en": "Mediterranea University of Reggio Calabria",
+      "website_url": "https://unirc.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1632525",
+      "country_code": "IT",
+      "name_en": "Naples Eastern University",
+      "website_url": "https://www.unior.it/it",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q3551650",
+      "country_code": "IT",
+      "name_en": "Parthenope University of Naples",
+      "website_url": "https://uniparthenope.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1054324",
+      "country_code": "IT",
+      "name_en": "Polytechnic University of Bari",
+      "website_url": "https://www.poliba.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q392904",
+      "country_code": "IT",
+      "name_en": "Polytechnic University of Milan",
+      "website_url": "https://www.polimi.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q392897",
+      "country_code": "IT",
+      "name_en": "Polytechnic University of Turin",
+      "website_url": "https://www.polito.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1084409",
+      "country_code": "IT",
+      "name_en": "Polytechnic University of the Marches",
+      "website_url": "https://www.univpm.it/Entra/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q209344",
+      "country_code": "IT",
+      "name_en": "Sapienza University of Rome",
+      "website_url": "https://www.uniroma1.it/en/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q672416",
+      "country_code": "IT",
+      "name_en": "Scuola Normale Superiore",
+      "website_url": "https://sns.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q3803694",
+      "country_code": "IT",
+      "name_en": "Scuola Superiore Studi Pavia IUSS",
+      "website_url": "https://www.iusspavia.it:443/it",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q3551499",
+      "country_code": "IT",
+      "name_en": "Suor Orsola Benincasa University of Naples",
+      "website_url": "https://www.unisob.na.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1031803",
+      "country_code": "IT",
+      "name_en": "Tor Vergata University of Rome",
+      "website_url": "https://web.uniroma2.it/it",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q3551385",
+      "country_code": "IT",
+      "name_en": "University Carlo Cattaneo",
+      "website_url": "https://www.liuc.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1236136",
+      "country_code": "IT",
+      "name_en": "University of Bari",
+      "website_url": "https://validate.perfdrive.com/?ssa=fc3422a2-8d0c-4339-b31a-5e2b1e4030fe&ssb=97255292170&ssc=https%3A%2F%2Fwww.uniba.it%2Fit%2F&ssi=7368aae3-dqea-4a5b-ad0c-c15e2b239d44&ssk=botmanager_support@radware.com&ssm=21048909784531135109924068148444&ssn=bca9180fca4b08a88e37feaa097c87ab14f237475449-386a-4d80-9cc231&sso=e0fae767-8bf477d7ab8f04451fa17b491668f56c73023cb63b690eb3&ssp=49721047521797189971179718233667860&ssq=66045606252590568805862525073005296053241&ssr=OTEuMTA3LjE0Ni4xMDE=&sst=Mozilla/5.0+(X11;+Linux+x86_64)+AppleWebKit/537.36+(KHTML,+like+Gecko)+Chrome/131.0.0.0+Safari/537.36&ssu=&ssv=&ssw=&ssx=eyJyZCI6InVuaWJhLml0IiwiX191em1mIjoiN2Y5MDAwMzc0NzU0NDktMzg2YS00ZDgwLTk3NjctOGJmNDc3ZDdhYjhmMS0xNzk3MTYyNTI1NjEzMC0wMDMxMDczYzFjNDYzZjUyYjEwMTAiLCJ1em14IjoiN2ZjMDAwNzVkYzdkZjYtZTc0OC00MTEwLWIyZTMtNTUwNzMxMjcwYzM3MS0xNzk3MTYyNTI1NjEzMC0wMTFhYmMxODM5NTgyMzhiYTg4MTAifQ==",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1084383",
+      "country_code": "IT",
+      "name_en": "University of Basilicata",
+      "website_url": "https://www.portale.unibas.it/site/home.html",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q45855",
+      "country_code": "IT",
+      "name_en": "University of Bergamo",
+      "website_url": "https://unibg.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q131262",
+      "country_code": "IT",
+      "name_en": "University of Bologna",
+      "website_url": "https://www.unibo.it/it",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1781263",
+      "country_code": "IT",
+      "name_en": "University of Brescia",
+      "website_url": "https://unibs.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2067315",
+      "country_code": "IT",
+      "name_en": "University of Cagliari",
+      "website_url": "https://www.unica.it/it",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1752540",
+      "country_code": "IT",
+      "name_en": "University of Calabria",
+      "website_url": "https://www.unical.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q676817",
+      "country_code": "IT",
+      "name_en": "University of Camerino",
+      "website_url": "https://www.unicam.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q3551649",
+      "country_code": "IT",
+      "name_en": "University of Campania \"Luigi Vanvitelli\"",
+      "website_url": "https://unicampania.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q504263",
+      "country_code": "IT",
+      "name_en": "University of Cassino",
+      "website_url": "https://unicas.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1248821",
+      "country_code": "IT",
+      "name_en": "University of Catania",
+      "website_url": "https://www.unict.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1235561",
+      "country_code": "IT",
+      "name_en": "University of Eastern Piedmont",
+      "website_url": "https://uniupo.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q955609",
+      "country_code": "IT",
+      "name_en": "University of Ferrara",
+      "website_url": "https://www.unife.it/it",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q820887",
+      "country_code": "IT",
+      "name_en": "University of Florence",
+      "website_url": "https://www.unifi.it/it",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q617446",
+      "country_code": "IT",
+      "name_en": "University of Foggia",
+      "website_url": "https://unifg.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q593321",
+      "country_code": "IT",
+      "name_en": "University of Genoa",
+      "website_url": "https://unige.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1309998",
+      "country_code": "IT",
+      "name_en": "University of Insubria",
+      "website_url": "https://www.uninsubria.eu/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1494671",
+      "country_code": "IT",
+      "name_en": "University of L'Aquila",
+      "website_url": "https://www.univaq.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1742507",
+      "country_code": "IT",
+      "name_en": "University of Macerata",
+      "website_url": "https://www.unimc.it/it",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1245318",
+      "country_code": "IT",
+      "name_en": "University of Messina",
+      "website_url": "https://www.unime.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q46210",
+      "country_code": "IT",
+      "name_en": "University of Milan",
+      "website_url": "https://www.unimi.it//",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1073674",
+      "country_code": "IT",
+      "name_en": "University of Milan-Bicocca",
+      "website_url": "https://unimib.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1243705",
+      "country_code": "IT",
+      "name_en": "University of Modena and Reggio Emilia",
+      "website_url": "https://www.unimore.it/it",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1093340",
+      "country_code": "IT",
+      "name_en": "University of Molise",
+      "website_url": "https://www3.unimol.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q691851",
+      "country_code": "IT",
+      "name_en": "University of Naples Federico II",
+      "website_url": "https://www.unina.it/it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q193510",
+      "country_code": "IT",
+      "name_en": "University of Padua",
+      "website_url": "https://www.unipd.it/en",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1641504",
+      "country_code": "IT",
+      "name_en": "University of Palermo",
+      "website_url": "https://www.unipa.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1758474",
+      "country_code": "IT",
+      "name_en": "University of Parma",
+      "website_url": "https://www.unipr.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q219317",
+      "country_code": "IT",
+      "name_en": "University of Pavia",
+      "website_url": "https://www.portale.unipv.it/it",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q748085",
+      "country_code": "IT",
+      "name_en": "University of Perugia",
+      "website_url": "https://www.unipg.it/en/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q645663",
+      "country_code": "IT",
+      "name_en": "University of Pisa",
+      "website_url": "https://unipi.it/index.php/english",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1230902",
+      "country_code": "IT",
+      "name_en": "University of Salento",
+      "website_url": "https://www.unisalento.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1633215",
+      "country_code": "IT",
+      "name_en": "University of Salerno",
+      "website_url": "https://web.unisa.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q3551769",
+      "country_code": "IT",
+      "name_en": "University of Sannio",
+      "website_url": "https://www.unisannio.it/it",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q532822",
+      "country_code": "IT",
+      "name_en": "University of Sassari",
+      "website_url": "https://www.uniss.it/it",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1245999",
+      "country_code": "IT",
+      "name_en": "University of Siena",
+      "website_url": "https://www.unisi.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2303527",
+      "country_code": "IT",
+      "name_en": "University of Teramo",
+      "website_url": "https://www.unite.it/UniTE/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q930528",
+      "country_code": "IT",
+      "name_en": "University of Trento",
+      "website_url": "https://unitn.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1751060",
+      "country_code": "IT",
+      "name_en": "University of Trieste",
+      "website_url": "https://portale.units.it/it",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q499911",
+      "country_code": "IT",
+      "name_en": "University of Turin",
+      "website_url": "https://unito.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1780458",
+      "country_code": "IT",
+      "name_en": "University of Tuscia",
+      "website_url": "https://unitus.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2307935",
+      "country_code": "IT",
+      "name_en": "University of Udine",
+      "website_url": "https://uniud.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2119752",
+      "country_code": "IT",
+      "name_en": "University of Urbino",
+      "website_url": "https://uniurb.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2531629",
+      "country_code": "IT",
+      "name_en": "University of Verona",
+      "website_url": "https://www.univr.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1274578",
+      "country_code": "IT",
+      "name_en": "Università Europea di Roma",
+      "website_url": "https://uer.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q939801",
+      "country_code": "IT",
+      "name_en": "Università degli Studi Internazionali di Roma – UNINT",
+      "website_url": "https://www.unint.eu/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q2297486",
+      "country_code": "IT",
+      "name_en": "Università degli Studi Roma Tre",
+      "website_url": "https://www.uniroma3.it/en/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q779549",
+      "country_code": "IT",
+      "name_en": "Università per Stranieri di Perugia",
+      "website_url": "https://unistrapg.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q3551506",
+      "country_code": "IT",
+      "name_en": "Vita-Salute San Raffaele University",
+      "website_url": "https://www.unisr.it/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q752663",
+      "country_code": "NL",
+      "name_en": "Delft University of Technology",
+      "website_url": "https://www.tudelft.nl/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q280824",
+      "country_code": "NL",
+      "name_en": "Eindhoven University of Technology",
+      "website_url": "https://www.tue.nl/en/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q633529",
+      "country_code": "NL",
+      "name_en": "Erasmus University Rotterdam",
+      "website_url": "https://www.eur.nl/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q156598",
+      "country_code": "NL",
+      "name_en": "Leiden University",
+      "website_url": "https://www.universiteitleiden.nl/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1137652",
+      "country_code": "NL",
+      "name_en": "Maastricht University",
+      "website_url": "https://www.maastrichtuniversity.nl/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1516779",
+      "country_code": "NL",
+      "name_en": "Nyenrode Business University",
+      "website_url": "https://www.nyenrode.nl/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1407397",
+      "country_code": "NL",
+      "name_en": "Open University of the Netherlands",
+      "website_url": "https://www.ou.nl/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q632004",
+      "country_code": "NL",
+      "name_en": "Radboud University",
+      "website_url": "https://www.ru.nl/en",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q595668",
+      "country_code": "NL",
+      "name_en": "Tilburg University",
+      "website_url": "https://www.tilburguniversity.edu/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q214341",
+      "country_code": "NL",
+      "name_en": "University of Amsterdam",
+      "website_url": "https://www.uva.nl/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q850730",
+      "country_code": "NL",
+      "name_en": "University of Groningen",
+      "website_url": "https://www.rug.nl/?lang=en",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1711630",
+      "country_code": "NL",
+      "name_en": "University of Humanistic Studies",
+      "website_url": "https://www.uvh.nl/en/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1547084",
+      "country_code": "NL",
+      "name_en": "University of Twente",
+      "website_url": "https://www.utwente.nl/en/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q221653",
+      "country_code": "NL",
+      "name_en": "Utrecht University",
+      "website_url": "https://www.uu.nl/",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q1065414",
+      "country_code": "NL",
+      "name_en": "Vrije Universiteit Amsterdam",
+      "website_url": "https://vu.nl/en",
+      "sitelink_count": 0
+    },
+    {
+      "qid": "Q422208",
+      "country_code": "NL",
+      "name_en": "Wageningen University & Research",
+      "website_url": "https://www.wur.nl/",
+      "sitelink_count": 0
     }
   ]
 }

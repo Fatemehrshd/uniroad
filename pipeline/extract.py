@@ -37,6 +37,9 @@ CURRENCY_BY_SYMBOL = {
     "eur": "EUR",
     "£": "GBP",
     "gbp": "GBP",
+    "cad": "CAD",
+    "ca$": "CAD",
+    "c$": "CAD",
     "$": "USD",
     "usd": "USD",
     "chf": "CHF",
@@ -45,8 +48,8 @@ CURRENCY_BY_SYMBOL = {
     "dkk": "DKK",
 }
 
-_SYMBOL_FIRST = re.compile(r"(?P<sym>€|£|\$|EUR|GBP|USD|CHF|SEK|NOK|DKK)\s?(?P<num>\d[\d.,]*)", re.I)
-_CODE_LAST = re.compile(r"(?P<num>\d[\d.,]*)\s*(?P<sym>EUR|GBP|USD|CHF|SEK|NOK|DKK)\b", re.I)
+_SYMBOL_FIRST = re.compile(r"(?P<sym>€|£|ca\$|c\$|\$|EUR|GBP|CAD|USD|CHF|SEK|NOK|DKK)\s?(?P<num>\d[\d.,]*)", re.I)
+_CODE_LAST = re.compile(r"(?P<num>\d[\d.,]*)\s*(?P<sym>EUR|GBP|CAD|USD|CHF|SEK|NOK|DKK)\b", re.I)
 
 
 def parse_amount(raw: str) -> float | None:
@@ -80,12 +83,13 @@ def parse_amount(raw: str) -> float | None:
         return None
 
 
-def amounts_with_positions(text: str) -> list[tuple[float, str, int]]:
+def amounts_with_positions(text: str, *, default_dollar: str = "USD") -> list[tuple[float, str, int]]:
     """Every money figure as `(amount, ISO code, index)`, ordered by where it appears."""
     found: list[tuple[float, str, int]] = []
     for pattern in (_SYMBOL_FIRST, _CODE_LAST):
         for match in pattern.finditer(text):
-            currency = CURRENCY_BY_SYMBOL.get(match.group("sym").lower())
+            raw_sym = match.group("sym").lower()
+            currency = default_dollar if raw_sym == "$" else CURRENCY_BY_SYMBOL.get(raw_sym)
             amount = parse_amount(match.group("num"))
             if currency and amount is not None:
                 found.append((amount, currency, match.start()))
@@ -109,6 +113,12 @@ MONTHS = {
     # German
     "januar": 1, "februar": 2, "märz": 3, "maerz": 3, "mai": 5, "juni": 6, "juli": 7, "oktober": 10,
     "dezember": 12,
+    # Italian
+    "gennaio": 1, "febbraio": 2, "marzo": 3, "aprile": 4, "maggio": 5, "giugno": 6, "luglio": 7,
+    "agosto": 8, "settembre": 9, "ottobre": 10, "novembre": 11, "dicembre": 12,
+    # French
+    "janvier": 1, "février": 2, "fevrier": 2, "mars": 3, "avril": 4, "juin": 6, "juillet": 7,
+    "août": 8, "aout": 8, "septembre": 9, "octobre": 10, "novembre": 11, "décembre": 12, "decembre": 12,
 }
 
 _MONTH_NAMES = "|".join(sorted(MONTHS, key=len, reverse=True))
@@ -162,11 +172,19 @@ def find_dates(text: str) -> list[str]:
 #: Degree markers as universities write them. `phd` is deliberately absent: §4 Q12 defers doctoral
 #: programmes, so a page about them yields no programme rather than a mislabelled one.
 DEGREE_WORDS = {
+    "phd": "phd", "ph.d": "phd", "doctorate": "phd", "doctoral": "phd",
+    "dottorato": "phd", "doctorat": "phd", "promotion": "phd",
     "master": "master", "masters": "master", "msc": "master", "m.sc": "master", "mba": "master",
     "ma": "master", "meng": "master", "llm": "master", "ms": "master",
+    "magistrale": "master", "maîtrise": "master", "maitrise": "master",
     "bachelor": "bachelor", "bachelors": "bachelor", "bsc": "bachelor", "b.sc": "bachelor",
     "ba": "bachelor", "beng": "bachelor", "llb": "bachelor",
 }
+
+_NON_PROGRAMME_JOB_WORDS = re.compile(
+    r"\b(?:position|positions|vacancy|vacancies|opening|openings|fellowship|postdoc|stelle|stellen)\b",
+    re.I,
+)
 
 #: Words that make an anchor text a section label or a menu item rather than a programme name.
 #:
@@ -199,6 +217,14 @@ GENERIC_TITLE_WORDS = {
     # Modes and languages (a card's label, not a name)
     "international", "english", "dutch", "german", "nederlands", "deutsch", "engels",
     "full-time", "part-time", "fulltime", "parttime", "voltijd", "deeltijd", "duaal",
+    # Non-programme page / event / guide / admission labels (Bug 9)
+    "step", "steps", "stappen", "open", "dag", "day", "dagen", "days",
+    "infosessie", "infotage", "event", "events", "session", "sessions", "q&a",
+    "admission", "after", "application", "apply", "bewerbung", "einschreibung",
+    "studievoorlichting", "meeloopdag", "meeloodpag", "expenses", "study", "choice",
+    "looks", "like", "ja", "nein", "oder", "online", "kick-off", "uhr",
+    "internationale", "staatsexamen", "craftspersons", "qualified", "professionals",
+    "wintersemester", "sommersemester",
 }
 
 #: Mode and language labels that sit in front of a programme name on a card.
@@ -207,22 +233,53 @@ CARD_LABELS = {
     "taught", "in", "on", "campus", "online", "year", "years", "month", "months",
 }
 
+#: Trailing semester/language tags glued onto programme titles (e.g. Stuttgart's catalogue).
+_TRAILING_SEMESTER_LANG = re.compile(
+    r"(?:\s+(?:Wintersemester|Sommersemester|und|Deutsch|Englisch|English|German))+$",
+    re.I,
+)
+
+#: Anchor phrases and URL path fragments that never name a study programme.
+_NON_PROGRAMME_TEXT = re.compile(
+    r"(?:\bopen\s+da(?:y|g|gen|ys)\b|\bmeeloo?p?dag\b|\binfosessie\b|\binfotage\b"
+    r"|\bin\s+\d+\s+st(?:eps|appen)\b|\bafter\s+your\s+admission\b|\bstudy\s+expenses\b"
+    r"|\blooks\s+like\b|\bja\s+oder\s+nein\b|\bbewerbung\b|\bapplication\s+for\b"
+    r"|\bevents?\s*@|\bq&a\b|\bkick-off\b|\bstudievoorlichting\b"
+    r"|\b\d{1,2}\s+(?:jan|feb|mrt|apr|mei|jun|jul|aug|sep|okt|nov|dec)\b"
+    r"|\b(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b)",
+    re.I,
+)
+_NON_PROGRAMME_URL = (
+    "open-day", "open-dag", "open-dagen", "meeloopdag", "infosessie", "infotage",
+    "evenement", "event", "nieuws", "news", "kalender", "calendar",
+    "bewerbung", "einschreibung", "application", "admission", "toelating",
+    "expenses", "studiekosten", "faq", "q-and-a",
+)
+
 FIELD_KEYWORDS: dict[str, tuple[str, ...]] = {
     "computer-science": (
-        "computer science", "computing", "informatics", "software", "computer engineering",
-        "information technology", "cybersecurity", "cyber security", "embedded systems",
+        "computer science", "computing", "informatics", "informatik", "software",
+        "computer engineering", "information technology", "cybersecurity", "cyber security",
+        "embedded systems", "distributed systems", "computational", "computer systems",
+        "human-computer", "computer vision", "visual computing", "autonomous systems",
+        "autonome systeme", "web engineering", "interaction technology", "cyber",
     ),
     "data-science": (
         "data science", "data engineering", "artificial intelligence", "machine learning",
-        "data analytics", "business analytics", "big data", "statistics",
+        "deep learning", "data analytics", "business analytics", "big data", "statistics",
+        "statistical", "econometrics", "bioinformatics", "intelligent systems",
+        "operations research", "decision science", "data and",
     ),
     "mechanical-engineering": (
-        "mechanical engineering", "mechatronics", "aerospace", "automotive", "manufacturing",
-        "marine engineering", "robotics", "systems and control", "industrial design",
+        "mechanical engineering", "mechanical", "maschinenbau", "mechatronics", "mechatronik",
+        "aerospace", "automotive", "fahrzeugtechnik", "manufacturing", "production engineering",
+        "production technology", "marine engineering", "robotics", "systems and control",
+        "industrial design", "biomechanical", "energy technology", "fluid", "thermodynamics",
     ),
     "business-administration": (
-        "business administration", "business", "management", "mba", "entrepreneurship",
-        "accounting", "finance", "marketing", "economics", "supply chain",
+        "business administration", "business", "betriebswirtschaftslehre", "bwl", "management",
+        "mba", "entrepreneurship", "accounting", "finance", "marketing", "economics",
+        "supply chain", "logistics", "controlling", "strategy", "commerce",
     ),
 }
 
@@ -251,6 +308,8 @@ _SCORE_AFTER_TEST = re.compile(
 
 def degree_from_title(title: str) -> str | None:
     """`"MSc Computer Science"` → `master`; `"PhD position"` and `"Summer school"` → `None`."""
+    if _NON_PROGRAMME_JOB_WORDS.search(title):
+        return None
     words = re.split(r"[\s,()\[\]/]+", title.lower())
     for word in words:
         degree = DEGREE_WORDS.get(word.strip(".:;"))
@@ -313,7 +372,11 @@ class Programme:
 
 #: How a site names the language of instruction, and how a site names the level. Both are the
 #: source's own vocabulary, so the mappings are the whole translation between them and us.
-STRUCTURED_LANGUAGES = {"english": "en", "dutch": "nl", "german": "de", "engels": "en", "nederlands": "nl"}
+STRUCTURED_LANGUAGES = {
+    "english": "en", "dutch": "nl", "german": "de", "french": "fr", "italian": "it",
+    "engels": "en", "nederlands": "nl", "deutsch": "de", "français": "fr", "francais": "fr",
+    "italiano": "it",
+}
 _DURATION = re.compile(r"(\d+)\s*(maanden|maand|months|month|jaar|jaren|years|year|weken|weeks)", re.I)
 
 
@@ -339,6 +402,8 @@ def structured_level(item: dict[str, Any]) -> str | None:
             return "bachelor"
         if "master" in text:
             return "master"
+        if "phd" in text or "doctor" in text:
+            return "phd"
     return None
 
 
@@ -399,7 +464,12 @@ def clean_programme_title(anchor: str) -> str:
     best: tuple[int, str] | None = None
     for part in re.split(r"[|\u2022\n]+", anchor):
         candidate = re.sub(r"\s+", " ", part).strip(" -–—·|,.")
-        if not (6 <= len(candidate) <= 90) or degree_from_title(candidate) is None:
+        candidate = _TRAILING_SEMESTER_LANG.sub("", candidate).strip(" -–—·|,.")
+        if (
+            not (6 <= len(candidate) <= 90)
+            or degree_from_title(candidate) is None
+            or _NON_PROGRAMME_TEXT.search(candidate)
+        ):
             continue
         score = len(meaningful_words(candidate))
         if score >= 2 and (best is None or score > best[0]):
@@ -438,6 +508,9 @@ def find_programmes(document: Any, origin: str) -> list[Programme]:
         if not link or not _same_site(link, origin):
             continue
         if link.rstrip("/") == document.url.rstrip("/"):
+            continue
+        lowered_link = link.lower()
+        if any(fragment in lowered_link for fragment in _NON_PROGRAMME_URL):
             continue
 
         key = title.casefold()
@@ -914,7 +987,7 @@ def build_university(
 
     # Master's and bachelor's are read from whichever list pages we found — sometimes two, sometimes
     # one combined list, which the same code handles because the level comes from each title.
-    programme_pages = [*by_role.get("masters", []), *by_role.get("bachelors", [])]
+    programme_pages = [*by_role.get("masters", []), *by_role.get("phd", []), *by_role.get("bachelors", [])]
     fee_pages = by_role.get("fees", [])
     admission_pages = by_role.get("admission", [])
     language_pages = by_role.get("language", [])

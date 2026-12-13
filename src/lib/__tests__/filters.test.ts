@@ -7,6 +7,7 @@ import {
   filtersToSearchQuery,
   filtersToSearchString,
   pickFeaturedProgram,
+  pickNextDeadline,
   readFilters,
   toggleCountry,
   toggleDegree,
@@ -280,5 +281,32 @@ describe("a filter value the contract would refuse", () => {
     const many = Array.from({ length: 50 }, () => "NL").join(",");
     expect(readFilters({ country: many }).countries).toHaveLength(10);
     expect(() => filtersToSearchQuery(readFilters({ country: many }), "en")).not.toThrow();
+  });
+});
+
+describe("picking the next deadline", () => {
+  const dl = (closesOn: string | null, audience: "domestic" | "international" = "international") => ({
+    audience,
+    termLabel: "Fall 2027",
+    closesOn,
+    isSample: false,
+    sourceUrl: "https://uni.example/deadlines",
+  });
+
+  it("excludes past deadlines and picks the soonest upcoming one", () => {
+    const picked = pickNextDeadline(
+      [dl("2026-07-15"), dl("2027-05-01"), dl("2027-01-15")],
+      "2026-12-13",
+    );
+    expect(picked?.closesOn).toBe("2027-01-15");
+  });
+
+  it("prefers international on a date tie and returns null when all deadlines have passed", () => {
+    const tied = pickNextDeadline(
+      [dl("2027-03-01", "domestic"), dl("2027-03-01", "international")],
+      "2026-12-13",
+    );
+    expect(tied?.audience).toBe("international");
+    expect(pickNextDeadline([dl("2026-09-15")], "2026-12-13")).toBeNull();
   });
 });

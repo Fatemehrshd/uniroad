@@ -25,9 +25,17 @@ export function adminToken(): string | null {
   return token && token.length > 0 ? token : null;
 }
 
-/** The cookie's value for a given token. Domain-separated, so it cannot be replayed as another value. */
-export function sessionValue(token: string): string {
-  return createHmac("sha256", token).update(SESSION_MESSAGE).digest("hex");
+function signExpiry(token: string, expiresAtSec: number): string {
+  return createHmac("sha256", token).update(`${SESSION_MESSAGE}:${expiresAtSec}`).digest("hex");
+}
+
+/**
+ * The cookie's value for a given token, carrying a server-verified expiry timestamp so a stolen
+ * cookie expires on the server after `ADMIN_SESSION_TTL_SECONDS` even if replayed without `maxAge`.
+ */
+export function sessionValue(token: string, nowMs: number = Date.now()): string {
+  const expiresAtSec = Math.floor(nowMs / 1000) + ADMIN_SESSION_TTL_SECONDS;
+  return `${expiresAtSec}.${signExpiry(token, expiresAtSec)}`;
 }
 
 /** Length-safe comparison, so a wrong token cannot be found a byte at a time. */
@@ -38,11 +46,21 @@ export function constantTimeEquals(a: string, b: string): boolean {
   return timingSafeEqual(left, right);
 }
 
-/** True when the given cookie value is this build's session. */
-export function checkSessionValue(value: string | undefined | null): boolean {
+/** True when the given cookie value is this build's unexpired session. */
+export function checkSessionValue(
+  value: string | undefined | null,
+  nowMs: number = Date.now(),
+): boolean {
   const token = adminToken();
   if (token === null || !value) return false;
-  return constantTimeEquals(value, sessionValue(token));
+  const dot = value.indexOf(".");
+  if (dot <= 0) return false;
+  const expiresAtSec = Number(value.slice(0, dot));
+  const signature = value.slice(dot + 1);
+  if (!Number.isInteger(expiresAtSec) || expiresAtSec <= Math.floor(nowMs / 1000) || signature === "") {
+    return false;
+  }
+  return constantTimeEquals(signature, signExpiry(token, expiresAtSec));
 }
 
 /** True when the caller's token is the configured one. */

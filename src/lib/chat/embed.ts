@@ -29,6 +29,8 @@
  *   index with vectors nothing can query.
  */
 
+import { UpstreamError } from "./chat";
+
 const TRANSIENT =
   /429|rate.?limit|quota|RESOURCE_EXHAUSTED|ECONNRESET|ETIMEDOUT|socket|TLS|fetch failed|network|disconnected|50[0-9]/i;
 
@@ -244,13 +246,27 @@ export async function embedPassages(texts: string[]): Promise<EmbeddingBatch> {
   return embedBatch(texts, "document");
 }
 
+/** Vectors for multiple question queries in a single upstream embedding request. */
+export async function embedQuestions(questions: string[]): Promise<number[][]> {
+  if (questions.length === 0) return [];
+  try {
+    const { vectors } = await embedBatch(questions, "query", {
+      attempts: QUESTION_ATTEMPTS,
+      maxWaitMs: QUESTION_MAX_WAIT_MS,
+    });
+    if (vectors.length !== questions.length || vectors.some((vector) => !vector)) {
+      throw new UpstreamError("the embedding provider returned an incomplete vector batch");
+    }
+    return vectors;
+  } catch (error) {
+    if (error instanceof UpstreamError) throw error;
+    throw new UpstreamError(error instanceof Error ? error.message : String(error));
+  }
+}
+
 /** The vector for a question, to be searched against the stored passages. */
 export async function embedQuestion(question: string): Promise<number[]> {
-  const { vectors } = await embedBatch([question], "query", {
-    attempts: QUESTION_ATTEMPTS,
-    maxWaitMs: QUESTION_MAX_WAIT_MS,
-  });
-  const [vector] = vectors;
-  if (!vector) throw new Error("the embedding provider returned no vector for the question");
+  const [vector] = await embedQuestions([question]);
+  if (!vector) throw new UpstreamError("the embedding provider returned no vector for the question");
   return vector;
 }

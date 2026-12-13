@@ -5,7 +5,7 @@ import { SourceLink } from "@/components/trust/SourceLink";
 import { TrustLine } from "@/components/trust/TrustLine";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { formatAmount, formatDateLong, formatTermLabel } from "@/lib/format";
+import { formatAmount, formatDateLong, formatLanguageName, formatTermLabel } from "@/lib/format";
 import type { Audience, CostItem, Locale, UniversityDetail } from "@/lib/schemas";
 import { cn } from "@/lib/utils";
 
@@ -110,13 +110,7 @@ export async function ProgramsTab({
                   <bdi>
                     {t("programs.taughtIn", {
                       languages: program.languages
-                        .map((code) =>
-                          code === "de"
-                            ? tFilters("languages.de")
-                            : code === "nl"
-                              ? tFilters("languages.nl")
-                              : tFilters("languages.en"),
-                        )
+                        .map((code) => formatLanguageName(code, (key) => tFilters(key)))
                         .join(" / "),
                     })}
                   </bdi>

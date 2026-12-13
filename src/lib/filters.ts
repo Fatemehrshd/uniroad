@@ -1,4 +1,10 @@
-import type { DegreeLevel, Locale, TuitionBand, UniversitySearchQuery } from "@/lib/schemas";
+import type {
+  DegreeLevel,
+  Locale,
+  TuitionBand,
+  UniversityDeadline,
+  UniversitySearchQuery,
+} from "@/lib/schemas";
 import {
   degreeLevelSchema,
   slugSchema,
@@ -6,7 +12,7 @@ import {
   tuitionBandSchema,
   universitySearchQuerySchema,
 } from "@/lib/schemas";
-import { bandToRange } from "./format";
+import { bandToRange, localIsoDate } from "./format";
 
 /* ------------------------------------------------------------------ *
  * The results page owns its state in the URL. Everything that turns a filter
@@ -245,6 +251,27 @@ export function pickFeaturedProgram<T extends FeaturedProgramCandidate>(
   }
 
   return pool[0] ?? null;
+}
+
+/**
+ * The soonest upcoming deadline (`closesOn >= today`) that still has a date; international
+ * applicants win a tie. Past deadlines are excluded so an expired date never shows as upcoming.
+ */
+export function pickNextDeadline(
+  rows: UniversityDeadline[],
+  today: string = localIsoDate(new Date()),
+): UniversityDeadline | null {
+  const upcoming = rows.filter((row) => row.closesOn !== null && row.closesOn >= today);
+  if (upcoming.length === 0) return null;
+
+  const sorted = [...upcoming].sort((a, b) => {
+    const byDate = (a.closesOn ?? "").localeCompare(b.closesOn ?? "");
+    if (byDate !== 0) return byDate;
+    if (a.audience !== b.audience) return a.audience === "international" ? -1 : 1;
+    return 0;
+  });
+
+  return sorted[0] ?? null;
 }
 
 /** How many filters are on — the mobile row reads "Filters · 5 active". */

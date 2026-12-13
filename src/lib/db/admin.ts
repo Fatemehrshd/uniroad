@@ -140,11 +140,24 @@ export async function getUniversityForAdmin(slug: string): Promise<AdminUniversi
 }
 
 /**
+ * Clears the verified flag on a university profile (e.g. when a reviewer marks it needing re-check).
+ */
+export async function unverifyUniversityProfile(slug: string): Promise<boolean> {
+  const db = getDb();
+  const updated = await db
+    .update(universities)
+    .set({ verified: false, lastVerified: null, updatedAt: new Date() })
+    .where(eq(universities.slug, slug))
+    .returning({ id: universities.id });
+  return updated.length > 0;
+}
+
+/**
  * Saves the university profile's own fields.
  *
  * Only the columns the schema in [`schemas/admin.ts`](../schemas/admin.ts) allows, so a field the form
- * never shows cannot be written by a crafted request. `verified` and `lastVerified` can be set here too,
- * because a reviewer correcting a profile should be able to say so on the same screen.
+ * never shows cannot be written by a crafted request. Saving edits clears `verified` and
+ * `lastVerified` so an unreviewed change never stays stamped "verified".
  */
 export async function updateUniversityProfile(
   slug: string,
@@ -154,7 +167,7 @@ export async function updateUniversityProfile(
 
   const updated = await db
     .update(universities)
-    .set({ ...values, updatedAt: new Date() })
+    .set({ ...values, verified: false, lastVerified: null, updatedAt: new Date() })
     .where(eq(universities.slug, slug))
     .returning({ id: universities.id });
 

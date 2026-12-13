@@ -57,16 +57,29 @@ export function SavedContent({ locale }: { locale: Locale }) {
     if (savedKey === "") return;
 
     const controller = new AbortController();
-    const params = new URLSearchParams({ locale, pageSize: String(SEARCH_MAX_PAGE_SIZE) });
-    for (const slug of savedKey.split(",")) params.append("slug", slug);
+    const allSlugs = savedKey.split(",");
+    const chunks: string[][] = [];
+    for (let index = 0; index < allSlugs.length; index += SEARCH_MAX_PAGE_SIZE) {
+      chunks.push(allSlugs.slice(index, index + SEARCH_MAX_PAGE_SIZE));
+    }
 
-    fetch(`/api/universities?${params.toString()}`, { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error(String(response.status));
-        return response.json();
-      })
-      .then((data) => {
-        setLoaded({ key: savedKey, cards: universitySearchResponseSchema.parse(data).items });
+    Promise.all(
+      chunks.map((slugChunk) => {
+        const params = new URLSearchParams({
+          locale,
+          pageSize: String(SEARCH_MAX_PAGE_SIZE),
+        });
+        for (const slug of slugChunk) params.append("slug", slug);
+        return fetch(`/api/universities?${params.toString()}`, { signal: controller.signal })
+          .then((response) => {
+            if (!response.ok) throw new Error(String(response.status));
+            return response.json();
+          })
+          .then((data) => universitySearchResponseSchema.parse(data).items);
+      }),
+    )
+      .then((pages) => {
+        setLoaded({ key: savedKey, cards: pages.flat() });
       })
       .catch((error: unknown) => {
         if (error instanceof Error && error.name === "AbortError") return;

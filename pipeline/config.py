@@ -40,9 +40,9 @@ STAGED_RANKINGS = DATA_STAGED / "rankings.json"
 STAGED_UNIVERSITIES = DATA_STAGED / "universities.json"
 STAGED_REJECTS = DATA_STAGED / "rejects.json"
 
-# --- the two countries this phase covers ----------------------------------------
+# --- the four countries covered ---------------------------------------------------
 # Wikidata QIDs, so the SPARQL query never depends on a country's English spelling.
-COUNTRIES: dict[str, str] = {"NL": "Q55", "DE": "Q183"}
+COUNTRIES: dict[str, str] = {"NL": "Q55", "DE": "Q183", "CA": "Q16", "IT": "Q38"}
 
 #: The stages `run.py` can execute, in the order `--stage all` runs them.
 STAGES = ("institutions", "photos", "pages", "extract")

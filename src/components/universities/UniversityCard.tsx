@@ -6,7 +6,7 @@ import { DeadlineChip } from "@/components/trust/DeadlineChip";
 import { TrustLine } from "@/components/trust/TrustLine";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "@/i18n/navigation";
-import { durationInYears, formatAmount, formatDate } from "@/lib/format";
+import { durationInYears, formatAmount, formatDate, formatLanguageName } from "@/lib/format";
 import type { Locale, UniversityCard as UniversityCardData } from "@/lib/schemas";
 import { cn } from "@/lib/utils";
 import { CardActions } from "./CardActions";
@@ -46,15 +46,7 @@ export function UniversityCard({
   const program = university.featuredProgram;
   const years = durationInYears(program?.durationMonths ?? null);
   const languageNames = (program?.languages ?? [])
-    .map((code) =>
-      code === "en"
-        ? tFilters("languages.en")
-        : code === "de"
-          ? tFilters("languages.de")
-          : code === "nl"
-            ? tFilters("languages.nl")
-            : code.toUpperCase(),
-    )
+    .map((code) => formatLanguageName(code, (key) => tFilters(key)))
     .join(" / ");
 
   return (

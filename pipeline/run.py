@@ -36,7 +36,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--country",
         action="append",
         choices=tuple(config.COUNTRIES),
-        metavar="NL|DE",
+        metavar="NL|DE|CA|IT",
         help=(
             "country to collect. Repeat to pass more than one. "
             f"Default: {' and '.join(config.COUNTRIES)}."

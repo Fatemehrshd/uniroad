@@ -73,6 +73,9 @@ describe("finding the client", () => {
 
   it("falls back to the real-ip header, then to one shared bucket", () => {
     expect(clientKey(request({ "x-real-ip": "198.51.100.4" }))).toBe("198.51.100.4");
+    expect(
+      clientKey(request({ "x-real-ip": "198.51.100.4", "x-forwarded-for": "203.0.113.7" })),
+    ).toBe("198.51.100.4");
     // No header means no exemption: an unknown client is still rate-limited as one bucket.
     expect(clientKey(request({}))).toBe("unknown");
   });

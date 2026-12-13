@@ -13,12 +13,25 @@ import type { Locale, TuitionBand } from "@/lib/schemas";
 const CURRENCY_SYMBOLS: Record<string, string> = {
   EUR: "€",
   USD: "$",
+  CAD: "CAD ",
   GBP: "£",
   SEK: "SEK ",
   NOK: "NOK ",
   DKK: "DKK ",
   CHF: "CHF ",
 };
+
+/** ISO 639-1 instruction languages offered by the catalog and filter UI. */
+export const SUPPORTED_LANGUAGES = ["en", "de", "nl", "fr", "it"] as const;
+
+export function formatLanguageName(
+  code: string,
+  translate: (key: `languages.${(typeof SUPPORTED_LANGUAGES)[number]}`) => string,
+): string {
+  return (SUPPORTED_LANGUAGES as readonly string[]).includes(code)
+    ? translate(`languages.${code as (typeof SUPPORTED_LANGUAGES)[number]}`)
+    : code.toUpperCase();
+}
 
 const EN_MONTHS = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",

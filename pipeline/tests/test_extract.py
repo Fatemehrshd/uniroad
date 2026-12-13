@@ -88,8 +88,28 @@ class Programmes(unittest.TestCase):
         )
 
     def test_a_navigation_item_is_not_a_programme(self) -> None:
-        for anchor in ("Master's programmes", "All master programmes", "Bachelor programmes"):
+        for anchor in (
+            "Master's programmes",
+            "All master programmes",
+            "Bachelor programmes",
+            "Find your bachelor programme in 5 steps",
+            "Bachelor After your admission",
+            "Master Open Dag",
+            "24 nov 19.00-20.00 uur Online infosessie Bachelor",
+            "Bewerbung für Internationale: Bachelor / Staatsexamen",
+            "Master – ja oder nein?",
+        ):
             self.assertEqual(extract.clean_programme_title(anchor), "", anchor)
+
+    def test_trailing_semester_and_language_tags_are_stripped(self) -> None:
+        self.assertEqual(
+            extract.clean_programme_title("Artificial Intelligence and Data Science Bachelor of Science Wintersemester Deutsch"),
+            "Artificial Intelligence and Data Science Bachelor of Science",
+        )
+        self.assertEqual(
+            extract.clean_programme_title("Autonome Systeme Master of Science Wintersemester und Sommersemester Deutsch"),
+            "Autonome Systeme Master of Science",
+        )
 
     def test_the_degree_is_read_from_the_title(self) -> None:
         self.assertEqual(extract.degree_from_title("MSc Computer Science"), "master")

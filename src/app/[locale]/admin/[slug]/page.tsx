@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { AdminSignIn } from "@/components/admin/AdminSignIn";
+import { AdminSyncButton } from "@/components/admin/AdminSyncButton";
 import { AdminUniversityForm } from "@/components/admin/AdminUniversityForm";
 import { adminToken, isAdminRequest } from "@/lib/admin/session";
 import { getUniversityForAdmin } from "@/lib/db/admin";
@@ -50,12 +51,17 @@ export default async function AdminUniversityPage({
           <ArrowLeft aria-hidden="true" className="size-3.5 rtl:-scale-x-100" />
           {t("edit.back")}
         </Link>
-        <h1 className="text-title text-ink lg:text-title-lg">
-          <bdi>{locale === "fa" ? record.nameFa : record.nameEn}</bdi>
-        </h1>
-        <p className="text-caption text-muted">
-          <bdi dir="ltr">{record.slug}</bdi> · <bdi>{record.countryName}</bdi>
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="text-title text-ink lg:text-title-lg">
+              <bdi>{locale === "fa" ? record.nameFa : record.nameEn}</bdi>
+            </h1>
+            <p className="text-caption text-muted">
+              <bdi dir="ltr">{record.slug}</bdi> · <bdi>{record.countryName}</bdi>
+            </p>
+          </div>
+          <AdminSyncButton slug={record.slug} />
+        </div>
       </div>
 
       <AdminUniversityForm record={record} />

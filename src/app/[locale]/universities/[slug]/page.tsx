@@ -1,9 +1,7 @@
-import { Suspense } from "react";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { NotFoundState } from "@/components/states/NotFoundState";
-import { UniversitySkeleton } from "@/components/states/skeletons";
+import { connection } from "next/server";
 import {
   NextStepsCard,
   ProgramSpotlight,
@@ -33,21 +31,8 @@ function readTab(value: string | string[] | undefined): UniversityTab {
  * The university page. Tabs are a query parameter (`?tab=…`) rather than separate
  * routes: one long page in the design, shareable links and a working Back button.
  *
- * The database read sits inside Suspense, which is what lets `cacheComponents`
- * prerender the shell and stream the profile at request time.
- *
- * An unknown slug renders the shared 404 screen **as markup** rather than through
- * `notFound()`: a thrown `notFound()` in a partially prerendered route only reaches the
- * browser through the client payload, so the screen needed JavaScript to appear.
- *
- * Known limitation, measured rather than assumed: that response still carries status
- * `200`, because a partially prerendered route flushes its shell before the profile is
- * read and the status can no longer change — verified with the read inside Suspense and
- * with the read awaited before rendering (`export const dynamic = "force-dynamic"` is
- * rejected by `cacheComponents`). The screen therefore ships `<meta name="robots"
- * content="noindex">`. Truly unmatched URLs (`/en/nope`, handled by `[...rest]`) answer a
- * hard `404`; turning this soft 404 into a hard one belongs to phase 5 (SEO), and the
- * phase-1 criterion only asks for the screen.
+ * `connection()` opts this route into request-time rendering while `loading.tsx` handles the
+ * streaming skeleton, so an unknown slug triggers a genuine HTTP 404 via `notFound()`.
  */
 export default async function UniversityPage({
   params,
@@ -57,43 +42,18 @@ export default async function UniversityPage({
   if (!hasLocale(routing.locales, locale)) notFound();
 
   setRequestLocale(locale);
+  await connection();
 
   const query = await searchParams;
   const tab = readTab(query.tab);
   const audience: Audience = query.audience === "domestic" ? "domestic" : "international";
+  const typedLocale = locale as "en" | "fa";
+
+  const university = await getUniversityDetail(slug, typedLocale);
+  if (!university) notFound();
 
   return (
     <main className="mx-auto flex w-full max-w-[1312px] flex-col gap-8 px-4 py-8 sm:px-6">
-      <Suspense fallback={<UniversitySkeleton />}>
-        <UniversityContent
-          slug={slug}
-          locale={locale}
-          tab={tab}
-          audience={audience}
-        />
-      </Suspense>
-    </main>
-  );
-}
-
-async function UniversityContent({
-  slug,
-  locale,
-  tab,
-  audience,
-}: {
-  slug: string;
-  locale: string;
-  tab: UniversityTab;
-  audience: Audience;
-}) {
-  const university = await getUniversityDetail(slug, locale as "en" | "fa");
-  if (!university) return <NotFoundState />;
-
-  const typedLocale = locale as "en" | "fa";
-
-  return (
-    <>
       <UniversityHero university={university} locale={typedLocale} tab={tab} />
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-start">
@@ -126,6 +86,6 @@ async function UniversityContent({
           <NextStepsCard university={university} locale={typedLocale} />
         </div>
       </div>
-    </>
+    </main>
   );
 }

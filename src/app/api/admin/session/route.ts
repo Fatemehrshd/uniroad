@@ -7,20 +7,30 @@ import {
   sessionValue,
 } from "@/lib/admin/session";
 import { apiErrorResponse, handleRouteError } from "@/lib/api";
+import { clientKey, createRateLimiter } from "@/lib/chat/rate-limit";
 import { adminOkResponseSchema, adminSignInSchema } from "@/lib/schemas";
+
+const loginLimiter = createRateLimiter({ windowSeconds: 300, maxRequests: 10 });
 
 /**
  * `POST /api/admin/session` — sign in with the token, `DELETE` — sign out.
  *
  * With no `ADMIN_TOKEN` configured both answer `404`: the panel does not exist on a build that was not
  * given a way in, rather than existing and refusing. A wrong token answers `401 UNAUTHORIZED` in the
- * app's one error shape, and the cookie written on success carries an HMAC of the token, never the token.
+ * app's one error shape, and the cookie written on success carries an HMAC-signed expiry, never the token.
  */
 export async function POST(request: Request) {
   await connection();
 
   if (adminToken() === null) {
     return apiErrorResponse("NOT_FOUND", "The admin panel is not configured.");
+  }
+
+  const decision = loginLimiter.check(clientKey(request));
+  if (!decision.allowed) {
+    return apiErrorResponse("RATE_LIMITED", "Too many sign-in attempts.", {
+      headers: { "Retry-After": String(decision.retryAfterSeconds) },
+    });
   }
 
   try {

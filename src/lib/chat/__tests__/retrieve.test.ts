@@ -3,6 +3,7 @@ import {
   MAX_SUB_QUERIES,
   RETRIEVAL_TOP_K,
   SIMILARITY_FLOOR,
+  conversationSearchQueries,
   mergeChunks,
   passesFloor,
   searchQueries,
@@ -126,6 +127,18 @@ describe("splitting a question into searches", () => {
   it("returns nothing for an empty question rather than one empty search", () => {
     expect(searchQueries("")).toEqual([]);
     expect(searchQueries("   ")).toEqual([]);
+  });
+
+  it("carries the previous user topic for short follow-up questions", () => {
+    const queries = conversationSearchQueries([
+      { role: "user", content: "What is the tuition fee for Computer Science?" },
+      { role: "assistant", content: "€19,906 per year." },
+      { role: "user", content: "And for master's?" },
+    ]);
+    expect(queries[0]).toBe("And for master's?");
+    expect(queries.length).toBe(2);
+    expect(queries[1]).toContain("What is the tuition fee for Computer Science");
+    expect(queries[1]).toContain("And for master's?");
   });
 });
 

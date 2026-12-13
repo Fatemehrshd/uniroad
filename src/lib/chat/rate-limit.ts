@@ -88,15 +88,19 @@ export function createRateLimiter({
 /**
  * The client's address, as best it can be known behind a proxy.
  *
- * `x-forwarded-for` is only trustworthy when the deployment sets it, and phase 3 has no deployment;
- * an absent header becomes a single shared bucket rather than an exemption, so the limit still applies
- * to something instead of to nobody.
+ * Single-value proxy headers (`cf-connecting-ip`, `x-vercel-forwarded-for`, `x-real-ip`) are read
+ * before `x-forwarded-for` so a client cannot spoof the left-hand entry when a reverse proxy sets
+ * the real peer IP; an absent header becomes one shared bucket rather than an exemption.
  */
 export function clientKey(request: Request): string {
+  for (const header of ["cf-connecting-ip", "x-vercel-forwarded-for", "x-real-ip"]) {
+    const value = request.headers.get(header)?.split(",")[0]?.trim();
+    if (value) return value;
+  }
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) {
     const first = forwarded.split(",")[0]?.trim();
     if (first) return first;
   }
-  return request.headers.get("x-real-ip")?.trim() || "unknown";
+  return "unknown";
 }

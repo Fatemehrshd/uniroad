@@ -24,15 +24,15 @@ import { buildAnswerPrompt, type PromptMessage } from "./prompt";
 import { retrieve, type RetrievedChunk } from "./retrieve";
 import { RefusalGuard, encodePart, sourcesFromChunks, type AnswerPart } from "./stream";
 
-/** The retrieved pages for a question, filtered to one university and to the floor (see `retrieve`). */
+/** The retrieved pages for a conversation, filtered to one university and to the floor (see `retrieve`). */
 export async function retrieveContext(
   universityId: string,
-  question: string,
+  questionOrMessages: string | PromptMessage[],
 ): Promise<RetrievedChunk[]> {
-  return retrieve(universityId, question);
+  return retrieve(universityId, questionOrMessages);
 }
 /**
- * The streamed answer: sources first, then the text, then `done`.
+ * The streamed answer: sources (only when answered from pages), then the text, then `done`.
  *
  * The refusal sentence arrives as an argument rather than as a constant, so the wording stays in
  * `src/messages/{en,fa}.json` where the rest of the copy lives and where it is translated.
@@ -64,18 +64,17 @@ export function createAnswerStream({
   // Encoded before the stream opens, so a sources part that does not match the contract fails as a
   // plain JSON error the route can report, rather than as a `200` stream whose first line is broken.
   const sourcesLine = encodePart({ type: "sources", sources });
+  const emptySourcesLine = encodePart({ type: "sources", sources: [] });
 
   return new ReadableStream<Uint8Array>({
     async start(controller) {
       const emit = (part: AnswerPart) => controller.enqueue(encoder.encode(encodePart(part)));
 
-      // The sources are known before the first token, and they are sent whether or not the model ends
-      // up answering — a reader can always check what the assistant looked at.
-      controller.enqueue(encoder.encode(sourcesLine));
-
       try {
         if (chunks.length === 0) {
-          // Nothing cleared the floor: the honest answer, without asking the model to guess.
+          // Nothing cleared the floor: the honest answer, without asking the model to guess,
+          // and with no sources so the UI links to the university's official site instead.
+          controller.enqueue(encoder.encode(emptySourcesLine));
           emit({ type: "delta", text: noAnswerSentence });
           emit({ type: "done" });
           controller.close();
@@ -83,23 +82,42 @@ export function createAnswerStream({
         }
 
         const guard = new RefusalGuard();
+        let sourcesSent = false;
 
         for await (const delta of streamAnswer({ system: prompt.system, messages: prompt.messages })) {
           const safe = guard.push(delta);
-          if (safe !== "") emit({ type: "delta", text: safe });
+          if (safe !== "") {
+            if (!sourcesSent) {
+              controller.enqueue(encoder.encode(sourcesLine));
+              sourcesSent = true;
+            }
+            emit({ type: "delta", text: safe });
+          }
         }
 
         const end = guard.finish();
-        if (end.refused) emit({ type: "delta", text: noAnswerSentence });
-        else if (end.text !== "") emit({ type: "delta", text: end.text });
+        if (end.refused) {
+          controller.enqueue(encoder.encode(emptySourcesLine));
+          emit({ type: "delta", text: noAnswerSentence });
+        } else {
+          if (!sourcesSent) {
+            controller.enqueue(encoder.encode(sourcesLine));
+            sourcesSent = true;
+          }
+          if (end.text !== "") emit({ type: "delta", text: end.text });
+        }
 
         emit({ type: "done" });
       } catch (error) {
         // The stream has already started, so the failure has to travel inside it: the panel shows the
-        // sentence for the code (contract §4 — "an error during streaming ends the stream").
+        // safe localised sentence for the code without exposing raw provider error details.
         const message = error instanceof Error ? error.message : String(error);
         console.error("[chat] stream failed:", message);
-        emit({ type: "error", code: "UPSTREAM_ERROR", message });
+        emit({
+          type: "error",
+          code: "UPSTREAM_ERROR",
+          message: "The assistant could not answer right now. Please try again.",
+        });
       } finally {
         try {
           controller.close();

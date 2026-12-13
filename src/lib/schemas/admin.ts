@@ -99,3 +99,13 @@ export const adminVerifyResponseSchema = z.object({
 });
 export type AdminVerifyResponse = z.infer<typeof adminVerifyResponseSchema>;
 
+/** What `POST /api/admin/universities/{slug}/sync` answers. */
+export const adminSyncResponseSchema = z.object({
+  checkedPages: z.int().nonnegative(),
+  updatedPages: z.int().nonnegative(),
+  unchangedPages: z.int().nonnegative(),
+  failedPages: z.int().nonnegative(),
+  syncedAt: z.string(),
+});
+export type AdminSyncResponse = z.infer<typeof adminSyncResponseSchema>;
+

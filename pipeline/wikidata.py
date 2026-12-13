@@ -44,7 +44,7 @@ SELECT ?item ?itemLabel ?nameEn ?website ?country WHERE {
         wdt:P17 ?country ;
         wdt:P856 ?website .
   OPTIONAL { ?item rdfs:label ?nameEn . FILTER(lang(?nameEn) = "en") }
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,de,nl". }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,de,nl,it,fr". }
 }
 """
 
@@ -71,7 +71,7 @@ SELECT ?item ?coords ?inception ?students ?studentsTime ?image ?city ?cityLabel
   # Bound as its own variable rather than a `BIND` marker: the Query Service answers a `BIND` inside
   # an `OPTIONAL` with 502 (measured, three times).
   OPTIONAL { ?item wdt:P131 ?cityPlace . ?cityPlace wdt:P31/wdt:P279* wd:Q515 }
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,de,nl". }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,de,nl,it,fr". }
 }
 """
 

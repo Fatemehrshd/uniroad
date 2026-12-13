@@ -245,6 +245,7 @@ async function main() {
       contentHash: schema.sources.contentHash,
     })
     .from(schema.sources)
+    .where(eq(schema.sources.isActive, true))
     .orderBy(schema.sources.url);
 
   // Vectors from **another** model are not comparable with this one's, so they are removed rather than

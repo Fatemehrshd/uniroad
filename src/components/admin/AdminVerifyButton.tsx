@@ -14,16 +14,26 @@ import { useRouter } from "@/i18n/navigation";
  * the correct outcome for a row nobody can check. A disabled button also guards it, but the server is
  * the one that decides.
  */
-export function AdminVerifyButton({ slug, disabled }: { slug: string; disabled: boolean }) {
+export function AdminVerifyButton({
+  slug,
+  disabled,
+  verified = false,
+}: {
+  slug: string;
+  disabled: boolean;
+  verified?: boolean;
+}) {
   const t = useTranslations("Admin");
   const tErrors = useTranslations("Errors");
   const router = useRouter();
   const [busy, setBusy] = useState(false);
 
-  async function onVerify() {
+  async function onToggle() {
     setBusy(true);
     try {
-      const response = await fetch(`/api/admin/universities/${slug}/verify`, { method: "POST" });
+      const response = await fetch(`/api/admin/universities/${slug}/verify`, {
+        method: verified ? "DELETE" : "POST",
+      });
       const body = (await response.json().catch(() => null)) as
         | { verified?: boolean; refused?: string | null; code?: string }
         | null;
@@ -38,7 +48,7 @@ export function AdminVerifyButton({ slug, disabled }: { slug: string; disabled: 
         return;
       }
 
-      toast.success(t("verify.done"));
+      toast.success(t(verified ? "verify.undone" : "verify.done"));
       // The list shows the new state; ask the server to render it rather than guessing at it here.
       router.refresh();
     } catch {
@@ -53,12 +63,12 @@ export function AdminVerifyButton({ slug, disabled }: { slug: string; disabled: 
       type="button"
       variant="outline"
       size="sm"
-      onClick={onVerify}
-      disabled={busy || disabled}
-      title={disabled ? t("list.noSource") : undefined}
+      onClick={onToggle}
+      disabled={busy || (!verified && disabled)}
+      title={!verified && disabled ? t("list.noSource") : undefined}
     >
       <BadgeCheck aria-hidden="true" className="size-3.5" />
-      {t("verify.action")}
+      {t(verified ? "verify.unverify" : "verify.action")}
     </Button>
   );
 }
